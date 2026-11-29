@@ -35,7 +35,7 @@ export function createApp({ db, cfg, payments = createRazorpayProvider(cfg) }) {
   // and a slightly stale copy is served instantly while a fresh one is fetched in the background. Nothing user-specific is listed here.
   const PUBLIC_READS = /^\/(store|categories|collections(\/[a-z0-9-]+)?|products(\/[a-z0-9-]+)?|reviews)$/;
   app.use('/api', (req, res, next) => {
-    if (req.method === 'GET' && PUBLIC_READS.test(req.path)) res.set('Cache-Control', '_' in req.query ? 'no-store' : 'public, max-age=0, s-maxage=30, stale-while-revalidate=60'); // ?_= means "fresh please" (staff, or right after a change)
+    if (req.method === 'GET' && PUBLIC_READS.test(req.path)) res.set('Cache-Control', '_' in req.query ? 'no-store' : 'public, max-age=0, s-maxage=300, stale-while-revalidate=86400'); // ?_= means "fresh please" (staff, or right after a change)
     next();
   });
 

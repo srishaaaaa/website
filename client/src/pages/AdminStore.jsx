@@ -97,7 +97,7 @@ export function AdminUsers() {
   const load = () => api('/admin/users').then(setList).catch(x => setE(x.message));
   useEffect(() => { if (!gate) load() }, [gate]); // eslint-disable-line react-hooks/exhaustive-deps
   // new sign-ins show up without reloading: refresh every 20 s and whenever this tab is opened again
-  useEffect(() => { if (gate) return; const t = setInterval(load, 20000); const f = () => document.visibilityState === 'visible' && load(); document.addEventListener('visibilitychange', f); return () => { clearInterval(t); document.removeEventListener('visibilitychange', f) } }, [gate]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (gate) return; const t = setInterval(() => document.visibilityState === "visible" && load(), 120000); const f = () => document.visibilityState === 'visible' && load(); document.addEventListener('visibilitychange', f); return () => { clearInterval(t); document.removeEventListener('visibilitychange', f) } }, [gate]); // eslint-disable-line react-hooks/exhaustive-deps
   if (gate) return gate;
   if (!['owner', 'admin'].includes(user.role)) return <StaffOnly />;
   const isOwner = ['owner', 'admin'].includes(user.role); // admins and the owner are the same
