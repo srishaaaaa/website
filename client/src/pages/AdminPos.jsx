@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import ExportCsv from '../components/ExportCsv';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
@@ -117,7 +118,8 @@ function Billing({ channel, shop, onSale, onAdvance }) {
   const { toast } = useApp();
   const ws = channel === 'wholesale';
   const [q, setQ] = useState(''); const [results, setResults] = useState(null); const [searching, setSearching] = useState(false);
-  const [lines, setLines] = useState(ws ? [blankCustom()] : []);
+  const [topSlot, setTopSlot] = useState(null); useEffect(() => setTopSlot(document.getElementById('dpos-top-slot')), []);
+  const [lines, setLines] = useState(() => [blankCustom()]); // always one empty row ready to type in
   const [measureFor, setMeasureFor] = useState(null); // key of the service line whose Measurements window is open
   const [wsItems, setWsItems] = useState([]);
   useEffect(() => { try { const x = JSON.parse(sessionStorage.getItem('dhanya.exchange') || 'null'); if (x) { sessionStorage.removeItem('dhanya.exchange'); setCust(c => ({ ...c, name: x.name, phone: x.phone })); setNotes(x.note) } } catch { /* ignore */ } }, []); // eslint-disable-line
@@ -193,7 +195,7 @@ function Billing({ channel, shop, onSale, onAdvance }) {
   // Everything ticked in the Catalog window goes onto the bill at once; quantities add to lines already there.
   const addMany = picks => {
     setLines(ls => {
-      let next = [...ls];
+      let next = ls.filter(l => !(l.custom && !l.name.trim() && !l.priceStr && !l.chargeFor)); // the empty typing row makes way
       for (const { v, qty } of picks) {
         const i = next.findIndex(l => l.variantId === v.variantId);
         if (i >= 0) next = next.map((l, n) => n === i ? { ...l, qty: Math.min(l.qty + qty, v.stock) } : l);
@@ -220,7 +222,7 @@ function Billing({ channel, shop, onSale, onAdvance }) {
     catch (e) { setCoupon(null); setCouponMsg({ ok: false, t: e.message }) }
   };
   const clearOrder = () => {
-    setLines(ws ? [blankCustom()] : []); setCust({ name: '', phone: '', dob: '', address: '' }); setBillDate(todayStr()); setSource('offline'); setDisc({ type: 'fixed', value: '' }); setCoupon(null); setCouponIn(''); setCouponMsg();
+    setLines([blankCustom()]); setCust({ name: '', phone: '', dob: '', address: '' }); setBillDate(todayStr()); setSource('offline'); setDisc({ type: 'fixed', value: '' }); setCoupon(null); setCouponIn(''); setCouponMsg();
     setDelivery(''); setTendered(''); touched.current = {}; setSplit({ cash: '', upi: '', card: '' }); setRef(''); setNotes(''); key.current = null; setErr();
   };
 
@@ -257,8 +259,9 @@ function Billing({ channel, shop, onSale, onAdvance }) {
     <div className={`dpos-line ${pulse.includes(l.variantId) ? 'dpos-flash' : ''}`} key={l.key}>
       {l.custom ? (
         <div className="dpos-grid ln-cols">
-          <input aria-label="Item name or description" placeholder={l.service ? 'Service (alteration, stitching…)' : 'Item name / description…'} list={ws ? 'dpos-ws-list' : undefined} value={l.name} onChange={e => patch(l.key, { name: e.target.value })} />
-          <input aria-label="Price in rupees" inputMode="decimal" placeholder="Price ₹" value={l.priceStr} onChange={e => patch(l.key, { priceStr: e.target.value })} />
+          <div className="ln-namecat"><input aria-label="Item name or description" placeholder={l.service ? 'Service (alteration, stitching…)' : 'Type custom item name…'} list={ws ? 'dpos-ws-list' : undefined} value={l.name} onChange={e => patch(l.key, { name: e.target.value })} />
+            {!ws && !l.name && !l.chargeFor && <button type="button" className="ln-cat" onClick={() => setCatOpen(true)}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" /></svg>CATALOG</button>}</div>
+          <input aria-label="Price in rupees" inputMode="decimal" placeholder="0" value={l.priceStr} onChange={e => patch(l.key, { priceStr: e.target.value })} />
           {isGst && <select aria-label="GST rate" value={l.taxRate} onChange={e => patch(l.key, { taxRate: +e.target.value })}>{GST_RATES.map(r => <option key={r} value={r}>{r}% GST</option>)}</select>}
         </div>
       ) : (
@@ -269,12 +272,15 @@ function Billing({ channel, shop, onSale, onAdvance }) {
         <div className="dpos-qty"><button aria-label="Decrease quantity" onClick={() => setQty(l, l.qty - 1)}>−</button>
           <input aria-label="Quantity" inputMode="numeric" value={l.qty} onChange={e => setQty(l, +e.target.value)} /><button aria-label="Increase quantity" onClick={() => setQty(l, l.qty + 1)}>+</button></div>
         {!ws && <button type="button" className={`bp-ruler ${l.measure ? 'on' : ''}`} title={l.measure ? 'Measurements added: click to edit' : 'Add measurements (stitching)'} aria-label={l.measure ? 'Edit measurements' : 'Add measurements'} onClick={() => setMeasureFor(l.key)}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21z" /><path d="M7 13l2 2M10 10l2 2M13 7l2 2" /></svg>{l.measure && <i aria-hidden="true">✓</i>}</button>}
-        <button className="bp-trash" aria-label="Remove item" onClick={() => ws && lines.length === 1 ? setLines([blankCustom()]) : drop(l.key)}><Icon n="trash" size={20} /></button>
+        <button className="bp-trash" aria-label="Remove item" onClick={() => lines.length === 1 ? setLines([blankCustom()]) : drop(l.key)}><Icon n="trash" size={20} /></button>
       </div>
     </div>));
 
+  const srcSwitch = !ws && topSlot && createPortal(
+    <div className="bp-src" role="group" aria-label="Order source">{[['offline', 'OFFLINE (POS)'], ['online', 'ONLINE ORDER']].map(([v, l]) => <button key={v} type="button" className={source === v ? 'on' : ''} aria-pressed={source === v} onClick={() => setSource(v)}><i aria-hidden="true" />{l}</button>)}</div>, topSlot);
   return (
     <div className="bpw">
+      {srcSwitch}
     <div className="dpos-bill">
       {added && <div className="dpos-added" role="status">✓ {added.t}</div>}
       <div className="dpos-col">
@@ -288,14 +294,14 @@ function Billing({ channel, shop, onSale, onAdvance }) {
           </div>
         </section>
 
-        <section className="dpos-card">
-          <div className="dpos-head" style={{ marginBottom: 6 }}><h2 style={{ marginBottom: 0 }}><Icon n="orders" size={20} />Order items</h2>
+        <section className="dpos-card bp-items">
+          <div className="dpos-head" style={{ marginBottom: 6 }}><h2 style={{ marginBottom: 0 }}><Icon n="billing" size={20} />Order items</h2>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              <button className="dpos-btn ghost sm" onClick={clearOrder}><Icon n="trash" size={14} /> Clear Order</button>
-              {!ws && <button className="dpos-btn sm" onClick={() => setCatOpen(true)}>☰ Catalog</button>}
-              <button className="dpos-btn ghost sm" onClick={() => setLines(ls => [...ls, blankCustom()])}>+ Add {ws ? 'Item' : 'Custom Item'}</button></div></div>
+              <button className="bp-hb" onClick={clearOrder}><Icon n="trash" size={15} />CLEAR ORDER</button>
+              {!ws && <button className="bp-hb" onClick={() => setCatOpen(true)}><Icon n="box" size={15} />FROM CATALOG</button>}
+              <button className="bp-hb tint" onClick={() => setLines(ls => [...ls, blankCustom()])}><Icon n="plus" size={15} />ADD {ws ? 'ITEM' : 'CUSTOM ITEM'}</button></div></div>
           {ws && <datalist id="dpos-ws-list">{wsItems.map(i => <option key={i.id} value={[i.code, i.company, i.colour].filter(Boolean).join(' · ')} />)}</datalist>}
-          {lines.length ? <div className={`dpos-lines ${isGst ? 'gst' : ''}`}><div className="dpos-lh"><span>ITEM NAME / DESCRIPTION</span><span>PRICE (₹)</span>{isGst && <span>GST</span>}<span>QTY</span></div>{lineEls}</div> : <Empty>{ws ? 'No items yet.' : 'No items yet. Press Catalog to pick products, or add a service or custom item.'}</Empty>}
+          {lines.length ? <div className={`dpos-lines bp-lines ${isGst ? 'gst' : ''}`}><div className="dpos-lh"><span>ITEM NAME / DESCRIPTION</span><span>PRICE (₹)</span>{isGst && <span>GST</span>}<span>QTY</span></div>{lineEls}</div> : <Empty>{ws ? 'No items yet.' : 'No items yet. Press Catalog to pick products, or add a service or custom item.'}</Empty>}
           {catOpen && <CatalogPicker onClose={() => setCatOpen(false)} onPick={addMany} />}
           {measureLine && <MeasureModal value={measureLine.measure} charge={lines.find(x => x.chargeFor === measureLine.key)?.priceStr || ''} onClose={() => setMeasureFor(null)} onSave={(m, charge) => {
             // the extra stitching charge is its own bill line, linked to the item it is for
@@ -311,7 +317,7 @@ function Billing({ channel, shop, onSale, onAdvance }) {
       </div>
 
       <div className="dpos-col dpos-sticky">
-        <section className="dpos-card bp-sum"><div className="dpos-head" style={{ marginBottom: 10 }}><h2 style={{ marginBottom: 0 }}><Icon n="orders" size={20} />Current order{lines.length > 0 && <b key={added?.id ?? 0} className="dpos-count">{lines.reduce((a, l) => a + l.qty, 0)}</b>}</h2>
+        <section className="dpos-card bp-sum"><div className="dpos-head" style={{ marginBottom: 10 }}><h2 style={{ marginBottom: 0 }}><Icon n="orders" size={20} />Current order{priced.length > 0 && <b key={added?.id ?? 0} className="dpos-count">{priced.reduce((a, l) => a + l.qty, 0)}</b>}</h2>
 <span className="bp-live"><i />{ws ? 'WHOLESALE' : source === 'online' ? 'ONLINE ORDER' : 'OFFLINE (POS)'}</span></div>
           <div className="bp-summary">
             <div className="bp-srow"><span>SOURCE</span><span className="bp-tag">{ws ? 'WHOLESALE' : source === 'online' ? 'ONLINE' : 'OFFLINE'}</span></div>

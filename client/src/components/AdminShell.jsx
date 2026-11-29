@@ -116,8 +116,10 @@ export default function AdminShell({ title, sub, actions, children }) {
         })}
       </nav>
       <main className="dpos-main" id="main">
-        <div className="dpos-head">{hidden && <button type="button" className="dpos-side-open" title="Open menu" aria-label="Open menu" onClick={toggleSide}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button>}<div><h1>{title}</h1>{sub && <p className="sub">{sub}</p>}</div>
-          <div className="dpos-head-r">{actions}<Link to="/" className="dpos-view">← View Store</Link><span className="dpos-av" title={user?.email} aria-label={`Signed in as ${user?.email || ''}`}>{initial}</span></div></div>
+        <div className="dpos-top">{hidden && <button type="button" className="dpos-side-open" title="Open menu" aria-label="Open menu" onClick={toggleSide}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button>}<b className="dpos-top-name">{nm.toUpperCase()}</b>
+          <div className="dpos-top-r"><span id="dpos-top-slot" className="dpos-top-slot" /><Link to="/" className="dpos-view">← View Store</Link><span className="dpos-av" title={user?.email} aria-label={`Signed in as ${user?.email || ''}`}>{initial}</span></div></div>
+        <div className="dpos-head dpos-titlebar"><div><h1>{title}</h1>{sub && <p className="sub">{sub}</p>}</div>
+          {actions && <div className="dpos-head-r">{actions}</div>}</div>
         {children}
         <footer className="dpos-foot">
           <span>© {new Date().getFullYear()} ALL RIGHTS RESERVED. {nm.toUpperCase()}.</span>

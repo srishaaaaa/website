@@ -978,3 +978,75 @@ div.dpos .dpos-head:has(.dpos-side-open) { justify-content: flex-start } div.dpo
   html body div.dpos.side-off > .dpos-side { display: none !important }
 }
 @media (max-width: 899px) { div.dpos .dpos-side-x, div.dpos .dpos-side-open { display: none !important } }
+
+/* ===== Admin shell like the reference: full-height plum sidebar, white page, top bar, title with an accent bar ===== */
+div.dpos .dpos-top { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 0; margin-bottom: 18px; border-bottom: 1px solid #ecebef }
+div.dpos .dpos-top-name { font-size: 19px; font-weight: 800; letter-spacing: .03em; color: #17131a }
+div.dpos .dpos-top-r { margin-left: auto; display: flex; align-items: center; gap: 10px }
+div.dpos .dpos-top-slot:empty { display: none }
+div.dpos .dpos-top .dpos-side-open { margin-right: 4px }
+div.dpos .bp-src { display: inline-flex; padding: 4px; gap: 2px; border: 1px solid #e6e4ea; border-radius: 999px; background: #fff; box-shadow: 0 2px 8px rgba(20, 10, 30, .06) }
+div.dpos .bp-src button { height: 32px; padding: 0 16px; display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; background: none; color: #17131a; font: inherit; font-size: 11.5px; font-weight: 800; letter-spacing: .03em; cursor: pointer }
+div.dpos .bp-src button i { width: 7px; height: 7px; border-radius: 50%; background: #17a34a }
+div.dpos .bp-src button.on { background: #2a0630; color: #fff }
+div.dpos .bp-src button.on i { display: none }
+html body div.dpos .dpos-head.dpos-titlebar { display: flex; align-items: flex-end; padding: 0 0 14px; margin: 0 0 22px; border-bottom: 1px solid #ecebef }
+html body div.dpos .dpos-titlebar h1 { margin: 0; padding-left: 18px; border-left: 5px solid #6b1a70; font-size: 24px; font-weight: 800; color: #17131a; line-height: 1.15 }
+html body div.dpos .dpos-titlebar .sub { margin: 2px 0 0; padding-left: 23px; font-size: 12.5px; font-weight: 600; color: #3a3540 }
+@media (max-width: 899px) {
+  div.dpos .dpos-top-name { font-size: 16px }
+  div.dpos .dpos-top { flex-wrap: wrap }
+}
+
+/* cards: white with a soft line and shadow */
+html body div.dpos .dpos-card { background: #fff !important; border: 1px solid #ebe9ee !important; border-radius: 14px !important; box-shadow: 0 1px 4px rgba(20, 10, 30, .06) !important }
+html body div.dpos .dpos-card h2 { font-size: 17px !important; font-weight: 800 !important; color: #17131a !important }
+html body div.dpos .dpos-card h2 svg { color: #6b1a70 }
+
+/* ===== Billing panel ===== */
+@media (min-width: 1100px) {
+  html body div.dpos .bpw .dpos-bill { align-items: stretch !important }
+  html body div.dpos .bpw .dpos-bill > .dpos-col:first-child { display: flex !important; flex-direction: column; gap: 20px }
+  html body div.dpos .bpw .dpos-bill > .dpos-sticky { align-self: start }
+  html body div.dpos .bpw .bp-items { flex: 1 }
+}
+html body div.dpos .bpw .dpos-card { padding: 22px 24px !important }
+html body div.dpos .bpw .bp-cust .dpos-grid { gap: 18px 22px !important }
+html body div.dpos .bpw label.f { font-size: 11.5px !important; font-weight: 800 !important; letter-spacing: .07em; text-transform: uppercase; color: #17131a !important; gap: 8px !important }
+html body div.dpos .bpw .bp-cust input, html body div.dpos .bpw .bp-sum input, html body div.dpos .bpw .bp-sum select { height: 44px !important; border: 1px solid #d9d6de !important; border-radius: 8px !important; font-size: 15px !important; color: #17131a !important; text-transform: none; letter-spacing: 0; font-weight: 500 !important; background: #fff !important }
+html body div.dpos .bpw input::placeholder { color: #6b6670 !important; opacity: 1 }
+html body div.dpos .bpw .bp-dl em { color: #6b1a70 !important }
+div.dpos .bp-hb { height: 34px; padding: 0 14px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid #dcd8e0; border-radius: 8px; background: #fff; color: #17131a; font: inherit; font-size: 11.5px; font-weight: 800; letter-spacing: .04em; cursor: pointer }
+div.dpos .bp-hb:hover { border-color: #b9a6bd }
+div.dpos .bp-hb.tint { background: #f7eef8; border-color: #e3c8e7; color: #5a1560 }
+html body div.dpos .bpw .bp-lines .dpos-lh { padding: 12px 2px !important; border-bottom: 1px solid #ecebef !important; font-size: 10.5px !important; font-weight: 800 !important; color: #17131a !important }
+html body div.dpos .bpw .bp-lines .dpos-line { padding: 14px 2px !important; border-bottom: 0 !important }
+div.dpos .bpw .ln-namecat { display: flex; gap: 8px; align-items: center; min-width: 0 }
+div.dpos .bpw .ln-namecat input { flex: 1; min-width: 0 }
+div.dpos .bpw .ln-cat { height: 36px; padding: 0 12px; flex: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #e3c8e7; border-radius: 8px; background: #f7eef8; color: #5a1560; font: inherit; font-size: 11px; font-weight: 800; letter-spacing: .04em; cursor: pointer }
+html body div.dpos .bpw .bp-lines input { border: 1px solid #dcd8e0 !important; border-radius: 8px !important; height: 36px !important; font-size: 14px !important }
+html body div.dpos .bpw .bp-lines .ln-cols > input[inputmode="decimal"] { text-align: center }
+html body div.dpos .bpw .bp-lines .dpos-qty { height: 36px; border: 1px solid #dcd8e0 !important; border-radius: 8px !important; background: #fff !important }
+html body div.dpos .bpw .bp-lines .dpos-qty input { border: 0 !important; height: 34px !important }
+html body div.dpos .bpw .bp-trash { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid #dcd8e0 !important; border-radius: 8px !important; background: #fff !important; color: #17131a !important }
+html body div.dpos .bpw .dpos-grand b { color: #6b1a70 !important; font-size: 24px !important; font-weight: 800 !important }
+html body div.dpos .bpw .bp-sum .dpos-cta:not(.amber) { background: linear-gradient(180deg, #6b1a70, #4a0f50) !important; color: #fff !important; border: 0 !important; height: 46px; border-radius: 10px !important; letter-spacing: .08em; box-shadow: 0 6px 16px rgba(74, 15, 80, .28) !important }
+html body div.dpos .bpw .bp-sum .dpos-cta:not(.amber):disabled { opacity: .55 !important }
+html body div.dpos .bpw .bp-sum .dpos-cta.amber { background: #fff !important; border: 1.5px solid #e2a23a !important; color: #b86e00 !important; height: 46px; border-radius: 10px !important; opacity: 1 !important; letter-spacing: .08em }
+html body div.dpos .bpw .bp-sum .dpos-cta.amber:disabled { opacity: .7 !important }
+html body div.dpos .dpos-top { background: none !important; border: 0 !important; border-bottom: 1px solid #ecebef !important; border-radius: 0 !important; padding: 8px 0 !important; box-shadow: none !important }
+html body div.dpos .dpos-main > .dpos-foot { position: static !important; box-shadow: none !important; background: transparent !important; margin: auto 0 0 !important; padding: 22px 0 !important; border-top: 0 !important; color: #17131a }
+html body div.dpos .dpos-foot b { color: #6b1a70 }
+html body div.dpos .bpw .bp-lines .dpos-qty { width: 96px !important; display: inline-flex; align-items: center; justify-content: space-between }
+html body div.dpos .bpw .bp-lines .dpos-qty button { width: 30px; height: 34px; border: 0; background: none; font-weight: 700; cursor: pointer }
+html body div.dpos .bpw .bp-lines .dpos-qty input { width: 30px !important; min-width: 30px; padding: 0 !important; text-align: center; font-weight: 800; color: #17131a !important }
+@media (max-width: 899px) { html body div.dpos .dpos-top-r { gap: 8px } html body div.dpos .bp-src button { white-space: nowrap; padding: 0 10px; font-size: 10.5px; height: 30px } html body div.dpos .dpos-top .dpos-view { display: none } }
+@media (max-width: 480px) { html body div.dpos .dpos-top-r { width: 100%; margin-left: 0; justify-content: space-between } }
+html body div.dpos .dpos-head.dpos-titlebar { margin-bottom: 6px !important }
+/* the menu stays in place while the page scrolls (the close button needs a positioned parent: sticky is one) */
+@media (min-width: 900px) { html body div.dpos > .dpos-side { position: sticky !important; top: 18px !important; align-self: start } }
+/* less space above the page */
+@media (min-width: 900px) { html body div.dpos { padding-top: 18px !important } }
+html body div.dpos .dpos-top { min-height: 0 !important; padding: 0 0 10px !important; margin-bottom: 10px !important }
+html body div.dpos .dpos-head.dpos-titlebar { padding-bottom: 10px !important; margin-bottom: 4px !important }
+html body div.dpos .dpos-titlebar h1 { font-size: 22px !important }
