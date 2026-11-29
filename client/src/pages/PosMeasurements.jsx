@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { InvoicePreview } from './PosOrders';
+import { InvoicePreview, QuickDetails } from './PosOrders';
 import { EyeIcon, DocIcon } from '../components/RowActions';
 import { api } from '../lib/api';
 import { inr } from '../lib/format';
@@ -25,6 +25,8 @@ export default function PosMeasurements() {
   }, [from, to, status, f, n]);
   const setTailoring = async (b, s) => { try { await api(`/admin/pos/sales/${encodeURIComponent(b.invoiceNo)}/tailoring`, { method: 'PATCH', body: { status: s } }); setN(x => x + 1) } catch (e) { setErr(e.message) } };
   const [pv, setPv] = useState(null);
+  const [det, setDet] = useState(null); // Order Details window (eye)
+  const openDetails = no => { setDet({ no, sale: null }); api('/admin/pos/sales/' + encodeURIComponent(no)).then(d => setDet({ no, sale: d.sale || d })).catch(() => setDet(null)) };
   const bills = data?.bills || [];
   const rows = bills.flatMap(b => b.items.map(i => [b.invoiceNo, b.customerName, b.customerPhone, dmy(b.billDate), b.status, i.name, i.measure?.frontNeck ?? '', i.measure?.backNeck ?? '', measureSummary(i.measure)]));
   return (
@@ -47,13 +49,17 @@ export default function PosMeasurements() {
       {!data ? <p className="muted">Loading…</p> : !bills.length ? <p className="dpos-empty">No bills with measurements yet. Add a service line with measurements in Billing.</p> : (
         <div className="msp-list">{bills.map(b => (
           <article key={b.invoiceNo} className={`msp-card ${b.status}`}>
-            <header onClick={() => setOpen(o => ({ ...o, [b.invoiceNo]: !o[b.invoiceNo] }))}>
-              <div><b>{b.customerName || 'Walk-in customer'}</b><span className="msp-inv">{b.invoiceNo}</span><small>{b.customerPhone || '-'} · {dmy(b.billDate)} · {b.items.length} {b.items.length === 1 ? 'item' : 'items'}</small></div>
-              <div className="msp-st" onClick={e => e.stopPropagation()}>
-                {b.status === 'cancelled' ? <span className="msp-pill red">Cancelled</span>
-                  : <select value={b.status} aria-label={`Status of ${b.invoiceNo}`} onChange={e => setTailoring(b, e.target.value)}><option value="pending">Pending</option><option value="completed">Completed</option></select>}
-                {b.shareToken && <span className="dpos-rowact"><button type="button" className="ra eye" title="Preview invoice" aria-label="Preview invoice" onClick={() => setPv({ invoiceNo: b.invoiceNo, shareToken: b.shareToken })}><EyeIcon /></button><button type="button" className="ra doc" title="Print invoice" aria-label="Print invoice" onClick={() => window.open(`/invoice/${b.shareToken}?print=1`, '_blank')}><DocIcon /></button></span>}
-                <button type="button" className={`msp-tog ${open[b.invoiceNo] ? 'on' : ''}`} aria-expanded={!!open[b.invoiceNo]} aria-label={open[b.invoiceNo] ? 'Hide measurements' : 'Show measurements'} onClick={() => setOpen(o => ({ ...o, [b.invoiceNo]: !o[b.invoiceNo] }))}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button></div>
+            <header className="msp-row">
+              <div className="msp-c id"><b className="oid">{b.invoiceNo}</b><small>{dmy(b.billDate)}</small></div>
+              <div className="msp-c who"><b>{b.customerName || 'Walk-in customer'}</b><small>{b.customerPhone || '—'}</small></div>
+              <div className="msp-c items">{b.items.map(i => i.name).slice(0, 2).join(', ')}{b.items.length > 2 ? ` +${b.items.length - 2}` : ''}<small>{b.items.length} {b.items.length === 1 ? 'item' : 'items'}</small></div>
+              <div className="msp-c st">{b.status === 'cancelled' ? <span className="msp-pill red">Cancelled</span>
+                : <select className={`msp-sel ${b.status}`} value={b.status} aria-label={`Status of ${b.invoiceNo}`} onChange={e => setTailoring(b, e.target.value)}><option value="pending">Pending</option><option value="completed">Completed</option></select>}</div>
+              <div className="msp-c act"><span className="dpos-rowact">
+                <button type="button" className="ra eye" title="Order details" aria-label="Order details" onClick={() => openDetails(b.invoiceNo)}><EyeIcon /></button>
+                {b.shareToken && <button type="button" className="ra doc" title="Invoice preview" aria-label="Invoice preview" onClick={() => setPv({ invoiceNo: b.invoiceNo, shareToken: b.shareToken })}><DocIcon /></button>}
+                <button type="button" className={`msp-tog ${open[b.invoiceNo] ? 'on' : ''}`} aria-expanded={!!open[b.invoiceNo]} aria-label={open[b.invoiceNo] ? 'Hide measurements' : 'Show measurements'} title="Measurements" onClick={() => setOpen(o => ({ ...o, [b.invoiceNo]: !o[b.invoiceNo] }))}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+              </span></div>
             </header>
             {open[b.invoiceNo] && (
               <div className="msp-body">
@@ -72,6 +78,7 @@ export default function PosMeasurements() {
               </div>)}
           </article>))}</div>)}
       {pv && <InvoicePreview row={pv} onClose={() => setPv(null)} />}
+      {det && <QuickDetails row={{ invoiceNo: det.no }} sale={det.sale} onClose={() => setDet(null)} />}
     </div>
   );
 }

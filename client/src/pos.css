@@ -826,3 +826,31 @@ div.dpos .adv-pill.completed { background: #e4f5ea; color: #15803d; border-color
 div.dpos .adv-mark { border: 0; background: none; padding: 0; font-size: 10px; font-weight: 800; letter-spacing: .06em; color: #2563eb; cursor: pointer } div.dpos .adv-mark.back { color: #8a8290 }
 div.dpos .adv-mark:hover { text-decoration: underline }
 @media (max-width: 900px) { div.dpos .adv-kpis.three { grid-template-columns: minmax(0, 1fr) !important } }
+
+/* ===== Order History (reference layout, Dhanya colours) ===== */
+div.dpos .dpos-ordcard { padding: 0 !important; overflow: hidden }
+div.dpos table.dpos-ord th { padding: 16px 18px !important; font-size: 11px !important; letter-spacing: .06em; color: #17131a; background: #fff; border-bottom: 1px solid #ece6ee }
+div.dpos table.dpos-ord td { padding: 16px 18px !important; vertical-align: middle; border-bottom: 1px solid #f3eff4 }
+div.dpos table.dpos-ord td.oid { font-weight: 700 !important; font-size: 13px }
+div.dpos table.dpos-ord .ord-tags { display: inline-grid; gap: 4px; justify-items: start }
+div.dpos table.dpos-ord .ord-tags .dpos-tag { height: 20px; padding: 0 8px; display: inline-flex; align-items: center; border: 1px solid #8a8290 !important; border-radius: 5px !important; background: #f6f3f7 !important; color: #3a3540 !important; font-size: 9.5px !important; font-weight: 800; letter-spacing: .06em; text-transform: uppercase }
+div.dpos table.dpos-ord td.due { color: #5a1560 !important; font-weight: 800 !important; font-size: 15px }
+div.dpos table.dpos-ord .dpos-pill.ok { background: #e4f5ea !important; color: #15803d !important; border: 0 !important; font-weight: 800; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; height: 26px; padding: 0 12px }
+div.dpos table.dpos-ord tbody tr:hover td { background: #fcfaf7 }
+
+/* ===== Measurements: one row per bill, like Order History ===== */
+div.dpos .msp-list { background: #fff; border: 1px solid #ece6ee; border-radius: 18px; overflow: hidden; display: block !important }
+div.dpos .msp-card { border: 0 !important; border-radius: 0 !important; border-bottom: 1px solid #f3eff4 !important; box-shadow: none !important; margin: 0 !important; background: #fff }
+div.dpos .msp-card:last-child { border-bottom: 0 !important }
+div.dpos .msp-card header.msp-row { display: grid !important; grid-template-columns: minmax(150px, 1fr) minmax(150px, 1.1fr) minmax(160px, 1.4fr) 150px auto; align-items: center; gap: 14px; padding: 14px 18px !important; cursor: default }
+div.dpos .msp-c { display: grid; gap: 2px; min-width: 0; font-size: 13px }
+div.dpos .msp-c b { font-weight: 700 } div.dpos .msp-c small { font-size: 11.5px; color: #8a8290 }
+div.dpos .msp-c.items { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block } div.dpos .msp-c.items small { display: block }
+div.dpos .msp-c.act { justify-self: end } div.dpos .msp-c.act .dpos-rowact { gap: 8px }
+div.dpos .msp-sel { height: 34px; width: 100%; padding: 0 12px; border-radius: 10px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; border: 1px solid #f1d58f; background: #fff3d6; color: #8a5a00 }
+div.dpos .msp-sel.completed { border-color: #bfe3cd; background: #e4f5ea; color: #15803d }
+div.dpos .msp-body { border-top: 1px dashed #ece6ee }
+@media (max-width: 900px) {
+  div.dpos .msp-card header.msp-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important }
+  div.dpos .msp-c.items { grid-column: 1 / -1 } div.dpos .msp-c.act { justify-self: end }
+}

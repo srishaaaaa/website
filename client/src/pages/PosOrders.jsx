@@ -112,7 +112,7 @@ export function OrderHistory({ tick, manager, openInvoice, onChanged }) {
         {!rows ? <Empty>Loading…</Empty> : !rows.length ? <Empty>No orders match.</Empty> : (
           <div className="dpos-tw"><table className="dpos-ord"><thead><tr><th>Order ID</th><th>Date &amp; time</th><th>Customer name</th><th>Mobile number</th><th>Source</th><th>Total due</th><th className="r">Status</th></tr></thead>
             <tbody>{onlineRows.slice(0, shown).map(r => { const dt = dtShort(r.createdAt); return (
-              <Fragment key={r.invoiceNo}><tr className={`${r.status === 'voided' ? 'voided' : ''} click`} onClick={e => { if (!e.target.closest('a,button')) toggle(r.invoiceNo) }} title="Show the invoice details">
+              <Fragment key={r.invoiceNo}><tr className={r.status === 'voided' ? 'voided' : ''}>
                 <td className="oid">{r.invoiceNo}{r.returnCount > 0 && <span className="ret-badge" title={`${r.returnCount} return bill${r.returnCount > 1 ? 's' : ''}`}>{r.fullyReturned ? 'RETURNED' : 'PART RETURN'}</span>}</td>
                 <td><b>{longDate(r.billDate)}</b><div className="muted small">{dt.t}</div></td>
                 <td><b>{r.customerName || 'Guest'}</b></td>
@@ -140,7 +140,7 @@ export function OrderHistory({ tick, manager, openInvoice, onChanged }) {
 }
 
 // The eye button: a read-only "Order Details" sheet for one invoice.
-function QuickDetails({ row, sale, onClose }) {
+export function QuickDetails({ row, sale, onClose }) {
   const varText = i => [i.variant?.size, i.variant?.color && i.variant.color !== 'Default' ? i.variant.color : ''].filter(Boolean).join(', ');
   const rows = [];
   if (sale?.returns?.length) rows.push({ label: 'Returned (' + sale.returns.map(x => x.returnNo).join(', ') + ')', value: '-' + inr(sale.returns.reduce((t, x) => t + x.total, 0)), tone: 'bad' });
