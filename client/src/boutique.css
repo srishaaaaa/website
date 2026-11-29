@@ -417,3 +417,11 @@ h1, h2, h3, .serif { font-family: var(--serif); font-weight: 700; letter-spacing
 }
 @media (max-width: 699px) { .bh .bh-cta { position: static !important; padding: 0 !important; margin-left: 0 !important; margin-right: 0 !important } .bh .bh-cta .bh-btn { width: 100% !important; min-width: 0 !important; margin: 0 !important; transform: none } }
 @media (max-width: 699px) { .bh .bh-cta > .mag { padding: 0 !important; margin: 0 !important; display: block !important; width: 100% !important } }
+/* phones: the photo fades into plum behind the words, so the text never sits on the picture */
+@media (max-width: 699px) {
+  .bh .bh-model { overflow: hidden }
+  .bh .bh-model::after { content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    background: linear-gradient(180deg, rgba(40, 6, 40, .15) 0%, rgba(40, 6, 40, .35) 18%, rgba(40, 6, 40, .82) 34%, rgba(36, 5, 38, .94) 48%, #26052a 100%),
+                linear-gradient(90deg, rgba(36, 5, 38, .85) 0%, rgba(36, 5, 38, .4) 70%, rgba(36, 5, 38, .2) 100%) }
+  .bh .bh-panel, .bh .bh-panel * { text-shadow: 0 1px 10px rgba(20, 2, 22, .6) }
+}
