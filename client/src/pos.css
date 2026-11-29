@@ -802,3 +802,27 @@ div.dpos .bp-sum .dpos-cta.amber { background: #fff !important; color: #b4690e !
 div.dpos .bp-sum > .dpos-cta, div.dpos .bp-sum > button, div.dpos .bp-sum > div:not(.dpos-head), div.dpos .bp-sum > section, div.dpos .bp-sum > label, div.dpos .bp-sum > p { width: auto !important; max-width: none !important; box-sizing: border-box }
 div.dpos .bp-sum > .dpos-cta { display: flex !important; align-items: center; justify-content: center; gap: 8px; width: calc(100% - 40px) !important }
 div.dpos .bp-cust .dpos-grid > .bp-addr { grid-column: span 2 !important }
+
+/* ===== Advance Orders (reference layout, Dhanya colours) ===== */
+div.dpos .adv-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px }
+div.dpos .adv-kpis.three { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 14px !important; margin-bottom: 16px }
+div.dpos .adv-k3 { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 18px; background: #fff; border: 1px solid #ece6ee; border-radius: 16px; min-width: 0 }
+div.dpos .adv-k3 > div { display: grid; gap: 4px; min-width: 0 }
+div.dpos .adv-k3 span { font-size: 11px; font-weight: 800; letter-spacing: .06em; color: #5a1560 }
+div.dpos .adv-k3 b { font-size: 24px; font-weight: 800; color: #17131a; white-space: nowrap }
+div.dpos .adv-k3 small { font-size: 11.5px; color: #6f6875; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+div.dpos .adv-k3 > i { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 12px }
+div.dpos .adv-k3 > i.rose { background: #fde8ea; color: #c0262d } div.dpos .adv-k3 > i.blue { background: #e4eefc; color: #2563eb } div.dpos .adv-k3 > i.green { background: #e4f5ea; color: #15803d }
+div.dpos .adv-bar { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 16px; background: #fff; border: 1px solid #ece6ee; border-radius: 16px; flex-wrap: wrap }
+div.dpos .adv-bar .adv-search { flex: 1 1 320px; min-width: 0 } div.dpos .adv-bar .adv-search input { height: 40px !important; border-radius: 10px !important }
+div.dpos .adv-bar .adv-chips { display: flex; gap: 6px; flex-wrap: wrap }
+div.dpos .adv-bar .adv-chips button { height: 32px; padding: 0 14px; border: 0; border-radius: 8px; background: #f1eef3; font-size: 11px; font-weight: 800; letter-spacing: .04em; color: #17131a; cursor: pointer }
+div.dpos .adv-bar .adv-chips button.on { background: #5a1560; color: #fff }
+div.dpos table:has(.adv-stc) th { color: #5a1560 }
+div.dpos .adv-stc { display: grid; justify-items: start; gap: 4px }
+div.dpos .adv-pill { display: inline-flex; align-items: center; height: 22px; padding: 0 10px; border-radius: 6px; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; border: 1px solid transparent }
+div.dpos .adv-pill.pending { background: #fff3d6; color: #8a5a00; border-color: #f1d58f } div.dpos .adv-pill.ready { background: #e4eefc; color: #1d4ed8; border-color: #bcd3f7 }
+div.dpos .adv-pill.completed { background: #e4f5ea; color: #15803d; border-color: #bfe3cd } div.dpos .adv-pill.cancelled { background: #fde8ea; color: #c0262d; border-color: #f6c6cb }
+div.dpos .adv-mark { border: 0; background: none; padding: 0; font-size: 10px; font-weight: 800; letter-spacing: .06em; color: #2563eb; cursor: pointer } div.dpos .adv-mark.back { color: #8a8290 }
+div.dpos .adv-mark:hover { text-decoration: underline }
+@media (max-width: 900px) { div.dpos .adv-kpis.three { grid-template-columns: minmax(0, 1fr) !important } }
