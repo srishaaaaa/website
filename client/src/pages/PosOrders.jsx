@@ -287,13 +287,10 @@ export function AdvanceModal({ total, onClose, onSave }) {
     <Modal className="adv" title="Save as Advance Order" sub="Not counted as revenue until fully paid" onClose={onClose}>
       <form onSubmit={submit} className="adv-form">
         <div className="adv-total"><span>ORDER TOTAL</span><b>{inr(total)}</b></div>
-        <div className="adv-pair">
-          <label className="adv-l">DEPOSIT AMOUNT (₹) *<input autoFocus inputMode="decimal" value={dep} onChange={e => setDep(e.target.value)} placeholder="0.00" /></label>
-          <label className="adv-l">EXPECTED DELIVERY DATE<input type="date" min={todayStr()} value={date} onChange={e => setDate(e.target.value)} /></label>
-        </div>
-        {deposit > 0 && deposit <= total && <p className="adv-due">Balance due: {inr(total - deposit)}</p>}
+        <label className="adv-l">DEPOSIT AMOUNT (₹) *<input autoFocus inputMode="decimal" value={dep} onChange={e => setDep(e.target.value)} placeholder="0.00" />{deposit > 0 && deposit <= total && <small className="adv-due">Balance due: {inr(total - deposit)}</small>}</label>
         <div><p className="adv-l">DEPOSIT PAYMENT MODE</p>
           <PayPicker value={pay} onChange={setPay} amount={deposit} label="Deposit payment mode" /></div>
+        <label className="adv-l">EXPECTED DELIVERY DATE<input type="date" min={todayStr()} value={date} onChange={e => setDate(e.target.value)} /></label>
         <label className="adv-l">NOTES (OPTIONAL)<textarea rows={2} maxLength={500} value={notes} onChange={e => setNotes(e.target.value)} placeholder="e.g. Colour preference, follow-up needed…" /></label>
         <Err>{err}</Err>
         <button className="adv-go" disabled={busy}><ClockIcon /> {busy ? 'SAVING…' : 'CONFIRM ADVANCE ORDER'}</button>

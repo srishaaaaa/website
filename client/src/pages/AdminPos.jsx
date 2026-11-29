@@ -282,7 +282,7 @@ function Billing({ channel, shop, onSale, onAdvance }) {
           <div className="dpos-grid">
             <label className="f">Customer name<input value={cust.name} onChange={e => setCust({ ...cust, name: e.target.value })} placeholder="Walk-in customer" autoComplete="off" /></label>
             <label className="f">Mobile number (WhatsApp)<input value={cust.phone} inputMode="tel" onChange={e => setCust({ ...cust, phone: e.target.value })} onBlur={lookup} placeholder="Enter 10-digit number" autoComplete="off" /></label>
-            <label className="f">Bill date · custom / past<input type="date" max={todayStr()} value={billDate} onChange={e => setBillDate(e.target.value || todayStr())} /></label>
+            <label className="f bp-date"><span className="bp-dl"><Icon n="calendar" size={13} />Bill date<em>Custom / past</em></span><input type="date" max={todayStr()} value={billDate} onChange={e => setBillDate(e.target.value || todayStr())} /></label>
             {!ws && <label className="f">Date of birth (for birthday offers)<input type="date" max={todayStr()} value={cust.dob} onChange={e => setCust({ ...cust, dob: e.target.value })} />{cust.dob && cust.phone.replace(/\D/g, '').length < 10 && <small className="dpos-warn">Add the 10-digit mobile number too, so the birthday is saved to the Date of Birth panel.</small>}</label>}
             <label className="f bp-addr" style={{ gridColumn: ws ? '1 / -1' : 'span 2' }}>Customer address (optional)<input value={cust.address} maxLength={300} onChange={e => setCust({ ...cust, address: e.target.value })} placeholder="Enter full address" /></label>
           </div>
@@ -312,8 +312,13 @@ function Billing({ channel, shop, onSale, onAdvance }) {
 
       <div className="dpos-col dpos-sticky">
         <section className="dpos-card bp-sum"><div className="dpos-head" style={{ marginBottom: 10 }}><h2 style={{ marginBottom: 0 }}><Icon n="orders" size={20} />Current order{lines.length > 0 && <b key={added?.id ?? 0} className="dpos-count">{lines.reduce((a, l) => a + l.qty, 0)}</b>}</h2>
-</div>
-          <div className="bp-source"><span>SOURCE</span><span className="dpos-pill">{ws ? 'Wholesale' : 'Offline'}</span></div>
+<span className="bp-live"><i />{ws ? 'WHOLESALE' : source === 'online' ? 'ONLINE ORDER' : 'OFFLINE (POS)'}</span></div>
+          <div className="bp-summary">
+            <div className="bp-srow"><span>SOURCE</span><span className="bp-tag">{ws ? 'WHOLESALE' : source === 'online' ? 'ONLINE' : 'OFFLINE'}</span></div>
+            <div className="bp-srow"><span>CUSTOMER</span><b>{cust.name.trim() || '—'}</b></div>
+            <div className="bp-srow"><span>PHONE</span><b>{cust.phone.trim() || '—'}</b></div>
+            <div className="bp-sitems">{priced.length ? priced.map((l, n) => <div key={n}><span>{l.name || 'Item'} <small>× {l.qty}</small></span><b>{inr(l.price * l.qty)}</b></div>) : <em>No items added yet</em>}</div>
+          </div>
           <div className="bp-disc">
             <div><p className="bp-l">MANUAL DISCOUNT</p>
           <div className="bp-disc-in">

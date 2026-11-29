@@ -746,3 +746,59 @@ div.dpos .ol-tools .ol-fs { min-width: 92px; justify-content: center; text-trans
 div.dpos .ol-tools .ra:disabled { opacity: .3 }
 
 html body div.dpos .xp-search input[type=search] { padding-left: 40px !important }
+
+/* ===== Billing panel (reference layout, Dhanya colours) ===== */
+div.dpos .dpos-bill { gap: 20px !important; align-items: start }
+div.dpos .dpos-bill .dpos-card { border-radius: 18px !important; border: 1px solid #ece6ee !important; box-shadow: 0 1px 2px rgba(23, 19, 26, .04) !important; padding: 20px 22px !important }
+div.dpos .dpos-bill .dpos-card h2 { display: flex; align-items: center; gap: 10px; font-size: 17px !important; font-weight: 800 }
+div.dpos .dpos-bill .dpos-card h2 > svg { color: #5a1560 }
+/* customer details */
+div.dpos .bp-cust .dpos-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 14px 16px !important }
+div.dpos .bp-cust .f { font-size: 10.5px !important; font-weight: 800 !important; letter-spacing: .1em !important; gap: 8px !important }
+div.dpos .bp-cust input { height: 42px !important; border-radius: 10px !important; font-size: 14px !important }
+div.dpos .bp-dl { display: flex; align-items: center; gap: 6px } div.dpos .bp-dl svg { color: #5a1560 }
+div.dpos .bp-dl em { margin-left: auto; font-style: normal; font-size: 9.5px; letter-spacing: .12em; color: #a1306e; text-transform: uppercase }
+div.dpos .bp-cust .bp-addr { grid-column: 1 / -1 !important }
+/* order items header buttons */
+div.dpos .dpos-bill .dpos-card > .dpos-head .dpos-btn { height: 36px; padding: 0 14px !important; border-radius: 10px !important; font-size: 11px !important; letter-spacing: .06em }
+/* current order */
+div.dpos .bp-sum { padding: 0 !important; overflow: hidden }
+div.dpos .bp-sum > .dpos-head { padding: 18px 20px !important; margin: 0 !important; border-bottom: 1px solid #efeaf1; display: flex; align-items: center; justify-content: space-between }
+div.dpos .bp-sum > *:not(.dpos-head) { margin-left: 20px !important; margin-right: 20px !important }
+div.dpos .bp-sum > *:last-child { margin-bottom: 20px !important }
+div.dpos .bp-live { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 12px; border: 1px solid #e3dde6; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .06em; color: #3a3540 }
+div.dpos .bp-live i { width: 6px; height: 6px; border-radius: 50%; background: #17131a }
+div.dpos .bp-summary { margin-top: 16px !important; margin-bottom: 14px !important; padding: 14px 16px; border: 1px solid #ece6ee; border-radius: 14px; background: #fff; display: grid; gap: 6px }
+div.dpos .bp-srow { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12.5px } div.dpos .bp-srow > span:first-child { font-weight: 600; color: #3a3540 }
+div.dpos .bp-srow b { font-weight: 700; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+div.dpos .bp-tag { height: 20px; padding: 0 8px; display: inline-flex; align-items: center; border: 1px solid #17131a; border-radius: 5px; font-size: 9.5px; font-weight: 800; letter-spacing: .06em }
+div.dpos .bp-sitems { margin-top: 4px; padding-top: 10px; border-top: 1px solid #efeaf1; display: grid; gap: 4px; max-height: 140px; overflow-y: auto }
+div.dpos .bp-sitems > div { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px } div.dpos .bp-sitems > div > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap } div.dpos .bp-sitems small { color: #8a8290 }
+div.dpos .bp-sitems em { text-align: center; font-size: 12px; color: #6f6875; padding: 6px 0 }
+div.dpos .bp-sum .dpos-grand span { font-size: 16px; font-weight: 800 } div.dpos .bp-sum .dpos-grand b { color: #5a1560 }
+div.dpos .bp-sum .dpos-pills button.on, div.dpos .bp-sum .dpos-pills button[aria-checked="true"] { background: #5a1560 !important; border-color: #5a1560 !important; color: #fff !important }
+div.dpos .bp-sum .dpos-two { border-radius: 999px !important; padding: 4px !important } div.dpos .bp-sum .dpos-two button.on { background: #1d1a1f !important; color: #fff !important; border-radius: 999px !important }
+div.dpos .bp-sum .dpos-cta { height: 48px !important; border-radius: 12px !important; font-size: 12px !important; letter-spacing: .1em !important; margin-top: 8px }
+div.dpos .bp-sum .dpos-cta.bp-wa { background: #5a1560 !important; color: #fff !important; box-shadow: 0 8px 18px rgba(90, 21, 96, .22) }
+div.dpos .bp-sum .dpos-cta.bp-wa:disabled { background: #cbb8cd !important; box-shadow: none }
+div.dpos .bp-sum .dpos-cta.amber { background: #fff !important; color: #b4690e !important; border: 1.5px solid #e9a23b !important }
+@media (max-width: 1100px) { div.dpos .bp-cust .dpos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important } }
+
+/* Save as Advance Order: simple single column, compact (reference size) */
+.dpos-modal .dpos-sheet.adv { width: min(450px, calc(100vw - 24px)) !important; max-width: none !important; border-radius: 18px !important }
+.dpos-modal .dpos-sheet.adv .dpos-mhead { padding: 18px 20px 12px !important; margin: 0 20px !important; padding-left: 0 !important; padding-right: 0 !important; border-bottom: 1px solid #ece6ee }
+.dpos-modal .dpos-sheet.adv .dpos-mhead b { font-size: 18px !important; color: #17131a }
+.dpos-modal .dpos-sheet.adv .dpos-mhead small { color: #b4690e !important; font-size: 10.5px !important; letter-spacing: .04em }
+.dpos-modal .adv-form { gap: 14px !important; padding: 16px 20px 20px !important }
+.dpos-modal .adv-form .adv-total { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px !important; border-radius: 10px; background: #fff3d6; border: 1px solid #f1d58f; font-size: 11px; font-weight: 800; color: #8a5a00 }
+.dpos-modal .adv-form .adv-total b { font-size: 12px; color: #8a5a00 }
+.dpos-modal .adv-form .adv-l { display: grid; gap: 6px; font-size: 11px !important; font-weight: 800; letter-spacing: .02em; color: #17131a }
+.dpos-modal .adv-form .adv-l p, .dpos-modal .adv-form p.adv-l { margin: 0 0 6px }
+.dpos-modal .adv-form input:not([type=checkbox]) { height: 40px !important; padding: 0 12px !important; border-radius: 9px !important; font-size: 14px !important }
+.dpos-modal .adv-form input:focus { border-color: #e9a23b !important; box-shadow: 0 0 0 3px rgba(233, 162, 59, .15) !important }
+.dpos-modal .adv-form textarea { min-height: 58px; border-radius: 9px !important; font-size: 13.5px !important }
+.dpos-modal .adv-form .adv-due { font-size: 11.5px; font-weight: 700; color: #b4232c; letter-spacing: 0 }
+.dpos-modal .adv-form .adv-go { height: 42px !important; padding: 0 !important; border-radius: 9px !important; background: #f2a516 !important; color: #fff !important; font-size: 12px !important; letter-spacing: .08em; box-shadow: 0 6px 14px rgba(242, 165, 22, .25) }
+div.dpos .bp-sum > .dpos-cta, div.dpos .bp-sum > button, div.dpos .bp-sum > div:not(.dpos-head), div.dpos .bp-sum > section, div.dpos .bp-sum > label, div.dpos .bp-sum > p { width: auto !important; max-width: none !important; box-sizing: border-box }
+div.dpos .bp-sum > .dpos-cta { display: flex !important; align-items: center; justify-content: center; gap: 8px; width: calc(100% - 40px) !important }
+div.dpos .bp-cust .dpos-grid > .bp-addr { grid-column: span 2 !important }
