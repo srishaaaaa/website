@@ -100,7 +100,7 @@ export function Checkout() {
       <aside className="co-bag"><h2 className="eyebrow">Your bag</h2><BagLines compact /><BagTotals />
         <ul className="co-trust"><li>✓ Prices include GST</li><li>✓ Secure payment by Razorpay</li><li>✓ Totals calculated on our server</li></ul></aside>
       <form className="co-form" onSubmit={confirm}>
-        <div className="co-head"><h1 className="serif">Checkout</h1>
+        <div className="co-head"><h1 className="serif">Checkout</h1><p className="co-pb-h co-ship">Shipping Address</p>
           <ol className="co-steps" aria-label="Steps"><li className="done">Bag</li><li className="on">Details</li><li>Payment</li></ol></div>
         {test && <p className="small gold">Test mode — no real money is moved.</p>}
         {FIELDS.map(([k, l, ac]) => <label key={k} className="field"><span>{l}</span><input required autoComplete={ac} type={k === 'email' ? 'email' : 'text'} value={f[k]} onChange={set(k)} /></label>)}
@@ -109,6 +109,9 @@ export function Checkout() {
           <small className="muted">Delivery is charged by your region and the weight of your bag: {cartInfo.shipping?.amount ? inr(cartInfo.shipping.amount) : 'Complimentary'}</small></label>}
         {cartInfo.hasIssues && <p role="alert" className="err">Some items in your bag are no longer available in the requested quantity. Please review your bag.</p>}
         {err && <p role="alert" className="err">{err}</p>}
+        <div className="co-paybox" aria-label="Payment methods"><p className="co-pb-h">Payment Method</p>
+          {[['UPI', 'GPay · PhonePe · Paytm'], ['Credit / Debit Card', 'Visa · Mastercard · RuPay'], ['Net Banking', 'All major banks'], ['Wallets', 'Paytm · Amazon Pay and more']].map(([t, s2]) => <div key={t}><i aria-hidden="true" /><b>{t}</b><small>{s2}</small></div>)}
+          <p className="co-pb-note">You choose the method on the secure Razorpay page.</p></div>
         <button className="btn solid wide" disabled={busy || cartInfo.hasIssues}>{busy ? 'PROCESSING…' : `PAY ${inr(total)}`}</button>
         <p className="muted small">Totals, GST and shipping are calculated on our server. Payments are verified by signature before any order is marked paid.</p>
       </form>

@@ -116,6 +116,12 @@ export default function Product() {
     <div className="pdp-wrap">
       <nav className="crumbs" aria-label="Breadcrumb"><Link to="/shop">Shop</Link><span aria-hidden="true">/</span>{p.category && <><Link to={`/shop?category=${p.category_slug}`}>{p.category}</Link><span aria-hidden="true">/</span></>}<span aria-current="page">{p.name}</span></nav>
       <div className="pdp">
+        <div className="pdp-top" aria-label="Product actions">
+          <button type="button" onClick={() => (window.history.length > 1 ? window.history.back() : (window.location.href = '/shop'))} aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+          <span />
+          {typeof navigator !== 'undefined' && navigator.share && <button type="button" onClick={() => navigator.share({ title: p.name, url: window.location.href }).catch(() => {})} aria-label="Share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7" /></svg></button>}
+          <button type="button" className={liked ? 'on' : ''} onClick={() => toggleWish(p.slug, p.name)} aria-pressed={liked} aria-label={liked ? 'Remove from wishlist' : 'Save to wishlist'}><svg width="18" height="18" viewBox="0 0 24 24" fill={liked ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.3A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.6c0 5.7-7.5 10.3-7.5 10.3Z" /></svg></button>
+        </div>
         <Gallery key={color || 'all'} p={p} color={color} />
         <div className="pdp-info">
           <p className="eyebrow">{p.category}</p>
@@ -139,16 +145,12 @@ export default function Product() {
           </div>
           {total < 1 && <p className="err small">This piece is currently sold out.</p>}
 
-          <div className="dr-box">
-            <h3>DELIVERY &amp; RETURNS</h3>
-            <ul>
-              {deliveryLines.map((t, i) => <li key={i}>{t}</li>)}
-              <li>{p.gst_rate > 0 ? `Price includes ${p.gst_rate}% GST, itemised at checkout and on your bill` : 'This piece carries no GST'}</li>
-              <li>Made-to-measure and altered garments are non-returnable</li>
-              <li>Questions about fit or fabric? Message us on WhatsApp before you order</li>
-            </ul>
-          </div>
           <Accordion title="Product details" open><div className="pdp-text">{(p.description || 'Details for this piece will be added soon.').split(/\n\s*\n/).map((para, i) => <p key={i}>{para.split(/(\*\*[^*]+\*\*)/g).map((t, k) => /^\*\*[^*]+\*\*$/.test(t) ? <strong key={k}>{t.slice(2, -2)}</strong> : t)}</p>)}</div></Accordion>
+          <Accordion title="Shipping & Returns"><ul className="dr-short">
+            <li>{deliveryLines[0] || 'Delivered within 5 to 7 working days across India.'}</li>
+            {dinfo?.freeOver ? <li>Free delivery on orders of {inr(dinfo.freeOver)} or more.</li> : null}
+            <li>Made-to-measure and altered garments are non-returnable.</li>
+          </ul></Accordion>
         </div>
       </div>
 
@@ -166,7 +168,8 @@ export default function Product() {
       )}
 
       <div className="sticky-buy" aria-hidden={false}>
-        <div><strong>{inr(p.price)}</strong><span className="muted small"> {p.name}</span></div>
+        <div className="sb-info"><strong>{inr(p.price)}</strong><span className="muted small"> {p.name}</span></div>
+        <button type="button" className={`sb-wish ${liked ? 'on' : ''}`} onClick={() => toggleWish(p.slug, p.name)} aria-pressed={liked}><svg width="17" height="17" viewBox="0 0 24 24" fill={liked ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.3A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.6c0 5.7-7.5 10.3-7.5 10.3Z" /></svg>{liked ? 'In Wishlist' : 'Add to Wishlist'}</button>
         <button className="btn solid" onClick={variant ? add : () => { document.querySelector('.pdp-info fieldset:last-of-type')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); toast('Please select a size.') }} disabled={variant && variant.stock < 1}>{variant ? label : 'SELECT SIZE'}</button>
       </div>
     </div>
