@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { installInstantSelect } from '../lib/instantSelect';
 import { Link, NavLink, Navigate, useLocation } from 'react-router-dom';
 import { useStaffAccess } from '../lib/staffAccess';
@@ -70,6 +70,8 @@ export const NAV = [
 // Every admin page draws its own sidebar, so its scroll position is kept here: opening a panel near the bottom
 // no longer jumps the sidebar back to the top.
 const sideScroll = { top: 0, left: 0 };
+// Hide the menu to give the page the full screen; remembered on this device.
+const readHidden = () => { try { return localStorage.getItem('dhanya.sideHidden') === '1' } catch { return false } };
 
 export default function AdminShell({ title, sub, actions, children }) {
   const side = useRef();
@@ -97,9 +99,12 @@ export default function AdminShell({ title, sub, actions, children }) {
   const here = pages && allNav.filter(p => pathname === p || pathname.startsWith(p + '/')).sort((a, b) => b.length - a.length)[0];
   if (pages && here && !pages.includes(here)) return <Navigate to={pages.find(p => allNav.includes(p)) || '/'} replace />;
   const initial = (user?.name || user?.email || 'A').trim()[0].toUpperCase();
+  const [hidden, setHidden] = useState(readHidden);
+  const toggleSide = () => setHidden(h => { const n = !h; try { localStorage.setItem('dhanya.sideHidden', n ? '1' : '0') } catch { /* storage unavailable */ } return n });
   return (
-    <div className="dpos">
+    <div className={`dpos ${hidden ? 'side-off' : ''}`}>
       <nav className="dpos-side" aria-label="Admin sections" ref={side} onScroll={e => { sideScroll.top = e.currentTarget.scrollTop; sideScroll.left = e.currentTarget.scrollLeft }}>
+        <button type="button" className="dpos-side-x" title="Close menu" aria-label="Close menu (full screen)" onClick={toggleSide}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
         <Link to="/admin/billing" className="dpos-brand" aria-label={nm}><span className="wm-text"><b>{nm.split(' ')[0]}</b><i>{nm.split(' ').slice(1).join(' ') || 'Boutique'}</i></span><i className="dpos-role">{user?.role === 'inventory' ? 'STOCK' : manager ? 'ADMIN' : 'CASHIER'}</i></Link>
         {NAV.map(g => {
           const items = g.roles && !g.roles.includes(user?.role) ? [] : g.items.filter(i => pages ? pages.includes(i[0]) : (!i[3] || manager));
@@ -111,7 +116,7 @@ export default function AdminShell({ title, sub, actions, children }) {
         })}
       </nav>
       <main className="dpos-main" id="main">
-        <div className="dpos-head"><div><h1>{title}</h1>{sub && <p className="sub">{sub}</p>}</div>
+        <div className="dpos-head">{hidden && <button type="button" className="dpos-side-open" title="Open menu" aria-label="Open menu" onClick={toggleSide}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button>}<div><h1>{title}</h1>{sub && <p className="sub">{sub}</p>}</div>
           <div className="dpos-head-r">{actions}<Link to="/" className="dpos-view">← View Store</Link><span className="dpos-av" title={user?.email} aria-label={`Signed in as ${user?.email || ''}`}>{initial}</span></div></div>
         {children}
         <footer className="dpos-foot">

@@ -966,3 +966,15 @@ div.dpos .adm-covers { display: grid !important; grid-template-columns: repeat(a
 @media (max-width: 760px) { div.dpos .adm-slots { grid-template-columns: minmax(0, 1fr) !important } }
 html body div.dpos .adm:has(.adm-slots) { display: grid !important; grid-template-columns: minmax(0, 1fr) !important }
 html body div.dpos .adm:has(.adm-slots) > * { grid-column: 1 / -1 }
+
+/* Close / open the admin menu (full-screen page) */
+div.dpos .dpos-side { position: relative }
+div.dpos .dpos-side-x { position: absolute; top: 14px; right: 12px; z-index: 2; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 9px; background: #f3eff4; color: #3a3540; cursor: pointer }
+div.dpos .dpos-side-x:hover { background: #e8e0ea }
+div.dpos .dpos-side-open { width: 40px; height: 40px; flex: none; display: grid; place-items: center; margin-right: 12px; border: 1px solid #e3dde6; border-radius: 11px; background: #fff; color: #330533; cursor: pointer; align-self: center }
+div.dpos .dpos-head:has(.dpos-side-open) { justify-content: flex-start } div.dpos .dpos-head:has(.dpos-side-open) .dpos-head-r { margin-left: auto }
+@media (min-width: 900px) {
+  html body div.dpos.side-off { grid-template-columns: minmax(0, 1fr) !important }
+  html body div.dpos.side-off > .dpos-side { display: none !important }
+}
+@media (max-width: 899px) { div.dpos .dpos-side-x, div.dpos .dpos-side-open { display: none !important } }

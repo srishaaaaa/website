@@ -229,7 +229,7 @@ export function OnlineRowTools({ x, manager, onStatus, noStatus, canVoid, onChan
       {!noStatus && <span className="ol-fc"><span className={`ol-fs fs-${st}`}>{st === 'shipped' ? '✓' : '▣'} {st}</span>{next && manager && <button type="button" className="ol-mark" onClick={() => mark(next)}>Mark {next}</button>}</span>}
       <div className="dpos-rowact">
         {x.phone && (x.invoiceNo
-          ? <button type="button" className="ra wa" title="Send on WhatsApp" aria-label="Send on WhatsApp" onClick={() => openWhatsApp(x.phone, async () => `📦 Your order ${x.orderNumber} is ${st}.\n\n` + await billMessageFor(x.invoiceNo)).catch(e => alert(e.message))}><WaIcon /></button>
+          ? <button type="button" className="ra wa" title="Send on WhatsApp" aria-label="Send on WhatsApp" onClick={() => openWhatsApp(x.phone, () => billMessageFor(x.invoiceNo, { note: x.orderNumber && !noStatus ? `📦 Your order ${x.orderNumber} is *${st}*.` : '' })).catch(e => alert(e.message))}><WaIcon /></button>
           : <a className="ra wa" title="Send on WhatsApp" aria-label="Send on WhatsApp" href={waLink(x.phone, waText || `Hello${x.customerName ? ' ' + x.customerName : ''} 👋\n📦 Your order ${x.orderNumber} is ${st}. Thank you for shopping with us! 🛍️`)} target="_blank" rel="noopener noreferrer"><WaIcon /></a>)}
         <button type="button" className="ra doc" title="Invoice preview" aria-label="Invoice preview" disabled={!has} onClick={() => setPreview({ invoiceNo: x.invoiceNo, shareToken: x.shareToken })}><DocIcon /></button>
         <button type="button" className="ra eye" title="Quick details" aria-label="Quick details" disabled={!has} onClick={() => load(s => setDetail(s))}><EyeIcon /></button>
