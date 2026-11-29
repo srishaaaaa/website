@@ -33,13 +33,13 @@ function HeroPhoto({ src, alt, pos }) {
   return <img src={src} alt={alt} fetchpriority="high" decoding="async" className={ok ? 'is-in' : ''} style={{ objectPosition: pos || '50% 18%' }} onLoad={() => setOk(true)} ref={el => { if (el && el.complete && el.naturalWidth && !ok) setOk(true) }} />;
 }
 
-// Phone hero designs to compare: ?hero=1 … ?hero=4 shows one (remembered on this device); ?hero=0 goes back to the current one.
+// Phone hero designs to compare: ?hero=1 … ?hero=8 shows one (remembered on this device); ?hero=0 goes back to the current one.
 function heroLook() {
   try {
     const q = new URLSearchParams(window.location.search).get('hero');
     if (q !== null) localStorage.setItem('dhanya.hero', q);
     const v = q ?? localStorage.getItem('dhanya.hero');
-    return /^[1-4]$/.test(v || '') ? `hv hv${v}` : '';
+    return /^[1-8]$/.test(v || '') ? `hv hv${v}` : '';
   } catch { return '' }
 }
 

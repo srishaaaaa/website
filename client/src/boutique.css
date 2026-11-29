@@ -514,3 +514,64 @@ h1, h2, h3, .serif { font-family: var(--serif); font-weight: 700; letter-spacing
 @media (min-width: 700px) { .bh.hv { } }
 @media (max-width: 699px) { .bh.hv4 .bh-row { margin-top: 384px !important } .bh.hv1 .bh-model::after { height: 62% !important; background: linear-gradient(180deg, rgba(38, 5, 42, 0) 0%, rgba(38, 5, 42, .88) 28%, #26052a 48%) !important } }
 @media (max-width: 699px) { .bh.hv4 .bh-model { top: 262px !important; height: 330px !important } }
+
+@media (max-width: 699px) {
+  /* 5 · Side by side: the photo fills the right half, the words on the left */
+  .bh.hv5, .bh.hv5 .bh-wrap, .bh.hv5 .bh-panel { min-height: 0 !important }
+  .bh.hv5 .bh-model { top: 84px !important; left: auto !important; right: 0 !important; width: 46% !important; height: 470px !important }
+  .bh.hv5 .bh-model .bh-arch { border-radius: 160px 0 0 160px !important; overflow: hidden; box-shadow: -2px 0 0 #d9b676 !important }
+  .bh.hv5 .bh-model .bh-arch img { object-position: 50% 15% !important }
+  .bh.hv5 .bh-model::after { display: none !important }
+  .bh.hv5 .bh-panel { padding: 104px 20px 30px !important; padding-right: 50% !important }
+  .bh.hv5 .bh-panel > .bh-pill { font-size: 8.5px !important; padding: 4px 10px 4px 4px !important; white-space: normal }
+  .bh.hv5 .bh-headline .et { font-size: 34px !important; line-height: 1.05 !important }
+  .bh.hv5 .bh-headline .et * { margin-left: 0 !important; padding-left: 0 !important }
+  .bh.hv5 .bh-orn { display: none !important }
+  .bh.hv5 .bh-desc { font-size: 12px !important; margin-top: 12px !important }
+  .bh.hv5 .bh-facts { display: none !important }
+  .bh.hv5 .bh-row { margin-top: 0 !important }
+  .bh.hv5 .bh-cta { position: absolute !important; left: 20px !important; right: 20px !important; top: 580px !important; width: auto !important }
+  .bh.hv5 .bh-feats { position: absolute !important; left: 20px; right: 20px; top: 712px; margin: 0 !important }
+  .bh.hv5 .bh-wrap { min-height: 840px !important }
+
+  /* 6 · Ivory page: light background, the photo across the top, plum words underneath */
+  .bh.hv6, .bh.hv6 .bh-wrap { background: #f7efe3 !important }
+  .bh.hv6 .bh-petals { display: none !important }
+  .bh.hv6 .bh-model { top: 0 !important; height: 440px !important }
+  .bh.hv6 .bh-model::after { height: 28% !important; background: linear-gradient(180deg, rgba(247, 239, 227, 0), #f7efe3) !important }
+  .bh.hv6 .bh-panel { padding: 440px 22px 30px !important }
+  .bh.hv6 .bh-panel > .bh-pill { position: absolute !important; top: 372px; left: 22px; background: #fff !important; color: #4a0f50 !important; border-color: #e6d3ad !important }
+  .bh.hv6 .bh-headline .et, .bh.hv6 .bh-headline .et * { color: #4a0f50 !important; text-shadow: none !important }
+  .bh.hv6 .bh-desc { color: #4a3d47 !important; text-shadow: none !important }
+  .bh.hv6 .bh-facts li { color: #6b1a70 !important; text-shadow: none !important }
+  .bh.hv6 .bh-link { color: #4a0f50 !important; border-color: #4a0f50 !important; text-shadow: none !important }
+  .bh.hv6 .bh-btn { background: linear-gradient(135deg, #6b1a70, #3d0a43) !important; color: #fff !important }
+  .bh.hv6 .bh-btn b { background: rgba(255, 255, 255, .18) !important }
+  .bh.hv6 .bh-feats { border-top-color: rgba(74, 15, 80, .15) !important }
+  .bh.hv6 .bh-feats li { color: #4a0f50 !important; text-shadow: none !important }
+  .bh.hv6 .bh-feats li + li { border-left-color: rgba(74, 15, 80, .15) !important }
+  .bh.hv6 .bh-feats svg { color: #b8862f !important }
+
+  /* 7 · Round portrait: the photo in a gold-ringed circle, everything centred */
+  .bh.hv7 .bh-model { top: 100px !important; left: calc(50% - 140px) !important; right: auto !important; width: 280px !important; height: 280px !important }
+  .bh.hv7 .bh-model .bh-arch { border-radius: 50% !important; overflow: hidden; box-shadow: 0 0 0 3px #d9b676, 0 0 0 10px #26052a, 0 0 0 11px rgba(217, 182, 118, .6), 0 24px 60px rgba(0, 0, 0, .45) !important }
+  .bh.hv7 .bh-model .bh-arch img { object-position: 50% 10% !important }
+  .bh.hv7 .bh-model::after { display: none !important }
+  .bh.hv7 .bh-panel { padding: 410px 22px 30px !important; text-align: center; align-items: center }
+  .bh.hv7 .bh-panel > .bh-pill { align-self: center }
+  .bh.hv7 .bh-headline .et, .bh.hv7 .bh-headline .et * { text-align: center !important; margin-left: 0 !important; padding-left: 0 !important; font-size: 42px !important }
+  .bh.hv7 .bh-orn { justify-content: center }
+  .bh.hv7 .bh-desc { margin: 0 auto !important }
+  .bh.hv7 .bh-facts, .bh.hv7 .bh-cta { align-items: center !important }
+
+  /* 8 · Framed: the photo inside a thin gold frame, words below, the two buttons side by side */
+  .bh.hv8 .bh-model { top: 92px !important; left: 20px !important; right: 20px !important; width: auto !important; height: 380px !important }
+  .bh.hv8 .bh-model .bh-arch { inset: 10px !important; height: auto !important; width: auto !important; overflow: hidden }
+  .bh.hv8 .bh-model::after { display: block !important; inset: 0 !important; top: 0 !important; height: auto !important; background: none !important; border: 1px solid #d9b676; box-shadow: inset 0 0 0 4px #26052a, inset 0 0 0 5px rgba(217, 182, 118, .5) }
+  .bh.hv8 .bh-panel { padding: 496px 20px 30px !important }
+  .bh.hv8 .bh-headline .et { font-size: 42px !important }
+  .bh.hv8 .bh-cta { flex-direction: row !important; align-items: center !important; gap: 14px !important }
+  .bh.hv8 .bh-cta > .mag { width: auto !important; flex: 1 }
+  .bh.hv8 .bh-cta .bh-btn { padding-left: 16px !important; font-size: 10px !important; letter-spacing: .08em !important }
+  .bh.hv8 .bh-cta > .bh-link { flex: none; font-size: 10px !important }
+}
