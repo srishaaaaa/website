@@ -262,7 +262,7 @@ function Billing({ channel, shop, onSale, onAdvance }) {
           {isGst && <select aria-label="GST rate" value={l.taxRate} onChange={e => patch(l.key, { taxRate: +e.target.value })}>{GST_RATES.map(r => <option key={r} value={r}>{r}% GST</option>)}</select>}
         </div>
       ) : (
-        <div className="dpos-catline ln-cols"><div className="ln-name"><b>{l.name}</b><div className="muted small">{l.detail}{l.sku ? ` · ${l.sku}` : ''} · {l.stock} in stock</div></div><span className="ln-price">{inr(l.price)}</span>{isGst && <select className="dpos-ln-gst" aria-label={`GST rate for ${l.name}`} value={l.taxRate ?? 0} onChange={e => patch(l.key, { taxRate: +e.target.value })}>{GST_RATES.map(r => <option key={r} value={r}>{r}% GST</option>)}</select>}</div>
+        <div className="dpos-catline ln-cols"><div className="ln-name"><b>{l.name}</b><div className="ln-meta">{l.detail && <span className="ln-chip">{l.detail}</span>}<span className={`ln-chip ${l.stock < 3 ? 'low' : 'ok'}`}>{l.stock} in stock</span></div>{l.sku && <div className="ln-sku" title={l.sku}>{l.sku}</div>}</div><span className="ln-price">{inr(l.price)}</span>{isGst && <select className="dpos-ln-gst" aria-label={`GST rate for ${l.name}`} value={l.taxRate ?? 0} onChange={e => patch(l.key, { taxRate: +e.target.value })}>{GST_RATES.map(r => <option key={r} value={r}>{r}% GST</option>)}</select>}</div>
       )}
       {l.measure && <div className="msr-line"><span className="msr-sum">{measureSummary(l.measure)}</span></div>}
       <div style={{ display: 'flex', gap: 8, alignItems: 'center', justifySelf: 'end' }}>
@@ -314,17 +314,19 @@ function Billing({ channel, shop, onSale, onAdvance }) {
         <section className="dpos-card bp-sum"><div className="dpos-head" style={{ marginBottom: 10 }}><h2 style={{ marginBottom: 0 }}><Icon n="orders" size={20} />Current order{lines.length > 0 && <b key={added?.id ?? 0} className="dpos-count">{lines.reduce((a, l) => a + l.qty, 0)}</b>}</h2>
 </div>
           <div className="bp-source"><span>SOURCE</span><span className="dpos-pill">{ws ? 'Wholesale' : 'Offline'}</span></div>
-          <p className="muted small" style={{ fontWeight: 800, letterSpacing: '.1em', margin: '0 0 6px' }}>MANUAL DISCOUNT</p>
-          <div className="dpos-grid" style={{ gridTemplateColumns: '110px 1fr', marginBottom: 12 }}>
+          <div className="bp-disc">
+            <div><p className="bp-l">MANUAL DISCOUNT</p>
+          <div className="bp-disc-in">
             <select aria-label="Discount type" value={disc.type} disabled={!!coupon} onChange={e => setDisc({ ...disc, type: e.target.value })}><option value="fixed">₹</option><option value="percent">%</option></select>
             <input inputMode="decimal" disabled={!!coupon} value={disc.value} onChange={e => setDisc({ ...disc, value: e.target.value })} placeholder="0" aria-label="Discount value" style={{ textAlign: 'right' }} />
-          </div>
-          {!ws && <div style={{ marginBottom: 12 }}>
+          </div></div>
+          {!ws && <div className="bp-coupon"><p className="bp-l">COUPON</p>
             <div style={{ display: 'flex', gap: 8 }}><input value={couponIn} onChange={e => setCouponIn(e.target.value.toUpperCase())} placeholder="Coupon code" aria-label="Coupon code" disabled={!!coupon} />
               {coupon ? <button className="dpos-btn ghost sm" onClick={() => { setCoupon(null); setCouponMsg(); setCouponIn('') }}>Remove</button> : <button className="dpos-btn sm" disabled={!couponIn.trim()} onClick={applyCoupon}>Apply</button>}</div>
             {couponMsg && <p className={couponMsg.ok ? 'dpos-ok' : 'dpos-err'} style={{ marginTop: 8 }}>{couponMsg.t}</p>}
           </div>}
-          <label className="f" style={{ marginBottom: 16 }}>Note (optional)<input value={notes} onChange={e => setNotes(e.target.value)} maxLength={500} placeholder="Shown on the bill" /></label>
+          </div>
+          <label className="f bp-note">Note (optional)<input value={notes} onChange={e => setNotes(e.target.value)} maxLength={500} placeholder="Shown on the bill" /></label>
           <div className="dpos-ledger">
             <div className="dpos-lrow"><span>Subtotal ({priced.reduce((t, l) => t + l.qty, 0)} items) {isGst && <small className="dpos-excl">EXCL. GST</small>}</span><b>{inr(bill.subtotal)}</b></div>
             {bill.discount > 0 && <div className="dpos-lrow"><span>Discount</span><span>− {inr(bill.discount)}</span></div>}

@@ -35,9 +35,21 @@ export function AdminOrders() {
     <AdminShell title="Online orders" sub="Orders placed on the website. In-store bills are under Retail billing.">
       {e && <p role="alert" className="dpos-err">{e}</p>}
       <div className="dpos-kpis">
-        <div className="dpos-kpi"><span>Paid orders</span><b>{s ? s.paidOrders : '…'}</b></div>
-        <div className="dpos-kpi"><span>Gross sales</span><b>{s ? inr(s.gross) : '…'}</b></div>
-        <div className="dpos-kpi"><span>Average order</span><b>{s ? inr(s.averageOrder) : '…'}</b></div>
+        {(() => {
+          // the boxes follow the Period filter: what was ordered, what it earned, what still has to go out, what arrived
+          const inP = (o || []).filter(x => inPeriod(x.created_at, per));
+          const paid = inP.filter(x => x.payment_status === 'paid' && x.status !== 'cancelled');
+          const sales = paid.reduce((t, x) => t + (x.total || 0), 0);
+          const toShip = paid.filter(x => !['shipped', 'delivered', 'cancelled'].includes(x.status));
+          const shipped = inP.filter(x => x.status === 'shipped').length, delivered = inP.filter(x => x.status === 'delivered').length;
+          const k = (label, value, sub, tone = '') => <div className={`dpos-kpi ol-k ${tone}`}><span>{label}</span><b>{o ? value : '…'}</b>{o && <small>{sub}</small>}</div>;
+          return <>
+            {k('Orders', inP.length, `${paid.length} paid · ${inP.filter(x => x.payment_status !== 'paid' && x.status !== 'cancelled').length} awaiting payment`)}
+            {k('Sales (paid)', inr(sales), paid.length ? `Average order ${inr(Math.round(sales / paid.length))}` : 'No paid orders yet', 'ok')}
+            {k('To pack & ship', toShip.length, toShip.length ? `${toShip.filter(x => x.status === 'packed').length} packed · ${toShip.filter(x => x.status !== 'packed').length} to pack` : 'Nothing waiting', toShip.length ? 'due' : '')}
+            {k('Delivered', delivered, `${shipped} shipped, on the way`)}
+          </>;
+        })()}
       </div>
       <div className="dpos-bar-tools"><Chips label="Payment" value={pay} onChange={setPay} options={[['all', 'All'], ['paid', 'Paid'], ['unpaid', 'Unpaid']]} /><PeriodFilter value={per} onChange={setPer} /><ExportCsv name="online-orders" header={['Order', 'Email', 'Total (₹)', 'Payment', 'Status', 'Date']} rows={shownO.map(x => [x.order_number, x.email, (x.total / 100).toFixed(2), x.payment_status, x.status, x.created_at ? String(x.created_at).slice(0, 10) : ''])} /></div>
       <Card>
