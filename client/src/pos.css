@@ -1050,3 +1050,216 @@ html body div.dpos .dpos-head.dpos-titlebar { margin-bottom: 6px !important }
 html body div.dpos .dpos-top { min-height: 0 !important; padding: 0 0 10px !important; margin-bottom: 10px !important }
 html body div.dpos .dpos-head.dpos-titlebar { padding-bottom: 10px !important; margin-bottom: 4px !important }
 html body div.dpos .dpos-titlebar h1 { font-size: 22px !important }
+
+/* ===== Phone view: compact, tidy admin pages ===== */
+@media (max-width: 640px) {
+  /* no empty space under the footer (the billing page keeps room for its Review & pay bar) */
+  html body div.dpos { padding-bottom: 12px !important; gap: 10px !important }
+  html body div.dpos:has(.bpw) { padding-bottom: 96px !important }
+  html body div.dpos .dpos-main > .dpos-foot { padding: 14px 0 !important; gap: 4px 12px !important; font-size: 10.5px !important }
+  html body div.dpos .dpos-foot em { font-size: 11.5px !important }
+
+  /* top bar: shop name and avatar on one line */
+  html body div.dpos .dpos-top { flex-wrap: nowrap !important; padding: 0 0 8px !important; margin: 0 0 6px !important }
+  html body div.dpos .dpos-top-name { font-size: 14px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0 }
+  html body div.dpos .dpos-top-r { width: auto !important; margin-left: auto !important; flex: none; gap: 6px !important }
+  html body div.dpos .dpos-top .dpos-av { width: 32px !important; height: 32px !important; font-size: 13px }
+  html body div.dpos .bp-src button { padding: 0 8px !important; font-size: 9.5px !important; height: 28px !important }
+
+  /* title */
+  html body div.dpos .dpos-titlebar h1 { font-size: 19px !important; padding-left: 12px !important; border-left-width: 4px !important }
+  html body div.dpos .dpos-titlebar .sub { padding-left: 16px !important; font-size: 12px !important }
+  html body div.dpos .dpos-head.dpos-titlebar { flex-wrap: wrap; gap: 8px; padding-bottom: 8px !important }
+
+  /* cards and headings */
+  html body div.dpos .dpos-card { padding: 14px !important; border-radius: 12px !important }
+  html body div.dpos .dpos-card h2 { font-size: 15px !important }
+
+  /* filter chips on one line that swipes sideways */
+  html body div.dpos .dpos-pg, html body div.dpos .cp-filt, html body div.dpos .inv-chips { flex-wrap: nowrap !important; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; max-width: 100% }
+  html body div.dpos .dpos-pg > *, html body div.dpos .cp-filt > *, html body div.dpos .inv-chips > * { flex: none !important; white-space: nowrap }
+
+  /* tables: every row on one line (swipe sideways for more), icons side by side */
+  html body div.dpos .dpos-tw { overflow-x: auto !important; -webkit-overflow-scrolling: touch }
+  html body div.dpos .dpos-tw table:not(.dpos-ord) th, html body div.dpos .dpos-tw table:not(.dpos-ord) td { white-space: nowrap !important; padding: 10px 10px !important; vertical-align: middle }
+  html body div.dpos .dpos-tw table:not(.dpos-ord) td * { white-space: nowrap }
+  html body div.dpos .dpos-rowact { display: flex !important; flex-wrap: nowrap !important; gap: 6px !important; align-items: center }
+  html body div.dpos .dpos-rowact .ra { width: 32px !important; height: 32px !important; flex: none }
+  html body div.dpos .dlv2-tw { overflow-x: auto }
+  html body div.dpos .dlv2-tw input { width: 64px !important; min-width: 0 }
+
+  /* Order History: a compact card per bill */
+  html body div.dpos table.dpos-ord tbody tr { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 12px 14px !important }
+  html body div.dpos table.dpos-ord tbody td { display: block !important; padding: 0 !important; border: 0 !important; min-height: 0 !important; height: auto !important; text-align: left }
+  html body div.dpos table.dpos-ord tbody td:nth-child(1) { grid-column: 1; grid-row: 1; font-weight: 800 }
+  html body div.dpos table.dpos-ord tbody td:nth-child(3) { grid-column: 2; grid-row: 1; text-align: right; font-size: 12px }
+  html body div.dpos table.dpos-ord tbody td:nth-child(2) { grid-column: 1; grid-row: 2 }
+  html body div.dpos table.dpos-ord tbody td:nth-child(4) { grid-column: 2; grid-row: 2; text-align: right; font-size: 12px }
+  html body div.dpos table.dpos-ord tbody td:nth-child(5) { grid-column: 1; grid-row: 3 }
+  html body div.dpos table.dpos-ord tbody td:nth-child(6) { grid-column: 2; grid-row: 3; text-align: right }
+  html body div.dpos table.dpos-ord tbody td:nth-child(n+7) { grid-column: 1 / -1; margin-top: 6px }
+  html body div.dpos table.dpos-ord tbody td:empty { display: none !important }
+
+  /* Measurements rows */
+  html body div.dpos .msp-sel { height: 30px !important; font-size: 11px !important; padding: 0 8px !important; width: auto !important; min-width: 0 }
+
+  /* Settings: hours, days and checkboxes */
+  html body div.dpos input { min-width: 0; max-width: 100% }
+  html body div.dpos input[type="time"], html body div.dpos input[type="date"] { -webkit-appearance: none; appearance: none; width: 100% !important; min-width: 0 !important; display: block; text-align: left }
+  html body div.dpos .settings-form .two { gap: 10px !important }
+  html body div.dpos fieldset.days { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 6px !important }
+  html body div.dpos fieldset.days legend { grid-column: 1 / -1 }
+  html body div.dpos fieldset.days label { display: flex !important; align-items: center; gap: 6px !important; font-size: 13px !important; margin: 0 !important }
+  html body div.dpos .settings-form input[type="checkbox"], html body div.dpos fieldset.days input[type="checkbox"], html body div.dpos .dpos-card label > input[type="checkbox"]:not([role="switch"]) { width: 18px !important; height: 18px !important; min-width: 18px; flex: none; margin: 0 }
+
+  /* Storefront: category covers two per row */
+  html body div.dpos .adm-covers { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important }
+  html body div.dpos .adm-covers > li { min-width: 0 }
+  html body div.dpos .adm-covers .adm-cover { width: 100% !important; max-width: none !important }
+  html body div.dpos .adm-covers .adm-act { display: flex !important; flex-wrap: wrap; gap: 6px !important; justify-content: flex-start !important }
+  html body div.dpos .adm-covers .adm-act > * { height: 30px !important; padding: 0 12px !important; font-size: 10.5px !important; display: inline-flex; align-items: center }
+
+  /* Reels: smaller previews */
+  html body div.dpos .dpos-reel .media { height: auto !important; aspect-ratio: 16 / 10; max-height: 210px }
+
+  /* Inventory: two product cards per row */
+  html body div.dpos .inv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important }
+  html body div.dpos .inv-grid .inv-ph { aspect-ratio: 3 / 4; height: auto !important }
+  html body div.dpos .inv-grid .inv-info { padding: 10px !important }
+  html body div.dpos .inv-grid .inv-nm { font-size: 13px !important }
+  html body div.dpos .inv-grid .inv-cs { grid-template-columns: 1fr 1fr !important; font-size: 11.5px !important; gap: 4px 8px !important }
+  html body div.dpos .inv-grid .inv-cs > :nth-child(3) { display: none }
+  html body div.dpos .inv-grid .inv-foot { flex-wrap: wrap; gap: 4px !important; font-size: 11px }
+
+  /* Coupons: the three counts side by side */
+  html body div.dpos .cp-kpis { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important }
+  html body div.dpos .cp-k { padding: 10px !important; min-height: 0 !important; flex-direction: column-reverse; align-items: flex-start !important; gap: 6px !important }
+  html body div.dpos .cp-k span { font-size: 9px !important; letter-spacing: .06em }
+  html body div.dpos .cp-k b { font-size: 20px !important }
+  html body div.dpos .cp-k small { display: none }
+  html body div.dpos .cp-k i { width: 28px !important; height: 28px !important }
+
+  /* Analytics bars: label, bar and amount line up */
+  html body div.dpos .dpos-b2 { display: grid !important; grid-template-columns: 78px minmax(0, 1fr) 96px !important; gap: 10px !important; align-items: center; padding: 6px 0 !important }
+  html body div.dpos .dpos-b2 > :first-child { font-size: 11px !important; line-height: 1.25 }
+  html body div.dpos .dpos-b2 > :last-child { text-align: right; font-size: 12.5px }
+  html body div.dpos .dpos-b2 .tr { width: 100% !important }
+
+  /* Categories: shorter sub-lines */
+  html body div.dpos .cat-sub, html body div.dpos [class*="tax"] small { letter-spacing: .04em !important }
+}
+@media (max-width: 640px) {
+  /* nothing wider than the screen */
+  html body div.dpos .dpos-main, html body div.dpos .dpos-main > * { min-width: 0; max-width: 100% }
+  html body div.dpos .dpos-main [class*="grid"], html body div.dpos .dpos-main [class*="split"] { min-width: 0 }
+  html body div.dpos .dpos-rank, html body div.dpos .dpos-rk, html body div.dpos .dpos-rk > div { min-width: 0; max-width: 100% }
+  html body div.dpos .dpos-rk { grid-template-columns: 20px minmax(0, 1fr) auto !important; gap: 8px !important }
+  html body div.dpos .dpos-main dd, html body div.dpos .dpos-main p, html body div.dpos .dpos-main b { overflow-wrap: anywhere }
+
+  /* Order History: status and all icons on one line */
+  html body div.dpos table.dpos-ord .dpos-rowact { gap: 4px !important }
+  html body div.dpos table.dpos-ord .dpos-rowact .ra { width: 30px !important; height: 30px !important }
+  html body div.dpos table.dpos-ord .dpos-rowact .ra svg { width: 15px; height: 15px }
+  html body div.dpos table.dpos-ord tbody td:nth-child(n+7) > * { flex-wrap: nowrap !important }
+
+  /* Billing: item name (with Catalog) on top, price · qty · measure · delete underneath */
+  html body div.dpos .bpw .bp-lines .dpos-lh { display: none !important }
+  html body div.dpos .bpw .bp-lines .dpos-line { display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; gap: 8px 10px !important; align-items: center }
+  html body div.dpos .bpw .bp-lines .dpos-line > .ln-cols { display: contents !important }
+  html body div.dpos .bpw .bp-lines .ln-namecat, html body div.dpos .bpw .bp-lines .ln-name { grid-column: 1 / -1 !important; grid-row: 1 !important }
+  html body div.dpos .bpw .bp-lines .ln-cols > input[inputmode="decimal"], html body div.dpos .bpw .bp-lines .ln-price { grid-column: 1 !important; grid-row: 2 !important; width: 100% !important; max-width: 120px; justify-self: start }
+  html body div.dpos .bpw .bp-lines .ln-cols > select { grid-column: 1 / -1 !important; grid-row: 3 !important; width: 100% !important }
+  html body div.dpos .bpw .bp-lines .dpos-line > div:last-child { grid-column: 2 !important; grid-row: 2 !important; justify-self: end !important; width: auto !important; gap: 6px !important }
+  html body div.dpos .bpw .bp-lines .msr-line { grid-column: 1 / -1 !important; grid-row: 4 !important }
+  html body div.dpos .bpw .bp-items .dpos-head { flex-wrap: wrap; gap: 10px }
+  html body div.dpos .bpw .bp-items .dpos-head > div { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; gap: 6px !important }
+  html body div.dpos .bpw .bp-hb { padding: 0 6px; font-size: 9.5px; justify-content: center; gap: 5px; height: 32px }
+  html body div.dpos .bpw .bp-hb svg { width: 13px; height: 13px; flex: none }
+  html body div.dpos .bpw .bp-cust .dpos-grid { grid-template-columns: 1fr 1fr !important; gap: 12px 10px !important }
+  html body div.dpos .bpw .bp-cust .dpos-grid > label:nth-child(1), html body div.dpos .bpw .bp-cust .dpos-grid > label:nth-child(2), html body div.dpos .bpw .bp-cust .bp-addr { grid-column: 1 / -1 !important }
+  html body div.dpos .bpw label.f { font-size: 10.5px !important; letter-spacing: .05em }
+  html body div.dpos .bpw .bp-cust input, html body div.dpos .bpw .bp-sum input, html body div.dpos .bpw .bp-sum select { height: 42px !important; font-size: 14px !important }
+}
+@media (max-width: 640px) {
+  html body div.dpos table.dpos-ord, html body div.dpos table.dpos-ord tbody { width: 100% !important; min-width: 0 !important; display: block !important }
+  html body div.dpos table.dpos-ord thead { display: none !important }
+  html body div.dpos table.dpos-ord tbody tr { width: 100% !important; box-sizing: border-box; grid-template-columns: minmax(0, 1fr) auto !important }
+  html body div.dpos table.dpos-ord tbody td { grid-column: auto !important; grid-row: auto !important; text-align: left !important; font-size: 12.5px }
+  html body div.dpos table.dpos-ord tbody td.oid { grid-column: 1 !important; grid-row: 1 !important; font-size: 13px !important }
+  html body div.dpos table.dpos-ord tbody td.due { grid-column: 2 !important; grid-row: 1 !important; text-align: right !important; font-weight: 800 }
+  html body div.dpos table.dpos-ord tbody td:nth-child(3) { grid-column: 1 !important; grid-row: 2 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+  html body div.dpos table.dpos-ord tbody td:nth-child(2) { grid-column: 2 !important; grid-row: 2 !important; text-align: right !important; display: flex !important; gap: 5px; justify-content: flex-end; align-items: baseline; white-space: nowrap }
+  html body div.dpos table.dpos-ord tbody td:nth-child(2) > * { display: inline !important; font-size: 12px }
+  html body div.dpos table.dpos-ord tbody td:nth-child(4) { grid-column: 1 !important; grid-row: 3 !important; font-size: 12px }
+  html body div.dpos table.dpos-ord tbody td:nth-child(5) { grid-column: 2 !important; grid-row: 3 !important; justify-self: end }
+  html body div.dpos table.dpos-ord .ord-tags { display: flex !important; flex-wrap: nowrap; gap: 4px }
+  html body div.dpos table.dpos-ord tbody td.r { grid-column: 1 / -1 !important; grid-row: 4 !important; margin-top: 6px }
+  html body div.dpos table.dpos-ord tbody td.r .dpos-rowact { justify-content: space-between; width: 100% }
+  html body div.dpos table.dpos-ord tbody td.r .dpos-pill { flex: none; font-size: 9.5px; padding: 4px 8px }
+  html body div.dpos .dpos-split, html body div.dpos .an-cols { grid-template-columns: minmax(0, 1fr) !important; display: grid !important }
+  html body div.dpos .dpos-split > *, html body div.dpos .an-cols > * { min-width: 0 !important; max-width: 100% !important; width: auto !important }
+  html body div.dpos .cp-filt { flex-wrap: wrap !important; overflow: visible !important }
+  html body div.dpos .cp-filt > input { flex: 1 1 100% !important; width: 100% !important }
+  html body div.dpos .cp-filt > button { height: 32px !important; padding: 0 12px !important; font-size: 12px !important }
+}
+@media (max-width: 640px) {
+  html body div.dpos > .dpos-main { padding-bottom: 0 !important }
+  html body div.dpos:has(.dpos-mbar) > .dpos-main { padding-bottom: 80px !important }
+  html body div.dpos .dpos-rowact button.ra, html body div.dpos .dpos-rowact a.ra { width: 30px !important; min-width: 30px !important; height: 30px !important; min-height: 30px !important; padding: 0 !important; border-radius: 8px !important }
+  html body div.dpos .dpos-rowact .ra svg { width: 15px !important; height: 15px !important }
+  html body div.dpos table.dpos-ord .dpos-rowact { gap: 0 !important; justify-content: space-between !important }
+  html body div.dpos table.dpos-ord .dpos-rowact .ra { width: 29px !important; min-width: 29px !important; height: 29px !important; min-height: 29px !important }
+  html body div.dpos .dpos-tw tbody td { padding-top: 8px !important; padding-bottom: 8px !important }
+}
+@media (max-width: 640px) {
+  html body div.dpos dl.adv-fig { display: grid !important; grid-template-columns: auto auto; gap: 1px 10px !important; margin: 0 }
+  html body div.dpos dl.adv-fig dt, html body div.dpos dl.adv-fig dd { margin: 0 !important; line-height: 1.35 }
+  html body div.dpos .adv-stc { display: flex !important; flex-direction: row !important; align-items: center; gap: 8px !important }
+  html body div.dpos .dpos-tw .dpos-rowact { flex-direction: row !important }
+}
+@media (max-width: 640px) { html body div.dpos .dpos-tw table td .dpos-rowact { flex-wrap: nowrap !important; width: max-content !important } html body div.dpos .dpos-tw table td.r { min-width: max-content !important; max-width: none !important; width: auto !important } }
+@media (max-width: 640px) {
+  /* Advance Orders: one card per order, everything visible */
+  html body div.dpos table:has(td.adv-prod), html body div.dpos table:has(td.adv-prod) tbody { display: block !important; width: 100% !important; min-width: 0 !important }
+  html body div.dpos table:has(td.adv-prod) thead { display: none !important }
+  html body div.dpos table:has(td.adv-prod) tbody tr { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; align-items: center; padding: 12px 2px !important; border-bottom: 1px solid #ecebef }
+  html body div.dpos table:has(td.adv-prod) tbody td { display: block !important; padding: 0 !important; border: 0 !important; height: auto !important; white-space: normal !important; min-width: 0 !important }
+  html body div.dpos table:has(td.adv-prod) tbody td * { white-space: normal }
+  html body div.dpos table:has(td.adv-prod) tbody td:nth-child(1) { grid-column: 1; grid-row: 1 }
+  html body div.dpos table:has(td.adv-prod) tbody td:nth-child(6) { grid-column: 2; grid-row: 1; justify-self: end }
+  html body div.dpos table:has(td.adv-prod) tbody td:nth-child(2) { grid-column: 1; grid-row: 2 }
+  html body div.dpos table:has(td.adv-prod) tbody td:nth-child(5) { grid-column: 2; grid-row: 2; text-align: right; font-size: 12px }
+  html body div.dpos table:has(td.adv-prod) tbody td:nth-child(5):has(.muted)::before { content: 'Delivery ' ; color: #8a8290 }
+  html body div.dpos table:has(td.adv-prod) tbody td.adv-prod { grid-column: 1 / -1; grid-row: 3; font-size: 12.5px }
+  html body div.dpos table:has(td.adv-prod) tbody td.adv-tpb { grid-column: 1 / -1; grid-row: 4 }
+  html body div.dpos table:has(td.adv-prod) dl.adv-fig { display: flex !important; flex-wrap: wrap; gap: 2px 6px !important; font-size: 12px }
+  html body div.dpos table:has(td.adv-prod) dl.adv-fig dd { margin-right: 8px !important; font-weight: 800 }
+  html body div.dpos table:has(td.adv-prod) tbody td.r { grid-column: 1 / -1; grid-row: 5; min-width: 0 !important; width: 100% !important }
+  html body div.dpos table:has(td.adv-prod) tbody td.r .dpos-rowact { width: 100% !important; justify-content: flex-start !important; gap: 6px !important }
+  html body div.dpos table:has(td.adv-prod) .adv-stc { gap: 6px !important }
+  html body div.dpos table:has(td.adv-prod) .adv-mark { font-size: 10px; white-space: nowrap }
+
+  /* Expenses fits the screen */
+  html body div.dpos .xp, html body div.dpos .xp > *, html body div.dpos .xp-main > * { min-width: 0 !important; max-width: 100% !important }
+  html body div.dpos .xp-main, html body div.dpos .xk-row { grid-template-columns: minmax(0, 1fr) !important; width: 100% !important }
+  html body div.dpos .xk-row { grid-template-columns: repeat(2, minmax(0, 1fr)) !important }
+  html body div.dpos .xp-top { flex-wrap: wrap; width: 100% !important }
+  html body div.dpos .dlv2-tw input { width: 52px !important }
+}
+@media (max-width: 640px) {
+  html body div.dpos table:has(td.xp-amt), html body div.dpos table:has(td.xp-amt) tbody, html body div.dpos table:has(td.xp-amt) tfoot { display: block !important; width: 100% !important; min-width: 0 !important }
+  html body div.dpos table:has(td.xp-amt) thead { display: none !important }
+  html body div.dpos table:has(td.xp-amt) tbody tr { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 10px 12px !important; border-bottom: 1px solid #ecebef }
+  html body div.dpos table:has(td.xp-amt) tbody td { display: block !important; padding: 0 !important; border: 0 !important; white-space: normal !important; min-width: 0 !important; text-align: left !important }
+  html body div.dpos table:has(td.xp-amt) tbody td:nth-child(2) { grid-column: 1; grid-row: 1; font-weight: 800 }
+  html body div.dpos table:has(td.xp-amt) tbody td.xp-amt { grid-column: 2; grid-row: 1; text-align: right !important }
+  html body div.dpos table:has(td.xp-amt) tbody td.xp-date { grid-column: 1; grid-row: 2; font-size: 12px; color: #6b6670 }
+  html body div.dpos table:has(td.xp-amt) tbody td.xp-paid { grid-column: 2; grid-row: 2; text-align: right !important; font-size: 12px }
+  html body div.dpos table:has(td.xp-amt) tbody td:nth-child(3) { grid-column: 1; grid-row: 3 }
+  html body div.dpos table:has(td.xp-amt) tbody td:nth-child(5) { grid-column: 1; grid-row: 4 }
+  html body div.dpos table:has(td.xp-amt) tbody td.r { grid-column: 2; grid-row: 3 / span 2; justify-self: end; min-width: 0 !important }
+  html body div.dpos table:has(td.xp-amt) tfoot tr { display: flex !important; justify-content: space-between; padding: 10px 12px }
+  html body div.dpos table:has(td.xp-amt) tfoot td { padding: 0 !important; border: 0 !important }
+  html body div.dpos table:has(td.xp-amt) tfoot td:empty { display: none !important }
+}
+@media (max-width: 640px) { html body div.dpos table:has(td.adv-prod) tbody td.adv-tpb { flex-wrap: wrap !important; justify-content: flex-start } html body div.dpos table:has(td.adv-prod) tbody td.adv-tpb .adv-via { flex-basis: 100%; font-size: 11.5px } }
