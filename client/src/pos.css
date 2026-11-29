@@ -854,3 +854,51 @@ div.dpos .msp-body { border-top: 1px dashed #ece6ee }
   div.dpos .msp-card header.msp-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important }
   div.dpos .msp-c.items { grid-column: 1 / -1 } div.dpos .msp-c.act { justify-self: end }
 }
+
+/* ===== Coupons (reference layout, Dhanya colours) ===== */
+div.dpos .cp { display: grid; gap: 14px }
+div.dpos .cp-kpis { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 14px !important }
+div.dpos .cp-k { display: flex !important; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 14px; padding: 16px 18px !important; border-radius: 14px !important; border: 1px solid #ece6ee !important; background: #fff !important; min-height: 0 !important }
+div.dpos .cp-k > div { display: grid; gap: 2px } div.dpos .cp-k span { font-size: 11px !important; letter-spacing: .04em !important; color: #3a3540 !important }
+div.dpos .cp-k b { font-size: 22px !important; line-height: 1.1 } div.dpos .cp-k small { display: none }
+div.dpos .cp-k > i { width: 40px !important; height: 40px !important; border-radius: 10px !important; display: grid !important; place-items: center; background: #f3e8f4 !important; color: #5a1560 !important; font-style: normal; font-weight: 800 }
+div.dpos .cp-k > i.g { background: #e4f5ea !important; color: #15803d !important } div.dpos .cp-k > i.dark { background: #e4eefc !important; color: #2563eb !important }
+div.dpos .cp-note { margin: 0 !important; padding: 10px 14px !important; border-radius: 10px !important; background: #f8eef9 !important; border: 1px solid #e6cfe8 !important; color: #3a3540 !important; font-size: 12.5px !important; font-weight: 600 }
+div.dpos .cp-two { display: grid !important; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr) !important; gap: 16px !important; align-items: start }
+div.dpos .cp-card { padding: 20px !important; border-radius: 16px !important; border: 1px solid #ece6ee !important; background: #fff !important; box-shadow: none !important }
+div.dpos .cp-eb { margin: 0 0 2px; font-size: 11px; font-weight: 800; letter-spacing: .08em; color: #a1306e }
+div.dpos .cp-h { margin: 0 0 14px !important; font-size: 20px !important; font-weight: 800; display: block !important }
+div.dpos .cp-card .cp-l { font-size: 11px !important; letter-spacing: .04em !important; color: #17131a !important; font-weight: 800 !important }
+div.dpos .cp-card input:not([type=checkbox]) { height: 40px !important; border-radius: 10px !important; background: #fff !important; border: 1px solid #e3dde6 !important; padding: 0 12px !important; font-size: 13.5px !important }
+div.dpos .cp-code button { height: 40px !important; border-radius: 10px !important; background: #5a1560 !important; color: #fff !important; padding: 0 16px !important; font-size: 13px !important; text-transform: none !important; letter-spacing: 0 !important }
+div.dpos .cp-go { height: 44px !important; border-radius: 10px !important; background: #5a1560 !important; color: #fff !important; font-size: 13px !important; letter-spacing: .04em !important; width: 100% }
+div.dpos .cp-lh { display: flex !important; justify-content: space-between; align-items: center; margin-bottom: 12px }
+div.dpos .cp-lh h3 { margin: 0; font-size: 20px; font-weight: 800 } div.dpos .cp-lh .cp-n { color: #8a8290; font-weight: 600; background: none !important; padding: 0 !important }
+div.dpos .cp-admin { height: 24px; padding: 0 10px; display: inline-flex; align-items: center; border-radius: 999px; border: 1px solid #e6cfe8; background: #f8eef9; color: #a1306e; font-size: 10px; font-weight: 800; letter-spacing: .06em }
+div.dpos .cp-list { display: grid !important; gap: 12px !important }
+div.dpos .cp-list li { display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; gap: 4px 14px; padding: 14px 16px !important; border: 1px solid #ece6ee !important; border-radius: 12px !important; background: #fff !important; box-shadow: none !important }
+div.dpos .cp-list li > div:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
+div.dpos .cp-list .cp-c { font-size: 16px !important; font-weight: 800; letter-spacing: .2em !important; font-family: inherit !important }
+div.dpos .cp-list .cp-st { height: 20px; padding: 0 9px; display: inline-flex; align-items: center; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .06em; background: #f3e8f4 !important; color: #a1306e !important; border: 1px solid #e6cfe8 }
+div.dpos .cp-list .cp-st.sent { background: #fde8ea !important; color: #c0262d !important; border-color: #f6c6cb }
+div.dpos .cp-list .cp-d { flex-basis: 100%; font-size: 13.5px; font-weight: 800; color: #a1306e !important }
+div.dpos .cp-list li > p { grid-column: 1; margin: 0; font-size: 12px; color: #6f6875 }
+div.dpos .cp-act { grid-column: 2 !important; grid-row: 1 / span 2 !important; display: flex !important; align-items: center; gap: 6px !important; flex-wrap: nowrap !important; margin: 0 !important }
+div.dpos .cp-act .cp-bt { height: 28px !important; padding: 0 12px !important; border-radius: 999px !important; font-size: 10.5px !important; font-weight: 800; letter-spacing: .06em; display: inline-flex; align-items: center; gap: 4px }
+div.dpos .cp-act .cp-bt.on { background: #f3e8f4 !important; color: #a1306e !important; border: 1px solid #e6cfe8 !important } div.dpos .cp-act .cp-bt.off { background: #f1eef3 !important; color: #6f6875 !important; border: 1px solid #e3dde6 !important }
+div.dpos .cp-act .cp-bt.wa, div.dpos .cp-act .cp-bt.wa-o { width: 30px; padding: 0 !important; justify-content: center; font-size: 0 !important; gap: 0 } div.dpos .cp-act .cp-bt.wa svg, div.dpos .cp-act .cp-bt.wa-o svg { width: 15px; height: 15px }
+div.dpos .cp-act .cp-ic { width: 30px !important; height: 30px !important; border-radius: 50% !important; border: 1px solid #e3dde6 !important; background: #fff !important; display: grid !important; place-items: center; color: #3a3540 }
+div.dpos .cp-act .cp-ic:last-child { color: #c0262d; border-color: #f6c6cb !important }
+@media (max-width: 900px) { div.dpos .cp-two { grid-template-columns: minmax(0, 1fr) !important } div.dpos .cp-kpis { grid-template-columns: minmax(0, 1fr) !important } div.dpos .cp-list li { grid-template-columns: minmax(0, 1fr) !important } div.dpos .cp-act { grid-column: 1 !important; grid-row: auto !important } }
+
+/* Bill Generated · Advance Order Saved · Order Details: plum header (our theme); Order Details small and portrait, one column */
+.dn-head { background: linear-gradient(135deg, #4a0f4c 0%, #330533 100%) !important }
+.dn-tag { background: rgba(255, 255, 255, .16) !important; color: #fff !important; border: 1px solid rgba(255, 255, 255, .28) }
+.dn-code { color: #e8c478 !important }
+.dn-new { color: #330533 !important }
+.dpos-modal .dpos-sheet.dn { width: min(480px, calc(100vw - 24px)) !important; max-height: calc(100vh - 40px) }
+.dn-cols { grid-template-columns: minmax(0, 1fr) !important; gap: 12px !important } .dn-col { gap: 12px !important }
+.dn-body { padding: 14px 16px 16px !important; gap: 12px !important }
+.dn-stats { gap: 8px !important } .dn-stat { min-height: 68px !important; padding: 10px 6px !important } .dn-stat > b { font-size: 16px !important } .dn-stat > span { font-size: 9px !important }
+.dn-card { padding: 12px 14px !important } .dn-card .bsum { font-size: 12.5px !important } .dn-card .bsum > div { padding: 4px 0 !important }
+.dn-grid { gap: 8px 12px !important } .dn-grid b { font-size: 12.5px !important }

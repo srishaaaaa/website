@@ -123,7 +123,7 @@ export default function PosCoupons({ shop }) {
       {err && <p className="dpos-err" role="alert">{err}</p>}
       <div className="cp-two">
         <form className="cp-card" onSubmit={create}>
-          <h3 className="cp-h"><Icon n="plus" size={22} /> New Coupon</h3>
+          <p className="cp-eb">NEW COUPON</p><h3 className="cp-h">Create Coupon</h3>
           <label className="cp-l">COUPON CODE <em className="req">*</em></label>
           <div className="cp-code"><input required value={f.code} maxLength={40} onChange={e => setF({ ...f, code: e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, '') })} placeholder="E.G. SUMMER20" /><button type="button" onClick={() => setF({ ...f, code: generate() })}>Generate</button></div>
           <div className="cp-g2">
@@ -139,7 +139,7 @@ export default function PosCoupons({ shop }) {
           <button className="cp-go" disabled={busy}>CREATE COUPON</button>
         </form>
         <section className="cp-card">
-          <div className="cp-lh"><h3>All Coupons <span className="cp-n">{all.length}</span></h3></div>
+          <div className="cp-lh"><div><p className="cp-eb">COUPON ROSTER</p><h3>All Coupons <span className="cp-n">({all.length})</span></h3></div><span className="cp-admin">ADMIN ONLY</span></div>
           <div className="cp-filt">{[['all', 'All'], ['active', 'Active'], ['inactive', 'Inactive'], ['sent', 'Sent only']].map(([k, l]) => <button key={k} type="button" className={filter === k ? 'on' : ''} aria-pressed={filter === k} onClick={() => setFilter(k)}>{l} <small>{counts[k]}</small></button>)}
             <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search code…" aria-label="Search coupons" /></div>
           {!list ? <p className="dpos-empty">Loading…</p> : !shown.length ? <div className="cp-empty">{all.length ? 'No coupons match.' : 'No coupons yet. Create your first coupon!'}</div> : (
