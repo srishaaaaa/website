@@ -16,7 +16,7 @@ export function Collections() {
   const { collections, status } = catalog;
   return (
     <div className="catalog">
-      <header className="cat-hero"><div className="cat-hero-in"><p className="eyebrow">CATEGORIES</p><h1 className="serif">Choose your world.</h1></div></header>
+      <header className="cat-hero"><div className="cat-hero-in"><p className="eyebrow">CATEGORIES</p><h1 className="serif">Choose your world.</h1><p className="ph-title">Categories</p><p className="ph-sub">Find your perfect style</p></div></header>
       <div className="col-grid">
         {status === 'loading' && <p className="muted">Loading categories…</p>}
         {collections.map((c, i) => (

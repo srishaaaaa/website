@@ -20,7 +20,7 @@ export function Wishlist() {
   const shown = items?.filter(p => wish.includes(p.slug));
   return (
     <div className="catalog">
-      <header className="cat-hero"><div className="cat-hero-in"><p className="eyebrow">WISHLIST</p><h1 className="serif">Saved for later.</h1></div></header>
+      <header className="cat-hero"><div className="cat-hero-in"><p className="eyebrow">WISHLIST</p><h1 className="serif">Saved for later.</h1><p className="ph-title">My Wishlist {shown ? `(${shown.length})` : ''}</p></div></header>
       {!shown && <p className="muted page-pad">Loading…</p>}
       {shown && !shown.length && <div className="empty"><p className="serif big">Nothing saved yet.</p><p className="muted">Tap the heart on any piece to keep it here.</p><Link className="btn" to="/shop">EXPLORE THE COLLECTION</Link></div>}
       <div className="pgrid cols-3">{shown?.map(p => <ProductCard key={p.id} p={p} />)}</div>
@@ -32,7 +32,7 @@ export function CartPage() {
   const { cart, bagSubtotal, cartInfo } = useApp();
   return (
     <div className="cart-page">
-      <h1 className="serif">Your Bag</h1>
+      <h1 className="serif">Your Bag</h1><p className="ph-title">Your Cart ({cart.reduce((a, i) => a + i.qty, 0)})</p>
       {!cart.length ? (
         <div className="empty"><p className="serif big">Your bag is empty.</p><Link className="btn dark" to="/shop">EXPLORE THE COLLECTION</Link></div>
       ) : (

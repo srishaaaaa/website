@@ -7,6 +7,7 @@ import ErrorBoundary, { reloadOnce } from './components/ErrorBoundary';
 import './styles.css';
 import './home.css';
 import './boutique.css';
+import './shopapp.css';
 import './nav.css';
 import './fonts.css';
 

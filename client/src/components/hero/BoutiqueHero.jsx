@@ -33,16 +33,6 @@ function HeroPhoto({ src, alt, pos }) {
   return <img src={src} alt={alt} fetchpriority="high" decoding="async" className={ok ? 'is-in' : ''} style={{ objectPosition: pos || '50% 18%' }} onLoad={() => setOk(true)} ref={el => { if (el && el.complete && el.naturalWidth && !ok) setOk(true) }} />;
 }
 
-// Phone hero designs to compare: ?hero=1 … ?hero=8 shows one (remembered on this device); ?hero=0 goes back to the current one.
-function heroLook() {
-  try {
-    const q = new URLSearchParams(window.location.search).get('hero');
-    if (q !== null) localStorage.setItem('dhanya.hero', q);
-    const v = q ?? localStorage.getItem('dhanya.hero');
-    return /^[1-8]$/.test(v || '') ? `hv hv${v}` : '';
-  } catch { return '' }
-}
-
 export default function BoutiqueHero() {
   const { entered, catalog, site } = useApp();
   const reduced = useReduced();
@@ -56,7 +46,7 @@ export default function BoutiqueHero() {
 
 
   return (
-    <section ref={ref} className={`bh ${heroLook()}`} data-hero aria-label="DHANYA BOUTIQUE">
+    <section ref={ref} className="bh" data-hero aria-label="DHANYA BOUTIQUE">
       <span className="bh-petals" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <i key={i} />)}</span>
       <Lotus className="bh-lotus l" /><Lotus className="bh-lotus r" />
       <span className="bh-side-l" aria-hidden="true">SAREES · ANARKALIS · LEHENGAS · KURTAS</span>

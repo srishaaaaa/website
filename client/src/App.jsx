@@ -4,6 +4,7 @@ import { AnimatePresence } from 'framer-motion';
 import { useApp } from './context/App';
 import { useStaffAccess, ADMIN_ORDER } from './lib/staffAccess';
 import { NAV } from './components/AdminShell';
+import MobileTabBar from './components/MobileTabBar';
 import FloatingNavbar from './components/FloatingNavbar';
 import LuxuryFooter from './components/LuxuryFooter';
 import Intro from './components/Intro';
@@ -131,7 +132,7 @@ export default function App() {
         </Routes>
       </PageTransition>
       {site && <><LuxuryFooter />
-      <CartDrawer /><SearchOverlay /><QuickView /></>}
+      <CartDrawer /><SearchOverlay /><QuickView /><MobileTabBar /></>}
       {!bare && <Toasts />}
     </>
   );
