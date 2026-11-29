@@ -902,3 +902,67 @@ div.dpos .cp-act .cp-ic:last-child { color: #c0262d; border-color: #f6c6cb !impo
 .dn-stats { gap: 8px !important } .dn-stat { min-height: 68px !important; padding: 10px 6px !important } .dn-stat > b { font-size: 16px !important } .dn-stat > span { font-size: 9px !important }
 .dn-card { padding: 12px 14px !important } .dn-card .bsum { font-size: 12.5px !important } .dn-card .bsum > div { padding: 4px 0 !important }
 .dn-grid { gap: 8px 12px !important } .dn-grid b { font-size: 12.5px !important }
+
+/* Add / Edit product: the add-size row lines up under the size table columns */
+.dpos-modal .pe-vars tfoot td { padding: 10px 6px !important; background: #faf8fb; border-top: 1px dashed #d9d2dc }
+.dpos-modal .pe-vars tfoot input { width: 100%; min-width: 0; height: 34px; padding: 0 10px !important; border: 1px solid #e3dde6 !important; border-radius: 9px !important; background: #fff; font-size: 13px }
+.dpos-modal .pe-vars tfoot .r input { text-align: right; width: 70px }
+.dpos-modal .pe-vars .pe-addbtn { white-space: nowrap; height: 34px; padding: 0 12px !important; border-radius: 9px !important; background: #5a1560 !important; color: #fff !important; font-size: 11px !important }
+.dpos-modal .pe-vars .pe-addbtn:disabled { background: #cbb8cd !important }
+.dpos-modal .pe-vars th { white-space: nowrap }
+/* no empty areas: the left column ends with the photos, the right column with its fields; no extra space under them */
+.dpos-modal .pe2 .pe2-top { align-items: start !important }
+.dpos-modal .pe2 .pe2-l, .dpos-modal .pe2 .pe2-r { align-self: start; min-height: 0 !important; height: auto !important }
+.dpos-modal .pe2 .pe2-media.in .pe2-ph { min-height: 0 }
+.dpos-modal .pe2 .pphotos .adm-drop, .dpos-modal .pe2 .pphotos [class*="drop"] { min-height: 96px !important; padding: 12px !important }
+/* both columns of the product editor run to the same height, so no white gap under the shaded pricing column */
+.dpos-modal .pe2 .pe2-top { align-items: stretch !important }
+.dpos-modal .pe2 .pe2-l, .dpos-modal .pe2 .pe2-r { align-self: stretch !important; height: auto !important }
+.dpos-modal .pe2 .pe2-r { align-content: start }
+
+/* Inventory cards: same height, figures in three even columns, stock and its status on one row at the bottom */
+div.dpos .inv-grid { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important; gap: 16px !important; align-items: stretch }
+div.dpos .inv-card { display: flex !important; flex-direction: column; border-radius: 16px !important; overflow: hidden; border: 1px solid #ece6ee !important; background: #fff !important; box-shadow: none !important; height: 100% }
+div.dpos .inv-card.low { border-color: #f1d58f !important } div.dpos .inv-card.out { border-color: #f6c6cb !important }
+div.dpos .inv-card .inv-ph { aspect-ratio: 4 / 5; height: auto !important; position: relative }
+div.dpos .inv-card .inv-ph img { width: 100%; height: 100%; object-fit: cover }
+div.dpos .inv-card .inv-badge { position: absolute; top: 10px; left: 10px; height: 22px; padding: 0 9px; display: inline-flex; align-items: center; border-radius: 6px; font-size: 9.5px; font-weight: 800; letter-spacing: .06em; font-style: normal }
+div.dpos .inv-card .inv-ph-act { position: absolute; top: 8px; right: 8px; display: flex; gap: 6px }
+div.dpos .inv-card .inv-ph-act button { width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .95); display: grid; place-items: center; box-shadow: 0 2px 6px rgba(23, 19, 26, .12); cursor: pointer }
+div.dpos .inv-card .inv-info { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 14px !important }
+div.dpos .inv-card .inv-nm b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 14.5px !important; line-height: 1.3; min-height: 2.6em }
+div.dpos .inv-card .inv-info > small { font-size: 12px; color: #8a8290; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+div.dpos .inv-card .inv-cs { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 8px 0; border-top: 1px solid #f3eff4; border-bottom: 1px solid #f3eff4 }
+div.dpos .inv-card .inv-cs span { display: grid; gap: 1px; min-width: 0 } div.dpos .inv-card .inv-cs em { font-style: normal; font-size: 10.5px; color: #8a8290 }
+div.dpos .inv-card .inv-cs b { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+div.dpos .inv-card .inv-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 4px }
+div.dpos .inv-card .inv-units { height: 30px !important; padding: 0 12px !important; border-radius: 999px !important; border: 1px solid #e3dde6 !important; background: #faf8fb !important; font-size: 12px !important; width: auto !important; display: inline-flex; align-items: center; gap: 4px; cursor: pointer }
+div.dpos .inv-card .inv-units b { font-size: 13px }
+div.dpos .inv-card .inv-note { font-size: 11.5px; font-weight: 700; margin: 0 !important; color: #15803d } div.dpos .inv-card .inv-note.low { color: #b4690e } div.dpos .inv-card .inv-note.out { color: #c0262d }
+
+/* ===== Enquiries: tidy cards, all the same height ===== */
+div.dpos .adm-enq { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) !important; gap: 14px !important; list-style: none; padding: 0; margin: 0; align-items: stretch }
+div.dpos .adm-enq > li.eq2 { display: flex !important; flex-direction: column; gap: 10px; padding: 16px !important; border: 1px solid #ece6ee !important; border-left: 4px solid #e9a23b !important; border-radius: 14px !important; background: #fff !important; box-shadow: none !important; margin: 0 !important }
+div.dpos .adm-enq > li.eq2.contacted { border-left-color: #2563eb !important } div.dpos .adm-enq > li.eq2.closed { border-left-color: #15803d !important; opacity: .9 }
+div.dpos .eq2-head { display: flex; align-items: center; gap: 10px }
+div.dpos .eq2-av { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #f3e8f4; color: #5a1560; font-weight: 800 }
+div.dpos .eq2-who { flex: 1; min-width: 0; display: grid } div.dpos .eq2-who b { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis } div.dpos .eq2-who small { font-size: 11.5px; color: #8a8290 }
+div.dpos .eq2-kind { height: 22px; padding: 0 9px; display: inline-flex; align-items: center; border-radius: 999px; font-size: 10.5px; font-weight: 800; text-transform: capitalize; background: #fde8ea; color: #c0262d } div.dpos .eq2-kind.wholesale { background: #e4eefc; color: #1d4ed8 }
+div.dpos .eq2-sample { height: 22px; padding: 0 8px; display: inline-flex; align-items: center; border-radius: 6px; background: #f6efe0; color: #8a5a00; font-size: 9.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase }
+div.dpos .eq2-facts { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 10px; margin: 0; font-size: 13px }
+div.dpos .eq2-facts dt { color: #8a8290; font-weight: 600 } div.dpos .eq2-facts dd { margin: 0; font-weight: 600; color: #17131a; overflow-wrap: anywhere }
+div.dpos .eq2-facts a { color: #5a1560; text-decoration: none } div.dpos .eq2-facts a:hover { text-decoration: underline }
+div.dpos .eq2-msg { margin: 0; padding: 10px 12px; border-radius: 10px; background: #faf8fb; font-size: 13px; color: #3a3540; font-style: italic }
+div.dpos .eq2-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid #f3eff4 }
+div.dpos .eq2-st { height: 32px; width: 130px; padding: 0 10px; border-radius: 9px; font-size: 12px; font-weight: 800; border: 1px solid #f1d58f; background: #fff3d6; color: #8a5a00 }
+div.dpos .eq2-st.contacted { border-color: #bcd3f7; background: #e4eefc; color: #1d4ed8 } div.dpos .eq2-st.closed { border-color: #bfe3cd; background: #e4f5ea; color: #15803d }
+
+/* ===== Storefront images: no tall empty column next to the shorter cards ===== */
+div.dpos .adm-slots { align-items: start !important }
+div.dpos .adm:has(.adm-slots) { grid-template-columns: minmax(0, 1fr) !important; display: grid !important; gap: 16px !important }
+div.dpos .adm-slots { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 16px !important; align-items: stretch !important }
+div.dpos .adm-slots > .btn { grid-column: 1 / -1 !important; justify-self: end !important }
+div.dpos .adm-covers { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)) !important; gap: 14px !important }
+@media (max-width: 760px) { div.dpos .adm-slots { grid-template-columns: minmax(0, 1fr) !important } }
+html body div.dpos .adm:has(.adm-slots) { display: grid !important; grid-template-columns: minmax(0, 1fr) !important }
+html body div.dpos .adm:has(.adm-slots) > * { grid-column: 1 / -1 }

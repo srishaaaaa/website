@@ -195,13 +195,28 @@ export function AdminEnquiries() {
         <div className="dpos-bar-tools"><Chips label="Status" value={st} onChange={setSt} options={[['all', 'All'], ['new', 'New'], ['contacted', 'Contacted'], ['closed', 'Closed']]} /><PeriodFilter value={per} onChange={setPer} /><ExportCsv name="enquiries" header={['Name', 'Type', 'Phone', 'Email', 'Business', 'Interested in', 'Quantity', 'Message', 'Status', 'Date']} rows={(rows || []).filter(e => inPeriod(e.created_at, per) && (st === 'all' || e.status === st)).map(e => [e.name, e.kind, e.phone || '', e.email || '', e.business || '', e.interest || '', e.quantity || '', e.message || '', e.status, e.created_at ? String(e.created_at).slice(0, 10) : ''])} /></div>
         {rows && !rows.some(e => inPeriod(e.created_at, per) && (st === 'all' || e.status === st)) && <p className="muted">No enquiries here.</p>}
         <ul className="adm-enq">{rows?.filter(e => inPeriod(e.created_at, per) && (st === 'all' || e.status === st)).map(e => (
-          <li key={e.id} className={e.status}>
-            <div className="adm-enq-top"><b>{e.name}</b><span className={`adm-badge ${e.status === 'new' ? 'warn' : ''}`}>{e.kind}</span>{e.is_sample && <span className="adm-sample">sample</span>}<em>{new Date(e.created_at).toLocaleString('en-IN')}</em></div>
-            {e.business && <p><b>Business:</b> {e.business}</p>}
-            <p><b>Phone:</b> <a className="link-u" href={'tel:' + e.phone.replace(/[^+\d]/g, '')}>{e.phone}</a>{e.email && <> · <a className="link-u" href={'mailto:' + e.email}>{e.email}</a></>}</p>
-            {e.interest && <p><b>Interested in:</b> {e.interest}</p>}{e.quantity && <p><b>Quantity:</b> {e.quantity}</p>}{e.message && <p>{e.message}</p>}
-            <select value={e.status} aria-label={`Status for enquiry from ${e.name}`} onChange={ev => setStatus(e.id, ev.target.value)}>{['new', 'contacted', 'closed'].map(v => <option key={v}>{v}</option>)}</select>
-            <button className="adm-del" onClick={() => remove(e)}>Delete</button>
+          <li key={e.id} className={`eq2 ${e.status}`}>
+            <div className="eq2-head">
+              <span className="eq2-av" aria-hidden="true">{(e.name || '?').trim()[0]?.toUpperCase()}</span>
+              <div className="eq2-who"><b>{e.name}</b><small>{new Date(e.created_at).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' })}</small></div>
+              <span className={`eq2-kind ${e.kind}`}>{e.kind}</span>{e.is_sample && <span className="eq2-sample">sample</span>}
+            </div>
+            <dl className="eq2-facts">
+              {e.business && <><dt>Business</dt><dd>{e.business}</dd></>}
+              <dt>Phone</dt><dd><a href={'tel:' + e.phone.replace(/[^+\d]/g, '')}>{e.phone}</a></dd>
+              {e.email && <><dt>Email</dt><dd><a href={'mailto:' + e.email}>{e.email}</a></dd></>}
+              {e.interest && <><dt>Interested in</dt><dd>{e.interest}</dd></>}
+              {e.quantity && <><dt>Quantity</dt><dd>{e.quantity}</dd></>}
+            </dl>
+            {e.message && <p className="eq2-msg">“{e.message}”</p>}
+            <div className="eq2-foot">
+              <select className={`eq2-st ${e.status}`} value={e.status} aria-label={`Status for enquiry from ${e.name}`} onChange={ev => setStatus(e.id, ev.target.value)}>{[['new', 'New'], ['contacted', 'Contacted'], ['closed', 'Closed']].map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
+              <span className="dpos-rowact">
+                <a className="ra wa" title="WhatsApp" aria-label={`WhatsApp ${e.name}`} href={`https://api.whatsapp.com/send?phone=${(() => { const d = e.phone.replace(/\D/g, '').slice(-10); return d.length === 10 ? '91' + d : d })()}&text=${encodeURIComponent(`Hello ${e.name} 👋, thank you for your enquiry${e.interest ? ` about ${e.interest}` : ''}.`)}`} target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.9 7L4 20l1.1-4A8 8 0 1 1 20 12Z" /></svg></a>
+                <a className="ra eye" title="Call" aria-label={`Call ${e.name}`} href={'tel:' + e.phone.replace(/[^+\d]/g, '')}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg></a>
+                <button type="button" className="ra del" title="Delete" aria-label={`Delete enquiry from ${e.name}`} onClick={() => remove(e)}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 7h16M10 3h4M6 7l1 13h10l1-13M10 11v6M14 11v6" /></svg></button>
+              </span>
+            </div>
           </li>))}</ul>
       </div>
       </AdminShell>

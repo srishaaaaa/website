@@ -88,7 +88,7 @@ function EditModal({ product: start, categories, onClose, onDone, onPhotos }) {
   const [f, setF] = useState({ name: start.name, price: rupees(start.price), cost: start.costPrice ? rupees(start.costPrice) : '', tax: start.taxRate, cat: start.categorySlug || '', status: start.status,
     description: start.description || '', material: start.material || '', featured: !!start.featured, best: !!start.bestSeller, low: start.lowAlert ?? 3, collections: start.collections || [] });
   const [cols, setCols] = useState([]);
-  const [nv, setNv] = useState({ size: '', color: '', sku: '', stock: '' });
+  const [nv, setNv] = useState({ size: '', color: '', sku: '', stock: '', price: '', cost: '', weight: '' });
   const [busy, setBusy] = useState(false); const [err, setErr] = useState(); const [tab, setTab] = useState('details');
   useEffect(() => { api('/admin/taxonomy').then(d => setCols(d.collections || [])).catch(() => {}) }, []);
   const reload = () => api(`/admin/pos/products/${start.id}`).then(setProduct).then(() => onPhotos?.()).catch(e => setErr(e.message));
@@ -103,8 +103,10 @@ function EditModal({ product: start, categories, onClose, onDone, onPhotos }) {
   const addVariant = async e => {
     e.preventDefault(); setErr();
     try {
-      await api(`/admin/pos/products/${product.id}/variants`, { method: 'POST', body: { size: nv.size.trim(), color: nv.color.trim() || 'Default', sku: (nv.sku.trim() || `${product.slug}-${slugify(nv.size)}-${slugify(nv.color) || 'default'}`).toUpperCase(), stock: parseInt(nv.stock, 10) || 0 } });
-      setNv({ size: '', color: '', sku: '', stock: '' }); reload();
+      const made = await api(`/admin/pos/products/${product.id}/variants`, { method: 'POST', body: { size: nv.size.trim(), color: nv.color.trim() || 'Default', sku: (nv.sku.trim() || `${product.slug}-${slugify(nv.size)}-${slugify(nv.color) || 'default'}`).toUpperCase(), stock: parseInt(nv.stock, 10) || 0 } });
+      const extra = { ...(toPaise(nv.price) && toPaise(nv.price) !== product.price ? { price: toPaise(nv.price) } : {}), ...(toPaise(nv.cost) && toPaise(nv.cost) !== product.costPrice ? { cost: toPaise(nv.cost) } : {}), ...(nv.weight !== '' ? { weight: +nv.weight } : {}) };
+      if (made?.id && Object.keys(extra).length) await api(`/admin/pos/products/${product.id}/variants/${made.id}`, { method: 'PATCH', body: extra });
+      setNv({ size: '', color: '', sku: '', stock: '', price: '', cost: '', weight: '' }); reload();
     } catch (x) { setErr(x.issues?.[0]?.message || x.message) }
   };
   const toggleCol = slug => setF(x => ({ ...x, collections: x.collections.includes(slug) ? x.collections.filter(c => c !== slug) : [...x.collections, slug] }));
@@ -256,8 +258,8 @@ function ProductsStock({ manager, stocker, slot }) {
               <span className="inv-ph-act">{manager && <button type="button" aria-label={`Edit ${p.name}`} onClick={() => setModal({ t: 'edit', p })}><Icon n="edit" size={14} /></button>}{manager && <button type="button" aria-label={`Delete ${p.name}`} onClick={() => del(p)}><Icon n="trash" size={14} /></button>}</span></div>
             <div className="inv-info"><div className="inv-nm"><b>{p.name}</b></div><small>{p.category || 'Uncategorised'}{p.bestSeller ? ' · Best seller' : ''}</small>
               <div className="inv-cs"><span><em>Cost</em><b>{manager && p.costPrice ? inr(p.costPrice) : '—'}</b></span><span><em>Selling</em><b>{inr(p.price)}</b></span><span><em>Weight</em><b>{p.weightGrams ? `${p.weightGrams} g` : '—'}</b></span></div>
-              <button type="button" className="inv-units" disabled={!stocker} onClick={() => setModal({ t: 'stock', p })}><b>{p.stock}</b> Total Units</button>
-              <small className={`inv-note ${st}`}>{st === 'out' ? 'Sold out' : st === 'low' ? `Low · reorder at ${lowOf(p)}` : 'In stock'}</small></div>
+              <div className="inv-foot"><button type="button" className="inv-units" disabled={!stocker} onClick={() => setModal({ t: 'stock', p })} title="Adjust stock"><b>{p.stock}</b> units</button>
+                <small className={`inv-note ${st}`}>{st === 'out' ? 'Sold out' : st === 'low' ? `Low · reorder at ${lowOf(p)}` : 'In stock'}</small></div></div>
           </article>) })}</div>))}
       {view === 'list' && <section className="dpos-card" style={{ padding: '8px 16px' }}>
         <div className="dpos-ph"><span /><span>Product</span><span>Type</span><span style={{ textAlign: 'right' }}>Stock</span><span style={{ textAlign: 'right' }}>Price</span><span style={{ textAlign: 'right' }}>Actions</span></div>
@@ -337,7 +339,7 @@ function ProductEditor({ product: start, categories, onClose, onDone, onPhotos }
   const [f, setF] = useState(() => ({ name: start?.name || '', description: start?.description || '', cat: start?.categorySlug || '', status: start?.status || 'active', price: start ? rupees(start.price) : '', cost: start?.costPrice ? rupees(start.costPrice) : '',
     tax: start?.taxRate ?? 5, material: start?.material || '', featured: !!start?.featured, best: !!start?.bestSeller, low: start?.lowAlert ?? 3, weight: String(start?.weightGrams ?? 500), defStock: '0' }));
   const [vars, setVars] = useState([{ size: '', color: '', sku: '', price: '', cost: '', weight: '', stock: '' }]); // new product only
-  const [nv, setNv] = useState({ size: '', color: '', sku: '', stock: '' }); // extra size on an existing product
+  const [nv, setNv] = useState({ size: '', color: '', sku: '', stock: '', price: '', cost: '', weight: '' }); // extra size on an existing product
   const [picked, setPicked] = useState([]); const [files, setFiles] = useState([]); const [busy, setBusy] = useState(false); const [err, setErr] = useState();
   const fileIn = useRef();
   useEffect(() => { const k = e => e.key === 'Escape' && onClose(); addEventListener('keydown', k); return () => removeEventListener('keydown', k) }, [onClose]);
@@ -347,8 +349,10 @@ function ProductEditor({ product: start, categories, onClose, onDone, onPhotos }
   const addVariant = async e => {
     e.preventDefault(); setErr();
     try {
-      await api(`/admin/pos/products/${product.id}/variants`, { method: 'POST', body: { size: nv.size.trim(), color: nv.color.trim() || 'Default', sku: (nv.sku.trim() || `${product.slug}-${slugify(nv.size)}-${slugify(nv.color) || 'default'}`).toUpperCase(), stock: parseInt(nv.stock, 10) || 0 } });
-      setNv({ size: '', color: '', sku: '', stock: '' }); reload();
+      const made = await api(`/admin/pos/products/${product.id}/variants`, { method: 'POST', body: { size: nv.size.trim(), color: nv.color.trim() || 'Default', sku: (nv.sku.trim() || `${product.slug}-${slugify(nv.size)}-${slugify(nv.color) || 'default'}`).toUpperCase(), stock: parseInt(nv.stock, 10) || 0 } });
+      const extra = { ...(toPaise(nv.price) && toPaise(nv.price) !== product.price ? { price: toPaise(nv.price) } : {}), ...(toPaise(nv.cost) && toPaise(nv.cost) !== product.costPrice ? { cost: toPaise(nv.cost) } : {}), ...(nv.weight !== '' ? { weight: +nv.weight } : {}) };
+      if (made?.id && Object.keys(extra).length) await api(`/admin/pos/products/${product.id}/variants/${made.id}`, { method: 'PATCH', body: extra });
+      setNv({ size: '', color: '', sku: '', stock: '', price: '', cost: '', weight: '' }); reload();
     } catch (x) { setErr(x.issues?.[0]?.message || x.message) }
   };
   // With size rows, the product's figures come from the rows: price / cost left empty take the lowest row value, and stock is the rows added up.
@@ -431,16 +435,19 @@ function ProductEditor({ product: start, categories, onClose, onDone, onPhotos }
           {editing ? (
             <>
               <div className="acc-scroll"><table className="dpos-table pe-vars">
-                <thead><tr><th>Size</th><th>Colour</th><th>SKU</th><th>Own price ₹</th>{start.costPrice !== undefined && <th>Cost price ₹</th>}<th>Weight g</th><th className="r">Stock</th><th /></tr></thead>
+                <thead><tr><th>Size</th><th>Colour</th><th>SKU</th>{start.costPrice !== undefined && <th>Cost price ₹</th>}<th>Selling price ₹</th><th>Weight g</th><th className="r">Stock</th><th /></tr></thead>
                 <tbody>{(product.variants || []).map(v => <VariantRow key={`${v.id}-${v.size}-${v.color}-${v.sku}-${v.priceOverride}-${v.costOverride}-${v.active}`} productId={product.id} v={v} basePrice={product.price} productCost={product.costPrice} canCost={start.costPrice !== undefined} onChanged={reload} setErr={setErr} onlyOne={product.variants.length <= 1} />)}</tbody>
+                <tfoot><tr className="pe-addrow">
+                  <td><input aria-label="New size" placeholder="Size" value={nv.size} onChange={e => setNv({ ...nv, size: e.target.value })} /></td>
+                  <td><input aria-label="New colour" placeholder="Colour" value={nv.color} onChange={e => setNv({ ...nv, color: e.target.value })} /></td>
+                  <td><input aria-label="New SKU" placeholder="SKU (auto)" value={nv.sku} onChange={e => setNv({ ...nv, sku: e.target.value })} /></td>
+                  {start.costPrice !== undefined && <td><input aria-label="New cost price" inputMode="decimal" placeholder={product.costPrice ? rupees(product.costPrice) : 'Cost'} value={nv.cost} onChange={e => setNv({ ...nv, cost: e.target.value.replace(/[^\d.]/g, '') })} /></td>}
+                  <td><input aria-label="New selling price" inputMode="decimal" placeholder={rupees(product.price)} value={nv.price} onChange={e => setNv({ ...nv, price: e.target.value.replace(/[^\d.]/g, '') })} /></td>
+                  <td><input aria-label="New weight in grams" inputMode="numeric" placeholder="Base" value={nv.weight} onChange={e => setNv({ ...nv, weight: e.target.value.replace(/\D/g, '') })} /></td>
+                  <td className="r"><input aria-label="Opening stock" inputMode="numeric" placeholder="0" value={nv.stock} onChange={e => setNv({ ...nv, stock: e.target.value.replace(/\D/g, '') })} /></td>
+                  <td><button type="button" className="dpos-btn sm pe-addbtn" disabled={!nv.size.trim()} onClick={addVariant}>+ Add size</button></td>
+                </tr></tfoot>
               </table></div>
-              <div className="pe-add">
-                <input aria-label="New size" placeholder="Size" value={nv.size} onChange={e => setNv({ ...nv, size: e.target.value })} />
-                <input aria-label="New colour" placeholder="Colour" value={nv.color} onChange={e => setNv({ ...nv, color: e.target.value })} />
-                <input aria-label="New SKU" placeholder="SKU (auto)" value={nv.sku} onChange={e => setNv({ ...nv, sku: e.target.value })} />
-                <input aria-label="Opening stock" inputMode="numeric" placeholder="Stock" value={nv.stock} onChange={e => setNv({ ...nv, stock: e.target.value.replace(/\D/g, '') })} />
-                <button type="button" className="dpos-btn sm" disabled={!nv.size.trim()} onClick={addVariant}>+ Add size</button>
-              </div>
             </>
           ) : (
             <div className="pe2-rows">
