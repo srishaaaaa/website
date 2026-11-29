@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { api } from '../lib/api';
 import { Icon } from '../components/AdminShell';
 import { downloadCsv } from '../components/StockMovements';
+import { wrapMessage } from '../lib/waMessage';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const md = d => ({ m: Number(String(d).slice(5, 7)), d: Number(String(d).slice(8, 10)) });
@@ -37,7 +38,7 @@ export default function PosBirthdays({ shop, CustomerModal }) {
   const dirty = offer && JSON.stringify(offer) !== saved;
   const chosen = offer?.offers.find(o => o.id === offer.selected);
   const vars = { shop: shop?.name || 'DHANYA', phone: shop?.phone || '', instagram: (shop?.instagram || '').replace(/^@/, '') || 'yourshop', offer: chosen?.text || '' };
-  const send = r => { const d = r.phone.replace(/\D/g, ''); return `https://api.whatsapp.com/send?phone=${d.length === 10 ? '91' + d : d}&text=${encodeURIComponent(fill(offer?.message || '', { ...vars, name: r.name || 'there' }))}` };
+  const send = r => { const d = r.phone.replace(/\D/g, ''); return `https://api.whatsapp.com/send?phone=${d.length === 10 ? '91' + d : d}&text=${encodeURIComponent(wrapMessage(shop, fill(offer?.message || '', { ...vars, name: r.name || 'there' })))}` };
   const save = async () => { setSaving(true); setErr(); try { const o = await api('/admin/pos/birthday-offer', { method: 'PUT', body: offer }); setOffer(o); setSaved(JSON.stringify(o)) } catch (x) { setErr(x.issues?.[0]?.message || x.message) } finally { setSaving(false) } };
   const addOffer = () => { const text = prompt('Offer text (e.g. 40% off on sarees):'); if (!text?.trim()) return; const id = 'o' + Date.now().toString(36); setOffer(o => ({ ...o, offers: [...o.offers, { id, text: text.trim() }], selected: id })) };
   const editOffer = () => { if (!chosen) return; const text = prompt('Edit the offer:', chosen.text); if (text?.trim()) setOffer(o => ({ ...o, offers: o.offers.map(x => x.id === chosen.id ? { ...x, text: text.trim() } : x) })) };
@@ -104,7 +105,7 @@ export default function PosBirthdays({ shop, CustomerModal }) {
                 <p className="bd-l">CUSTOMIZE MESSAGE</p>
                 <textarea rows={8} value={offer.message} maxLength={1000} onChange={e => setOffer({ ...offer, message: e.target.value })} aria-label="Message" />
                 <p className="bd-hint">Use <b>{'{name}'}</b> for the customer’s name, <b>{'{offer}'}</b> for the selected offer, and <b>{'{shop}'}</b>, <b>{'{phone}'}</b>, <b>{'{instagram}'}</b>.</p>
-                <div className="bd-prev"><p>MESSAGE PREVIEW</p><pre>{fill(offer.message, { ...vars, name: shown[0]?.name || 'Aarav' })}</pre></div>
+                <div className="bd-prev"><p>MESSAGE PREVIEW</p><pre>{wrapMessage(shop, fill(offer.message, { ...vars, name: shown[0]?.name || 'Aarav' }))}</pre></div>
               </section>)}
           </div>
         </div>

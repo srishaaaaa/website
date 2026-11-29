@@ -159,6 +159,15 @@ export function shortMessage(shop, name, lines) {
   return [...header(shopName), `Hi${name?.trim() ? ' ' + name.trim() : ''} 👋`, ...lines, '', ...footer(shop, shopName)].join('\n');
 }
 
+// A message the shop wrote itself (e.g. the birthday offer, which has its own greeting): only the shop header and the contact
+// lines are added; the phone is left out when the text already has it.
+export function wrapMessage(shop, text) {
+  const shopName = shop?.name || 'DHANYA BOUTIQUE';
+  const body = String(text || '').trim();
+  const foot = footer(shop, shopName).filter(l => !(l.startsWith('📞') && shop?.phone && body.includes(shop.phone)));
+  return [...header(shopName), body, '', ...foot].join('\n');
+}
+
 // Shop details for a page that builds WhatsApp links (null until loaded).
 export function useShop() {
   const [shop, setShop] = useState(null);
