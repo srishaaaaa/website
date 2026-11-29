@@ -434,3 +434,14 @@ h1, h2, h3, .serif { font-family: var(--serif); font-weight: 700; letter-spacing
   .bh .bh-headline { margin-top: 0 !important }
   .bh .bh-model .bh-arch img { height: 100% !important; width: 100% !important; object-fit: cover !important }
 }
+@media (max-width: 699px) {
+  /* the photo starts below the menu bar, so the face is never hidden */
+  .bh .bh-model { top: 84px !important; height: 380px !important; border-radius: 0 }
+  .bh .bh-panel > .bh-pill { top: 410px !important }
+  /* one even plum: no light rays or second shade, so the photo melts into it with no line */
+  .bh::before, .bh::after, .bh .bh-wrap::before, .bh .bh-wrap::after { display: none !important }
+  .bh, .bh .bh-wrap { background: #26052a !important }
+  .bh .bh-model::after { height: 40% !important; background: linear-gradient(180deg, rgba(38, 5, 42, 0) 0%, rgba(38, 5, 42, .7) 55%, #26052a 100%) !important }
+  .bh .bh-model::before { content: '' !important; display: block !important; position: absolute; left: 0; right: 0; top: 0; height: 18%; z-index: 3; pointer-events: none; animation: none !important; inset: 0 0 auto 0; background: linear-gradient(0deg, rgba(38, 5, 42, 0), #26052a) !important }
+  .bh .bh-panel { padding-top: 470px !important }
+}
