@@ -9,7 +9,7 @@ import { listMeasurements, setTailoring, stitchingOrders, stitchingOverview, set
 import { DEFAULT_RULES, loadRules } from '../lib/delivery.js';
 import { loadAccess, pagesFor, CAN, PAGES } from '../lib/staffAccess.js';
 import { syncWebInvoices } from '../lib/webInvoices.js';
-import { editSale, stockMovements, adjustStock, createAdvance, finalizeAdvance, getAdvance, listAdvances, setAdvanceStatus, shopInfo, birthdays, couponProblem, couponAccessProblem, createSale, getSale, getSetting, listCustomers, listExpenses, listProducts, listSales, normPhone, PHONE_SQL, putSetting, report, searchVariants, voidSale } from '../lib/pos.js';
+import { expenseDeduct, editSale, stockMovements, adjustStock, createAdvance, finalizeAdvance, getAdvance, listAdvances, setAdvanceStatus, shopInfo, birthdays, couponProblem, couponAccessProblem, createSale, getSale, getSetting, listCustomers, listExpenses, listProducts, listSales, normPhone, PHONE_SQL, putSetting, report, searchVariants, voidSale } from '../lib/pos.js';
 
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use YYYY-MM-DD');
 const paise = z.number().int().min(0).max(100_000_000);
@@ -74,7 +74,7 @@ const couponBody = z.object({
 }).refine(c => c.discountType !== 'percent' || c.discountValue <= 100, { message: 'Percent discount cannot exceed 100', path: ['discountValue'] });
 const wsItem = z.object({ code: text(60).min(1), company: text(120).default(''), colour: text(60).default('') });
 const customerBody = z.object({ name: text(120).default(''), phone: text(20).regex(/^[0-9+\-\s]*$/, 'Phone may only contain digits'), dob: date.nullable().default(null), notes: text(300).nullable().default(null) });
-const expenseBody = z.object({ title: text(120).min(1), category: text(60).default('General'), amount: z.number().int().min(1).max(100_000_000), paymentMode: z.enum(['cash', 'upi', 'card']).default('cash'), notes: text(300).nullable().default(null), date: date.optional() });
+const expenseBody = z.object({ title: text(120).min(1), category: text(60).default('General'), amount: z.number().int().min(1).max(100_000_000), paymentMode: z.enum(['cash', 'upi', 'card']).default('cash'), notes: text(300).nullable().default(null), date: date.optional() , subtract: z.boolean().optional() });
 const productPatch = z.object({ name: text(160).min(1), price: paise, costPrice: paise.optional(), taxRate: z.number().int().min(0).max(28), categorySlug: text(80).nullable().default(null), status: z.enum(['draft', 'active', 'archived']),
   description: text(4000).optional(), material: text(80).optional(), featured: z.boolean().optional(), bestSeller: z.boolean().optional(), lowAlert: z.number().int().min(0).max(100000).optional(), weightGrams: z.number().int().min(0).max(1_000_000).optional(), collections: z.array(text(120).min(1)).max(50).optional() });
 const variantPatch = z.object({ size: text(40).min(1), color: text(40).min(1), sku: text(80).min(1), price: paise.nullable(), cost: paise.nullable(), weight: z.number().int().min(0).max(1_000_000).nullable(), active: z.boolean() }).partial();
@@ -518,6 +518,14 @@ export default function pos({ db, auth }) {
   r.post('/pos/stock', area('/admin/billing/inventory'), wrap(async (req, res) => res.json(await adjustStock(db, req.user, stockBody.parse(req.body)))));
 
   // ---- expenses (money out, subtracted in analytics) ----
+  // Which expenses analytics subtracts: payment modes switched on, and expenses not marked "do not subtract".
+  const setSkip = async (expId, skip) => { const d = await expenseDeduct(db); const set = new Set(d.skip); skip ? set.add(Number(expId)) : set.delete(Number(expId)); await putSetting(db, 'expense_deduct', { ...d, skip: [...set] }) };
+  r.get('/pos/expense-deduct', area('/admin/billing/expenses'), wrap(async (_req, res) => res.json(await expenseDeduct(db))));
+  r.put('/pos/expense-deduct', area('/admin/billing/expenses'), wrap(async (req, res) => {
+    const { modes } = z.object({ modes: z.object({ cash: z.boolean(), upi: z.boolean(), card: z.boolean() }) }).parse(req.body);
+    const d = await expenseDeduct(db); await putSetting(db, 'expense_deduct', { ...d, modes });
+    await audit(db, req.user.id, 'pos.expense_deduct', 'pos_settings', 'expense_deduct', { modes }); res.json(await expenseDeduct(db));
+  }));
   r.get('/pos/expenses', area('/admin/billing/expenses'), wrap(async (req, res) => {
     const { from, to } = z.object({ from: date, to: date }).parse(req.query);
     res.json(await listExpenses(db, from, to));
@@ -527,6 +535,7 @@ export default function pos({ db, auth }) {
     if (e.date && e.date > today()) throw new HttpError(400, 'Expense date cannot be in the future');
     const row = await one(db, 'INSERT INTO pos_expenses (title, category, amount, payment_mode, notes, expense_date, created_by) VALUES ($1,$2,$3,$4,$5,COALESCE($6::date, (now() AT TIME ZONE \'Asia/Kolkata\')::date),$7) RETURNING id',
       [e.title, e.category, e.amount, e.paymentMode, e.notes, e.date ?? null, req.user.id]);
+    if (e.subtract === false) await setSkip(row.id, true);
     await audit(db, req.user.id, 'pos.expense.create', 'pos_expense', row.id, { amount: e.amount });
     res.status(201).json({ id: row.id });
   }));
@@ -553,6 +562,7 @@ export default function pos({ db, auth }) {
     const u = await db.query('UPDATE pos_expenses SET title = $2, category = $3, amount = $4, payment_mode = $5, notes = $6, expense_date = COALESCE($7::date, expense_date) WHERE id = $1 RETURNING id',
       [id.parse(req.params.id), e.title, e.category, e.amount, e.paymentMode, e.notes, e.date ?? null]);
     if (!u.rows.length) throw new HttpError(404, 'Expense not found');
+    if (e.subtract !== undefined) await setSkip(u.rows[0].id, !e.subtract);
     await audit(db, req.user.id, 'pos.expense.edit', 'pos_expense', u.rows[0].id, { amount: e.amount });
     res.json({ id: u.rows[0].id });
   }));

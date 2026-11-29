@@ -660,3 +660,89 @@ div.dpos table:has(.adv-st) td:has(> .adv-st), div.dpos table:has(.adv-st) td:ha
 .dn.wide .dn-card { padding: 12px 14px } .dn.wide .dn-card .bsum > div { padding: 4px 0 } .dn.wide .dn-card .bsum { font-size: 13px }
 .dn.wide .dn-stat { min-height: 70px }
 @media (max-width: 760px) { .dn-cols { grid-template-columns: minmax(0, 1fr) } }
+
+/* ===== Whole admin: fill the window at every size (the page is drawn at 90% zoom, so widen it to match) ===== */
+div.dpos { width: 100% !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; box-sizing: border-box }
+
+/* ===== No visible scrollbars anywhere (scrolling still works with wheel, touch and keys) ===== */
+html, body, * { scrollbar-width: none !important; -ms-overflow-style: none !important }
+html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none !important; background: transparent !important }
+
+/* ===== Expense Tracker ===== */
+div.dpos .xp { display: grid; gap: 16px }
+div.dpos .xp-top { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap }
+div.dpos .xp-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: #fff; border: 1px solid #ece6ee }
+div.dpos .xp-tabs button { height: 32px; padding: 0 18px; border: 0; border-radius: 999px; background: none; font-size: 13px; font-weight: 700; color: #3a3540; cursor: pointer }
+div.dpos .xp-tabs button.on { background: #1d1a1f; color: #fff }
+div.dpos .xp-acts { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap } div.dpos .xp-acts .dpos-btn { display: inline-flex; align-items: center; gap: 6px; height: 38px }
+div.dpos .xk-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px }
+div.dpos .xk { position: relative; overflow: hidden; display: grid; gap: 8px; padding: 18px 20px; background: #fff; border: 1px solid #ece6ee; border-radius: 18px; min-width: 0 }
+div.dpos .xk::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: #d9d2dc }
+div.dpos .xk.green::before { background: linear-gradient(90deg, #15803d, #6cc08f) } div.dpos .xk.red::before { background: linear-gradient(90deg, #b4232c, #f08a8f) } div.dpos .xk.ink::before { background: #1d1a1f } div.dpos .xk.gold::before { background: linear-gradient(90deg, #b8892c, #e7c77a) }
+div.dpos .xk-t { display: flex; justify-content: space-between; align-items: center } div.dpos .xk-t span { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #3a3540 }
+div.dpos .xk-t i { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: #f3eff4; color: #5a1560 }
+div.dpos .xk.green .xk-t i { background: #e4f5ea; color: #15803d } div.dpos .xk.red .xk-t i { background: #fde8ea; color: #b4232c }
+div.dpos .xk > b { font-size: 26px; font-weight: 800; color: #17131a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis } div.dpos .xk.green > b { color: #15803d } div.dpos .xk.red > b { color: #b4232c }
+div.dpos .xk > small { font-size: 12.5px; color: #6f6875 }
+div.dpos .xp-main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start }
+div.dpos .xp-left, div.dpos .xp-side { display: grid; gap: 14px; min-width: 0 }
+div.dpos .xp-filters { display: grid; grid-template-columns: minmax(0, 1fr) 190px 170px; gap: 10px }
+div.dpos .xp-search { position: relative; display: flex; align-items: center } div.dpos .xp-search svg { position: absolute; left: 14px; color: #8a8290; pointer-events: none }
+div.dpos .xp-search input, div.dpos .xp-filters select { height: 42px; width: 100%; border: 1px solid #e3dde6; border-radius: 12px; background: #fff; font-size: 13.5px } div.dpos .xp-search input { padding: 0 14px 0 40px !important }
+div.dpos .xp-card { background: #fff; border: 1px solid #ece6ee; border-radius: 18px; padding: 16px 18px; min-width: 0 }
+div.dpos .xp-log { padding: 0; overflow: hidden } div.dpos .xp-log table { width: 100% } div.dpos .xp-log th { font-size: 10.5px; letter-spacing: .1em; padding: 14px 16px !important; background: #faf8fb } div.dpos .xp-log td { padding: 12px 16px !important; vertical-align: middle }
+div.dpos .xp-log tfoot td { font-weight: 800; font-size: 12px; letter-spacing: .06em; background: #faf8fb; border-top: 1px solid #ece6ee }
+div.dpos .xp-log .xp-h { padding: 14px 16px 0 }
+div.dpos .xp-date { white-space: nowrap; font-size: 13px } div.dpos .xp-note { display: block; font-size: 11.5px; color: #8a8290; margin-top: 2px }
+div.dpos .xp-chip { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 10px; border-radius: 999px; background: #f3eff4; font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap }
+div.dpos .xp-paid { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap }
+div.dpos .xp-link-chip { height: 26px; padding: 0 12px; border-radius: 999px; border: 1px solid #e3dde6; background: #fff; color: #8a8290; font-size: 11px; font-weight: 800; cursor: pointer }
+div.dpos .xp-link-chip.on { background: #e4f5ea; border-color: #bfe3cd; color: #15803d }
+div.dpos .xp-amt { color: #b4232c; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums }
+div.dpos .xp-empty { margin: 0; padding: 40px 16px; text-align: center; color: #6f6875 } div.dpos .xp-empty.sm { padding: 14px 0; text-align: left }
+div.dpos .xp-link { border: 0; background: none; color: #5a1560; font-weight: 800; cursor: pointer; text-decoration: underline }
+div.dpos .xp-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px } div.dpos .xp-h span { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase }
+div.dpos .xp-sub { margin: 0 0 10px; font-size: 12.5px; color: #6f6875 }
+div.dpos .xp-ded { border-top: 4px solid #b4232c }
+div.dpos .xp-modes { list-style: none; margin: 0 0 12px; padding: 0; border: 1px solid #ece6ee; border-radius: 12px }
+div.dpos .xp-modes li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-bottom: 1px solid #f3eff4 } div.dpos .xp-modes li:last-child { border-bottom: 0 }
+div.dpos .xp-modes li span { flex: 1; font-weight: 700; font-size: 13.5px } div.dpos .xp-modes li b { font-size: 13px }
+div.dpos .xp-sw { position: relative; width: 40px; height: 22px; flex: none } div.dpos .xp-sw input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; z-index: 1 }
+div.dpos .xp-sw i { position: absolute; inset: 0; border-radius: 999px; background: #d9d6dc; transition: background .15s } div.dpos .xp-sw i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s }
+div.dpos .xp-sw input:checked + i { background: #5a1560 } div.dpos .xp-sw input:checked + i::after { transform: translateX(18px) }
+div.dpos .xp-subtr { display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; background: #fdecee } div.dpos .xp-subtr span { font-size: 10.5px; font-weight: 800; letter-spacing: .08em } div.dpos .xp-subtr b { font-size: 22px; color: #b4232c }
+div.dpos .xp-tip { margin: 10px 0 0; font-size: 11.5px; color: #6f6875 }
+div.dpos .xp-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px }
+div.dpos .xp-bars li > div { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; margin-bottom: 4px } div.dpos .xp-bars small { color: #8a8290; font-weight: 600 }
+div.dpos .xp-bars i { display: block; height: 8px; border-radius: 999px; background: #f1eef3; overflow: hidden } div.dpos .xp-bars u { display: block; height: 100%; border-radius: 999px; background: #5a1560 }
+div.dpos .xp-report { display: grid; gap: 14px } div.dpos .xp-rh h2 { margin: 0; font-size: 22px } div.dpos .xp-rh p { margin: 2px 0 0; color: #6f6875; font-size: 13px }
+div.dpos .xp-strip { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 16px 20px; border-radius: 16px; background: #eef6f0; border: 1px solid #cfe7d6; color: #15803d }
+div.dpos .xp-strip span { color: #17131a; font-size: 14px } div.dpos .xp-strip strong { font-size: 18px; color: #15803d }
+div.dpos .xp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
+.dpos-modal .xp-modal { width: min(560px, calc(100vw - 24px)) !important; padding: 0 !important; border-radius: 20px !important; overflow: hidden }
+.dpos-modal .xp-mh { display: flex; align-items: center; gap: 10px; padding: 16px 20px; border-bottom: 1px solid #efeaf1 } .dpos-modal .xp-mh b { flex: 1; font-size: 17px }
+.dpos-modal .xp-mi { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #f3e8f4; color: #5a1560 }
+.dpos-modal .xp-mh button { border: 0; background: none; font-size: 16px; color: #6f6875; cursor: pointer }
+.dpos-modal .xp-mb { padding: 16px 20px; display: grid; gap: 12px }
+.dpos-modal .xp-f { display: grid; gap: 6px; font-size: 10.5px; font-weight: 800; letter-spacing: .1em; color: #3a3540 }
+.dpos-modal .xp-f input, .dpos-modal .xp-f select { height: 42px; padding: 0 12px; border: 1px solid #e3dde6; border-radius: 12px; background: #fff; font-size: 14px; font-weight: 500; letter-spacing: 0; color: #17131a }
+.dpos-modal .xp-g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px }
+.dpos-modal .xp-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: -4px }
+.dpos-modal .xp-chips button { height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid #e3dde6; background: #fff; font-size: 12px; font-weight: 600; cursor: pointer } .dpos-modal .xp-chips button.on { background: #330533; border-color: #330533; color: #fff }
+.dpos-modal .xp-check { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1px solid #ece6ee; border-radius: 12px; cursor: pointer } .dpos-modal .xp-check input { margin-top: 3px; width: 16px; height: 16px; accent-color: #5a1560 }
+.dpos-modal .xp-check span { display: grid; gap: 2px } .dpos-modal .xp-check small { color: #6f6875; font-size: 12px }
+.dpos-modal .xp-mf { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 20px; border-top: 1px solid #efeaf1 } .dpos-modal .xp-mf .dpos-btn { height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px }
+.dpos-modal .xp-addcat { display: flex; gap: 8px } .dpos-modal .xp-addcat input { flex: 1; height: 40px; padding: 0 12px; border: 1px solid #e3dde6; border-radius: 12px }
+.dpos-modal .xp-catlist { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow-y: auto; border: 1px solid #ece6ee; border-radius: 12px }
+.dpos-modal .xp-catlist li { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #f3eff4 } .dpos-modal .xp-catlist li:last-child { border-bottom: 0 }
+@media (max-width: 1100px) { div.dpos .xp-main { grid-template-columns: minmax(0, 1fr) } div.dpos .xk-row { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (max-width: 640px) { div.dpos .xp-filters { grid-template-columns: 1fr 1fr } div.dpos .xp-search { grid-column: 1 / -1 } div.dpos .xp-two { grid-template-columns: 1fr } .dpos-modal .xp-g3 { grid-template-columns: 1fr 1fr } div.dpos .xp-acts { margin-left: 0 } div.dpos .xk > b { font-size: 20px } }
+@media print { div.dpos .xp-top, .dpos-side, .dpos-head { display: none !important } }
+
+/* ===== Online orders table: one tidy line per row ===== */
+div.dpos .ol-tools { gap: 6px !important }
+div.dpos .ol-tools .ol-fc { min-width: 196px; justify-content: flex-end }
+div.dpos .ol-tools .ol-fs { min-width: 92px; justify-content: center; text-transform: uppercase; font-weight: 700; font-size: 11px !important }
+div.dpos .ol-tools .ra:disabled { opacity: .3 }
+
+html body div.dpos .xp-search input[type=search] { padding-left: 40px !important }

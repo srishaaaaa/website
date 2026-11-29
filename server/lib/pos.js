@@ -296,7 +296,8 @@ export async function report(db, from, to, channel = 'retail', gst = 'all', sour
            COUNT(DISTINCT COALESCE(NULLIF(s.customer_phone, ''), NULLIF(lower(s.customer_name), ''))) FILTER (WHERE ${done})::int AS customers
     FROM pos_sales s WHERE ${range}`, p);
   const units = (await one(db, `SELECT COALESCE(SUM(i.quantity), 0)::int AS n FROM pos_sale_items i JOIN pos_sales s ON s.id = i.sale_id WHERE ${done} AND ${range}`, p)).n;
-  const expenses = channel === 'retail' ? (await one(db, 'SELECT COALESCE(SUM(amount), 0)::int AS n FROM pos_expenses WHERE expense_date BETWEEN $1::date AND $2::date', [from, to])).n : 0;
+  const ded = channel === 'retail' ? deductSql(await expenseDeduct(db)) : '';
+  const expenses = channel === 'retail' ? (await one(db, `SELECT COALESCE(SUM(amount), 0)::int AS n FROM pos_expenses WHERE expense_date BETWEEN $1::date AND $2::date${ded}`, [from, to])).n : 0;
   let costs = { enabled: false, stockCost: 0, stockProducts: 0, soldCost: 0, soldUnits: units, margin: 0 };
   if (await hasCostColumns(db)) {
     const st = await one(db, `SELECT COALESCE(SUM(v.stock_quantity::bigint * p.cost_price), 0)::text AS cost, COUNT(DISTINCT p.id) FILTER (WHERE v.stock_quantity > 0)::int AS n
@@ -334,7 +335,7 @@ export async function report(db, from, to, channel = 'retail', gst = 'all', sour
   totals.gstSales -= retBy.gst; totals.nonGstSales -= retBy.nonGst; totals.offlineSales -= retBy.offline; totals.onlineSales -= retBy.online;
   const unitsNet = units - retUnits;
   costs.soldUnits = unitsNet; costs.soldCost -= retCost; costs.margin -= (retRev - retCost);
-  const expenseByCategory = channel === 'retail' ? await rows(db, 'SELECT category, SUM(amount)::int AS amount, COUNT(*)::int AS entries FROM pos_expenses WHERE expense_date BETWEEN $1::date AND $2::date GROUP BY category ORDER BY amount DESC', [from, to]) : [];
+  const expenseByCategory = channel === 'retail' ? await rows(db, `SELECT category, SUM(amount)::int AS amount, COUNT(*)::int AS entries FROM pos_expenses WHERE expense_date BETWEEN $1::date AND $2::date${ded} GROUP BY category ORDER BY amount DESC`, [from, to]) : [];
   const daily = await rows(db, `SELECT ${dayExpr}::text AS day, COUNT(*)::int AS bills, SUM(s.total_amount)::int AS revenue FROM pos_sales s WHERE ${done} AND ${range} GROUP BY 1 ORDER BY 1`, p);
   for (const d of retDaily) { const row = daily.find(x => x.day === d.day); if (row) row.revenue -= d.revenue; else daily.push({ day: d.day, bills: 0, revenue: -d.revenue }) }
   daily.sort((a, b) => a.day.localeCompare(b.day));
@@ -371,7 +372,17 @@ export async function report(db, from, to, channel = 'retail', gst = 'all', sour
 }
 
 // ---- expenses ----
-export const listExpenses = (db, from, to) => rows(db, `SELECT id, title, category, amount, payment_mode AS "paymentMode", notes, expense_date::text AS date FROM pos_expenses WHERE expense_date BETWEEN $1::date AND $2::date ORDER BY expense_date DESC, id DESC LIMIT 500`, [from, to]);
+export const DEFAULT_DEDUCT = { modes: { cash: true, upi: true, card: true }, skip: [] };
+export async function expenseDeduct(db) {
+  const d = await getSetting(db, 'expense_deduct', null);
+  return { modes: { ...DEFAULT_DEDUCT.modes, ...(d?.modes || {}) }, skip: Array.isArray(d?.skip) ? d.skip.map(Number).filter(Boolean) : [] };
+}
+// SQL filter for the expenses that analytics subtracts
+const deductSql = d => {
+  const modes = Object.entries(d.modes).filter(([, on]) => on).map(([m]) => `'${m.replace(/[^a-z]/g, '')}'`);
+  return ` AND payment_mode IN (${modes.length ? modes.join(',') : "''"})${d.skip.length ? ` AND id NOT IN (${d.skip.map(Number).join(',')})` : ''}`;
+};
+export const listExpenses = async (db, from, to) => { const d = await expenseDeduct(db); return (await rows(db, `SELECT id, title, category, amount, payment_mode AS "paymentMode", notes, expense_date::text AS date FROM pos_expenses WHERE expense_date BETWEEN $1::date AND $2::date ORDER BY expense_date DESC, id DESC LIMIT 500`, [from, to])).map(x => ({ ...x, subtract: d.modes[x.paymentMode] !== false && !d.skip.includes(x.id) })) };
 
 export const getSetting = async (db, key, fallback) => (await one(db, 'SELECT value FROM pos_settings WHERE key = $1', [key]))?.value ?? fallback;
 export const putSetting = (db, key, value) => db.query('INSERT INTO pos_settings (key, value) VALUES ($1,$2) ON CONFLICT (key) DO UPDATE SET value = $2, updated_at = now()', [key, JSON.stringify(value)]);
