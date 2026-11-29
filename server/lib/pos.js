@@ -571,8 +571,8 @@ export async function editSale(db, user, invoice, d) {
     const s = await one(t, 'SELECT id, status, web_order_id, is_gst, gst_rate, discount_type, discount_value, delivery_fee, payment_mode, total_amount FROM pos_sales WHERE invoice_no = $1 FOR UPDATE', [invoice]);
     if (!s) throw new HttpError(404, 'Invoice not found');
     if (s.status === 'voided') throw new HttpError(409, 'A voided invoice cannot be edited');
-    if (d.items?.length) {
-      // Item edit: change quantities / prices (0 removes a line). Stock follows: fewer pieces go back on the shelf, more pieces are taken off it.
+    if (d.items?.length || d.addItems?.length) {
+      // Item edit: change quantities / prices (0 removes a line), and add new lines from inventory. Stock follows: fewer pieces go back on the shelf, more pieces are taken off it.
       if (s.web_order_id) throw new HttpError(409, 'Items of a website order cannot be edited. Use Return for those.', 'web_order');
       if (await one(t, 'SELECT 1 AS x FROM pos_returns WHERE sale_id = $1 LIMIT 1', [s.id])) throw new HttpError(409, 'This bill already has returns, so its items cannot be edited', 'has_returns');
       const old = await rows(t, 'SELECT * FROM pos_sale_items WHERE sale_id = $1 ORDER BY id', [s.id]);
@@ -587,6 +587,17 @@ export async function editSale(db, user, invoice, d) {
           if (!u.rows.length) throw new HttpError(409, `Not enough stock of ${o.name_snapshot} for that quantity`, 'insufficient_stock');
           await t.query('INSERT INTO inventory_movements (variant_id, quantity_change, reason, reference_id) VALUES ($1,$2,$3,$4)', [o.variant_id, delta, 'pos_edit', invoice]);
         }
+      }
+      // New lines from inventory: priced from the database (the client only names the size and quantity); stock is taken now.
+      for (const a of d.addItems ?? []) {
+        const v = await one(t, `SELECT v.id AS variant_id, v.product_id, v.sku, v.size, v.color, v.stock_quantity, COALESCE(v.price_override, p.base_price) AS price, p.name, p.tax_rate,
+            COALESCE((to_jsonb(v) ->> 'cost_override')::int, (to_jsonb(p) ->> 'cost_price')::int) AS cost
+          FROM product_variants v JOIN products p ON p.id = v.product_id WHERE v.id = $1`, [a.variantId]);
+        if (!v) throw new HttpError(404, 'That product is no longer in the inventory', 'no_variant');
+        const u = await t.query('UPDATE product_variants SET stock_quantity = stock_quantity - $1 WHERE id = $2 AND stock_quantity >= $1 RETURNING stock_quantity', [a.qty, v.variant_id]);
+        if (!u.rows.length) throw new HttpError(409, `Only ${v.stock_quantity} of ${v.name} (${v.size}) in stock`, 'insufficient_stock');
+        await t.query('INSERT INTO inventory_movements (variant_id, quantity_change, reason, reference_id) VALUES ($1,$2,$3,$4)', [v.variant_id, -a.qty, 'pos_edit', invoice]);
+        lines.push({ qty: a.qty, price: v.price, o: { product_id: v.product_id, variant_id: v.variant_id, name_snapshot: v.name, sku_snapshot: v.sku, variant_snapshot: { size: v.size, color: v.color }, tax_rate: v.tax_rate, cost_snapshot: v.cost ?? null } });
       }
       if (!lines.length) throw new HttpError(400, 'A bill needs at least one item. Void the bill instead.', 'no_items');
       const bill = computeBill(lines.map(l => ({ price: l.price, qty: l.qty, taxRate: Number(l.o.tax_rate) })), { isGst: s.is_gst, gstRate: s.gst_rate ?? null, discountType: s.discount_type, discountValue: s.discount_value, deliveryFee: s.delivery_fee });
@@ -605,7 +616,7 @@ export async function editSale(db, user, invoice, d) {
     await t.query(`UPDATE pos_sales SET customer_name = COALESCE($2, customer_name), customer_phone = COALESCE($3, customer_phone), customer_address = COALESCE($4, customer_address),
       bill_date = COALESCE($5::date, bill_date), notes = COALESCE($6, notes), edited_at = now() WHERE id = $1`,
       [s.id, d.customerName ?? null, d.customerPhone ?? null, d.customerAddress ?? null, d.billDate ?? null, d.notes ?? null]);
-    await audit(t, user.id, 'pos.sale_edit', 'pos_sales', invoice, d.items?.length ? { items: true } : {});
+    await audit(t, user.id, 'pos.sale_edit', 'pos_sales', invoice, d.items?.length || d.addItems?.length ? { items: true, added: d.addItems?.length || 0 } : {});
   });
   return getSale(db, invoice);
 }

@@ -157,14 +157,23 @@ function EditInvoice({ sale, onClose, onSaved }) {
   const [rows, setRows] = useState((sale.items || []).map(i => ({ id: i.id, name: i.name, variant: i.variant, qty: String(i.quantity), price: String(i.unitPrice / 100), q0: i.quantity, p0: i.unitPrice, stocked: i.stocked })));
   const [mode, setMode] = useState(sale.paymentMode === 'split' ? 'cash' : sale.paymentMode);
   const [busy, setBusy] = useState(false); const [err, setErr] = useState();
+  // new lines from inventory: search, tap to add, set the quantity
+  const [adds, setAdds] = useState([]); const [q, setQ] = useState(''); const [found, setFound] = useState([]);
+  useEffect(() => {
+    if (!q.trim()) { setFound([]); return }
+    const t = setTimeout(() => api('/admin/pos/catalog?q=' + encodeURIComponent(q.trim())).then(r => setFound((r || []).slice(0, 8))).catch(() => setFound([])), 200);
+    return () => clearTimeout(t);
+  }, [q]);
+  const addLine = v => { setAdds(a => a.some(x => x.variantId === v.variantId) ? a.map(x => x.variantId === v.variantId ? { ...x, qty: String(Math.min(v.stock, (parseInt(x.qty, 10) || 0) + 1)) } : x) : [...a, { ...v, qty: '1' }]); setQ(''); setFound([]) };
   const toQ = v => Math.max(0, parseInt(v, 10) || 0), toP = v => { const n = Math.round(parseFloat(String(v).replace(/,/g, '')) * 100); return Number.isFinite(n) && n >= 0 ? n : 0 };
-  const changed = canItems && rows.some(r => toQ(r.qty) !== r.q0 || toP(r.price) !== r.p0);
-  const sub = rows.reduce((t, r) => t + toQ(r.qty) * toP(r.price), 0), sub0 = rows.reduce((t, r) => t + r.q0 * r.p0, 0);
+  const addsOk = adds.filter(a => toQ(a.qty) > 0);
+  const changed = canItems && (rows.some(r => toQ(r.qty) !== r.q0 || toP(r.price) !== r.p0) || addsOk.length > 0);
+  const sub = rows.reduce((t, r) => t + toQ(r.qty) * toP(r.price), 0) + addsOk.reduce((t, a) => t + toQ(a.qty) * a.price, 0), sub0 = rows.reduce((t, r) => t + r.q0 * r.p0, 0);
   const save = async e => {
     e.preventDefault(); setBusy(true); setErr();
     try {
       const body = { ...f, customerName: f.customerName.trim(), customerPhone: f.customerPhone.trim(), customerAddress: f.customerAddress.trim(), notes: f.notes.trim() };
-      if (changed) { body.items = rows.map(r => ({ id: r.id, quantity: toQ(r.qty), unitPrice: toP(r.price) })); body.payment = { mode } }
+      if (changed) { body.items = rows.map(r => ({ id: r.id, quantity: toQ(r.qty), unitPrice: toP(r.price) })); body.payment = { mode }; if (addsOk.length) body.addItems = addsOk.map(a => ({ variantId: a.variantId, qty: toQ(a.qty) })) }
       onSaved(await api('/admin/pos/sales/' + encodeURIComponent(sale.invoiceNo), { method: 'PATCH', body }));
     } catch (x) { setErr(x.issues?.[0]?.message || x.message); setBusy(false) }
   };
@@ -183,6 +192,17 @@ function EditInvoice({ sale, onClose, onSaved }) {
             <label>Qty<input type="number" min="0" inputMode="numeric" value={r.qty} onChange={e => setRows(x => x.map((y, k) => k === n ? { ...y, qty: e.target.value } : y))} aria-label={`Quantity of ${r.name}`} /></label>
             <label>Price ₹<input inputMode="decimal" value={r.price} onChange={e => setRows(x => x.map((y, k) => k === n ? { ...y, price: e.target.value } : y))} aria-label={`Price of ${r.name}`} /></label>
             <span className="ei-t">{inr(toQ(r.qty) * toP(r.price))}</span></div>)}
+          {adds.map((a, n) => <div className="ei-row ei-new" key={a.variantId}>
+            <span className="ei-n">{a.name}<small> · {a.size}{a.color && a.color !== 'Default' ? ', ' + a.color : ''} · <em>new</em></small></span>
+            <label>Qty<input type="number" min="0" max={a.stock} inputMode="numeric" value={a.qty} onChange={e => setAdds(x => x.map((y, k) => k === n ? { ...y, qty: e.target.value } : y))} aria-label={`Quantity of ${a.name}`} /></label>
+            <span className="ei-price">{inr(a.price)}</span>
+            <span className="ei-t">{inr(toQ(a.qty) * a.price)}<button type="button" className="ei-del" aria-label={`Remove ${a.name}`} onClick={() => setAdds(x => x.filter((_, k) => k !== n))}>✕</button></span></div>)}
+          <div className="ei-add">
+            <label className="ei-search"><span>+ Add from inventory</span><input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search product, colour or code…" aria-label="Search inventory to add an item" /></label>
+            {found.length > 0 && <ul className="ei-found">{found.map(v => <li key={v.variantId}><button type="button" disabled={v.stock < 1} onClick={() => addLine(v)}>
+              <span><b>{v.name}</b><small>{v.size}{v.color && v.color !== 'Default' ? ` · ${v.color}` : ''} · {v.stock < 1 ? 'Out of stock' : `${v.stock} in stock`}</small></span><em>{inr(v.price)}</em></button></li>)}</ul>}
+            {q.trim() && !found.length && <p className="ei-none">No matching products in stock.</p>}
+          </div>
           <p className="ei-note">Set quantity to 0 to remove a line. {changed ? <b>Items total {inr(sub0)} → {inr(sub)}; GST and discount are recalculated and stock is adjusted.</b> : 'Stock follows any change you make.'}</p>
           {changed && <div className="ei-pay"><span>Bill is now paid by</span>{[['cash', 'Cash'], ['upi', 'GPay / UPI'], ['card', 'Card']].map(([k, l]) => <button type="button" key={k} className={mode === k ? 'on' : ''} onClick={() => setMode(k)}>{l}</button>)}</div>}
         </div>}
@@ -415,7 +435,7 @@ export function AdvanceOrders({ manager, tick, onBilled, initialCode }) {
         {!rows ? <Empty>Loading…</Empty> : !shown.length ? <Empty>No advance orders here. Add items in Billing and press “Save as advance order”.</Empty> : (
           <div className="dpos-tw"><table><thead><tr><th>Deposit ID</th><th>Customer</th><th>Product</th><th>Total / Paid / Balance</th><th>Delivery</th><th>Status</th><th className="r">Actions</th></tr></thead>
             <tbody>{shown.map(r => { const late = r.deliveryDate && r.deliveryDate < today && ['pending', 'ready'].includes(r.status); const [lab, tone] = ADV_STATUS[r.status]; return (
-              <tr key={r.code} className="click" tabIndex={0} onClick={() => setSel(r.code)} onKeyDown={e => e.key === 'Enter' && setSel(r.code)}>
+              <tr key={r.code}>{/* only the action icons open things: tapping the row does nothing */}
                 <td><b className="oid">{r.code}</b><div className="muted small">{String(r.createdAt || '').slice(0, 10).split('-').reverse().join('/')}</div></td><td><b>{r.customerName || 'Walk-in'}</b>{r.customerPhone ? <div className="muted small">{r.customerPhone}</div> : null}</td>
                 <td className="adv-prod">{r.itemsText ? r.itemsText.split(/, (?=\d+× )/).map((t, n) => <div key={n}>{t}</div>) : `${r.itemCount} items`}</td>
                 <td className="adv-tpb"><dl className="adv-fig"><dt>Total</dt><dd>{inr(r.total)}</dd><dt className="ok">{r.status === 'completed' ? 'Deposit' : 'Paid'}</dt><dd className="ok">{inr(r.deposit)}</dd>{r.status === 'completed'

@@ -146,3 +146,21 @@ test('analytics follow edits and returns: revenue, units and product totals move
   assert.ok(r2.returned.total > 0 && r2.returned.count >= 1, 'a return is counted as refunded on the day it was made');
   assert.ok(r2.revenue <= r2.grossRevenue, "and takes its value off that day's revenue");
 });
+
+test('editing an invoice can add a product from inventory: priced from the database, stock taken, total updated', async () => {
+  const o = await login();
+  const cat = (await o('GET', '/admin/pos/catalog')).body.filter(x => x.stock >= 3);
+  const [v, w] = [cat[0], cat.find(x => x.name !== cat[0].name)];
+  const s = (await sale(o, [{ variantId: v.variantId, qty: 1 }])).body;
+  const w0 = await stockOf(w.variantId);
+  const e = await o('PATCH', `/admin/pos/sales/${s.invoiceNo}`, { items: s.items.map(i => ({ id: i.id, quantity: i.quantity })), addItems: [{ variantId: w.variantId, qty: 2 }], payment: { mode: 'cash' } });
+  assert.equal(e.status, 200, JSON.stringify(e.body));
+  assert.equal(e.body.items.length, 2, 'the new line is on the bill');
+  const added = e.body.items.find(i => i.name === w.name);
+  assert.equal(added.unitPrice, w.price, 'price comes from the inventory, not the client');
+  assert.equal(added.quantity, 2);
+  assert.ok(e.body.total > s.total, 'the total went up');
+  assert.equal(await stockOf(w.variantId), w0 - 2, 'stock of the added product went down');
+  const tooMany = await o('PATCH', `/admin/pos/sales/${s.invoiceNo}`, { items: e.body.items.map(i => ({ id: i.id, quantity: i.quantity })), addItems: [{ variantId: w.variantId, qty: 999 }], payment: { mode: 'cash' } });
+  assert.equal(tooMany.status, 409, 'cannot add more than is in stock');
+});

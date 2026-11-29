@@ -11,10 +11,10 @@ export default function OrderDetailsModal({ no, customer, phone, address, source
   const sub = subtotal ?? items.reduce((t, i) => t + i.total, 0);
   const tag = bill?.advance || sale?.advance ? 'ADVANCE · PAID' : bill && 'deposit' in bill && !('paymentMode' in bill) ? 'ADVANCE' : isGst ? 'GST INVOICE' : 'NON-GST BILL';
   return (
-    <DoneSheet label={`Order details ${no || ''}`} title="Order Details" tag={loading ? null : tag} code={no} onClose={onClose}
+    <DoneSheet wide label={`Order details ${no || ''}`} title="Order Details" tag={loading ? null : tag} code={no} onClose={onClose}
       headAction={<button type="button" className="dn-x" aria-label="Close" onClick={onClose}>✕</button>}
       stats={!loading && bill ? statsFor(sale || bill, { sale }) : !loading && total != null ? [{ label: 'Total', value: total }] : []}>
-      {loading ? <p className="muted" style={{ padding: '8px 2px' }}>Loading…</p> : <>
+      {loading ? <p className="muted" style={{ padding: '8px 2px' }}>Loading…</p> : <div className="dn-cols"><div className="dn-col">
         <DoneCard title="CUSTOMER" className="dn-cust">
           <div className="dn-grid">
             <div><small>Name</small><b>{customer || 'Walk-in Customer'}</b></div>
@@ -25,6 +25,8 @@ export default function OrderDetailsModal({ no, customer, phone, address, source
           </div>
         </DoneCard>
         <DoneCard title="ORDER ITEMS">{items.map((i, n) => <div key={n} className="dn-item"><span><b>{i.name}</b>{i.note && <em>{i.note}</em>}<small>{i.qty} × {inr(i.unit)}</small></span><b>{inr(i.total)}</b></div>)}</DoneCard>
+        {notes && <p className="dn-note">Note: {notes}</p>}
+        </div><div className="dn-col">
         <DoneCard title={bill && 'deposit' in bill && !('paymentMode' in bill) ? 'ORDER SPLIT-UP' : 'BILL SPLIT-UP'}>
           {bill ? <BillSummary bill={bill} sale={sale} />
             : <div className="bsum">
@@ -35,8 +37,7 @@ export default function OrderDetailsModal({ no, customer, phone, address, source
               <div className="bsum-total"><span>TOTAL</span><b>{inr(total)}</b></div>
             </div>}
         </DoneCard>
-        {notes && <p className="dn-note">Note: {notes}</p>}
-      </>}
+      </div></div>}
     </DoneSheet>
   );
 }

@@ -637,3 +637,26 @@ div.dpos .bp-sum .dpos-recv { padding: 4px 0 !important }
 /* Advance Orders: status dropdown and Billed / Cancelled pills share one width so the column lines up */
 div.dpos table:has(.adv-st) select.adv-st, div.dpos table:has(.adv-st) .adv-st-pill { width: 150px !important; min-width: 150px !important; height: 34px !important; box-sizing: border-box }
 div.dpos table:has(.adv-st) td:has(> .adv-st), div.dpos table:has(.adv-st) td:has(> .adv-st-pill) { white-space: nowrap }
+
+/* Edit invoice: add items from inventory */
+.dpos-modal .ei-row.ei-new { background: #f3fbf6; border-radius: 10px; padding: 6px 8px; margin: 0 -8px }
+.dpos-modal .ei-row.ei-new em { font-style: normal; font-weight: 800; color: #15803d; text-transform: uppercase; font-size: 10px; letter-spacing: .08em }
+.dpos-modal .ei-price { font-size: 13px; color: #6f6875; white-space: nowrap }
+.dpos-modal .ei-del { margin-left: 8px; width: 24px; height: 24px; border: 0; border-radius: 7px; background: #fde8ea; color: #e0313f; cursor: pointer; font-size: 11px }
+.dpos-modal .ei-add { margin-top: 10px; position: relative }
+.dpos-modal .ei-search { display: grid; gap: 4px } .dpos-modal .ei-search > span { font-size: 11px; font-weight: 800; letter-spacing: .06em; color: #5a1560 }
+.dpos-modal .ei-search input { height: 38px; padding: 0 12px; border: 1px dashed #c9b6cc; border-radius: 10px; background: #fff; width: 100% }
+.dpos-modal .ei-found { list-style: none; margin: 6px 0 0; padding: 4px; border: 1px solid #e6e1e9; border-radius: 12px; background: #fff; max-height: 220px; overflow-y: auto; box-shadow: 0 10px 24px rgba(23, 19, 26, .08) }
+.dpos-modal .ei-found button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 10px; border: 0; border-radius: 8px; background: none; text-align: left; cursor: pointer; font: inherit }
+.dpos-modal .ei-found button:hover:not(:disabled) { background: #f6f1f7 } .dpos-modal .ei-found button:disabled { opacity: .45; cursor: default }
+.dpos-modal .ei-found span { display: grid; min-width: 0 } .dpos-modal .ei-found small { font-size: 11.5px; color: #6f6875 } .dpos-modal .ei-found em { font-style: normal; font-weight: 800; white-space: nowrap }
+.dpos-modal .ei-none { margin: 6px 0 0; font-size: 12px; color: #8a8290 }
+
+/* Order Details: two columns on a computer (customer + items | split-up), so it fits without scrolling */
+.dpos-modal .dpos-sheet.dn.wide { width: min(980px, calc(100vw - 32px)) !important; max-height: calc(100vh - 32px) }
+.dn-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start }
+.dn-col { display: grid; gap: 14px; min-width: 0 }
+.dn.wide .dn-body { padding: 16px 18px 18px; gap: 12px }
+.dn.wide .dn-card { padding: 12px 14px } .dn.wide .dn-card .bsum > div { padding: 4px 0 } .dn.wide .dn-card .bsum { font-size: 13px }
+.dn.wide .dn-stat { min-height: 70px }
+@media (max-width: 760px) { .dn-cols { grid-template-columns: minmax(0, 1fr) } }
