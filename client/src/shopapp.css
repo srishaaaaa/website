@@ -337,3 +337,4 @@
   .home > :not(.bh):not(.phx) .ed-in .bh-btn, .home > :not(.bh):not(.phx) .ed-in .bh-btn * { color: #fff !important }
   .home > :not(.bh):not(.phx) .studio-card .eyebrow, .home > :not(.bh):not(.phx) .ed-in .ed-label { color: var(--app-gold2) !important }
 }
+@media (max-width: 699px) { .home .svc .svc-ico { background: rgba(217, 182, 118, .14) !important; border: 1px solid rgba(217, 182, 118, .55) !important; color: #d9b676 !important; box-shadow: none !important } .home .svc .svc-ico svg, .home .svc .svc-ico svg * { color: #d9b676 !important; stroke: #d9b676 !important; opacity: 1 !important } }
