@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { gstRows, PAY_L } from './billSummary';
 import { money } from './invoiceFormat';
 
@@ -150,6 +151,19 @@ export function returnMessage(ret, { shop, link } = {}) {
     ...copyBlock(link, 'Return Invoice'),
     ...footer(shop, shopName),
   ].join('\n');
+}
+
+// Any other message (coupon, enquiry reply, order update) in the same frame: shop header, greeting, the lines, shop contact.
+export function shortMessage(shop, name, lines) {
+  const shopName = shop?.name || 'DHANYA BOUTIQUE';
+  return [...header(shopName), `Hi${name?.trim() ? ' ' + name.trim() : ''} 👋`, ...lines, '', ...footer(shop, shopName)].join('\n');
+}
+
+// Shop details for a page that builds WhatsApp links (null until loaded).
+export function useShop() {
+  const [shop, setShop] = useState(null);
+  useEffect(() => { let on = true; loadShop().then(s => on && setShop(s)).catch(() => {}); return () => { on = false } }, []);
+  return shop;
 }
 
 // Opens WhatsApp for a message that has to be loaded first. The tab is opened straight away (so the browser does not block it)

@@ -81,7 +81,7 @@ function OrdersTable({ list, nav, onChanged }) {
               : <select className={`sto-st ${o.status}`} aria-label={`Status of ${o.ref}`} value={o.status} onChange={e => setStatus(o, e.target.value)}><option value="pending">Pending</option><option value="completed">Completed</option></select>}</td>
             <td className="r">{o.kind === 'advance'
               ? <RowActions label={o.ref} wa={o.customerPhone ? { phone: o.customerPhone, load: () => advanceMessageFor(o.ref) } : null} doc={() => openOrder(nav, o)} eye={() => openOrder(nav, o)} del={manager ? () => cancelAdv(o) : null} />
-              : <OnlineRowTools x={{ invoiceNo: o.ref, shareToken: o.shareToken, phone: o.customerPhone, customerName: o.customerName }} manager={manager} noStatus canVoid={manager} onChanged={onChanged} waText={`Hello ${o.customerName || ''}, your stitching order ${o.ref}${o.due ? ` is due on ${dmy(o.due)}` : ''}.`} />}</td></tr>) })}</tbody></table></div></>
+              : <OnlineRowTools x={{ invoiceNo: o.ref, shareToken: o.shareToken, phone: o.customerPhone, customerName: o.customerName }} manager={manager} noStatus canVoid={manager} onChanged={onChanged} waLines={[`✂️ An update on your stitching order *${o.ref}*`, ...(o.due ? [`📅 *Delivery Date:* ${dmy(o.due)}`] : []), ...(o.total ? [`💰 *Total:* ${inr(o.total)}`] : []), ...(o.balance > 0 ? [`⏳ *Balance Due:* ${inr(o.balance)}`] : o.total ? ['✅ *Paid in Full*'] : [])]} />}</td></tr>) })}</tbody></table></div></>
   );
 }
 

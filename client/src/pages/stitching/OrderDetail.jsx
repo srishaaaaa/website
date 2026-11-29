@@ -4,6 +4,8 @@ import { api } from '../../lib/api';
 import { useApp } from '../../context/App';
 import Modal from '../../components/Modal';
 import { Empty, Err, Field, ItemForm, PayPill, PriPill, StatusPill, dmy, fromServerItem, inr, itemPayload, kindName, newKey, statusName, toPaise, rupees, useMeta, waLink, when } from './common';
+import { shortMessage, useShop } from '../../lib/waMessage';
+const LINE_WA = '━━━━━━━━━━━━━━';
 
 const ACT = { created: 'Order created', edited: 'Order details edited', item_edited: 'Garment edited', note: 'Note', payment: 'Payment received', refund: 'Refund recorded', invoice: 'POS invoice created', alteration: 'Alteration updated', qc: 'Quality check recorded', appointment: 'Appointment' };
 const actText = a => {
@@ -20,6 +22,7 @@ const actText = a => {
 };
 
 export default function OrderDetail() {
+  const shop = useShop();
   const { id } = useParams(); const { user } = useApp(); const manager = ['owner', 'admin'].includes(user?.role);
   const [meta] = useMeta(); const [o, setO] = useState(null); const [err, setErr] = useState(); const [m, setM] = useState(null);
   const [tailors, setTailors] = useState([]); const [designs, setDesigns] = useState([]);
@@ -64,7 +67,7 @@ export default function OrderDetail() {
           <section className="dpos-card">
             <h2>Customer and schedule</h2>
             <dl className="stc-kv">
-              <dt>Customer</dt><dd><b>{o.customerName}</b> · {o.customerPhone} <a className="stc-link" href={waLink(o.customerPhone, `Hello ${o.customerName}, an update on your stitching order ${o.orderNo}: ${statusName(meta, o.status)}.`)} target="_blank" rel="noopener noreferrer">WhatsApp</a></dd>
+              <dt>Customer</dt><dd><b>{o.customerName}</b> · {o.customerPhone} <a className="stc-link" href={waLink(o.customerPhone, shortMessage(shop, o.customerName, ['✂️ An update on your stitching order 😊', '', `🧾 *Order No:* ${o.orderNo}`, `📌 *Status:* ${statusName(meta, o.status)}`, ...(o.deliveryDate ? [`📅 *Delivery Date:* ${dmy(o.deliveryDate)}`] : []), '', '🛍️ *Items*', ...o.items.map((it, i) => `${i + 1}. ${it.garmentName}${it.designName ? ` (${it.designName})` : ''} × ${it.qty} = ${inr(it.unitCharge * it.qty)}`), '', LINE_WA, `💰 *Total Amount: ${inr(o.total)}*`, LINE_WA, '', '💳 *Payment Details*', `✅ Paid: ${inr(o.paid || 0)}`, o.balance > 0 ? `⏳ *Balance Due: ${inr(o.balance)}*` : '✅ *Paid in Full*']))} target="_blank" rel="noopener noreferrer">WhatsApp</a></dd>
               <dt>Tailor</dt><dd>{o.tailorName || <span className="muted">Not assigned</span>}</dd>
               <dt>Ordered</dt><dd>{dmy(o.orderDate)}</dd><dt>Start</dt><dd>{dmy(o.startDate)}</dd><dt>Delivery</dt><dd><b>{dmy(o.deliveryDate)}</b>{o.deliveredAt && ` · delivered ${when(o.deliveredAt)}`}</dd>
               {o.notes && <><dt>Notes</dt><dd>{o.notes}</dd></>}

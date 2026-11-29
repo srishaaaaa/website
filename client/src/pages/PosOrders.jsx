@@ -11,7 +11,7 @@ import { MODE, clock, longDate, money } from '../lib/invoiceFormat';
 import PayPicker, { blankPay, payParts } from '../components/PayPicker';
 import BillSummary from '../components/BillSummary';
 import DoneSheet, { DoneCard, statsFor } from '../components/DoneSheet';
-import { billMessage, billMessageFor, advanceMessageFor, openWhatsApp } from '../lib/waMessage';
+import { billMessage, billMessageFor, advanceMessageFor, openWhatsApp, shortMessage, useShop } from '../lib/waMessage';
 import ReturnWindow from '../components/ReturnWindow';
 import RowActions from '../components/RowActions';
 import AdvanceInvoice from '../components/AdvanceInvoice';
@@ -216,7 +216,8 @@ function EditInvoice({ sale, onClose, onSaved }) {
 
 // Row tools for a website order on the Online orders page: the same fulfilment chip, next-step button and icon buttons as Order History
 // (WhatsApp, invoice preview, details, return, edit). x = { orderNumber, status, invoiceNo, shareToken, phone, customerName }.
-export function OnlineRowTools({ x, manager, onStatus, noStatus, canVoid, onChanged, waText }) {
+export function OnlineRowTools({ x, manager, onStatus, noStatus, canVoid, onChanged, waLines }) {
+  const shop = useShop();
   const [preview, setPreview] = useState(null); const [returning, setReturning] = useState(null); const [editing, setEditing] = useState(null); const [detail, setDetail] = useState(null); const [err, setErr] = useState();
   const st = ({ confirmed: 'pending', pending: 'pending', packed: 'packed', shipped: 'shipped', delivered: 'shipped', cancelled: 'cancelled' })[x.status || 'pending'] || 'pending';
   const next = ({ pending: 'packed', packed: 'shipped' })[st];
@@ -230,7 +231,7 @@ export function OnlineRowTools({ x, manager, onStatus, noStatus, canVoid, onChan
       <div className="dpos-rowact">
         {x.phone && (x.invoiceNo
           ? <button type="button" className="ra wa" title="Send on WhatsApp" aria-label="Send on WhatsApp" onClick={() => openWhatsApp(x.phone, () => billMessageFor(x.invoiceNo, { note: x.orderNumber && !noStatus ? `📦 Your order ${x.orderNumber} is *${st}*.` : '' })).catch(e => alert(e.message))}><WaIcon /></button>
-          : <a className="ra wa" title="Send on WhatsApp" aria-label="Send on WhatsApp" href={waLink(x.phone, waText || `Hello${x.customerName ? ' ' + x.customerName : ''} 👋\n📦 Your order ${x.orderNumber} is ${st}. Thank you for shopping with us! 🛍️`)} target="_blank" rel="noopener noreferrer"><WaIcon /></a>)}
+          : <a className="ra wa" title="Send on WhatsApp" aria-label="Send on WhatsApp" href={waLink(x.phone, shortMessage(shop, x.customerName, waLines || [`📦 Your order *${x.orderNumber}* is *${st}*.`, st === 'shipped' ? '🚚 It is on the way to you!' : st === 'packed' ? '🎁 It is packed and will be shipped soon.' : '⏳ We are preparing it for you.']))} target="_blank" rel="noopener noreferrer"><WaIcon /></a>)}
         <button type="button" className="ra doc" title="Invoice preview" aria-label="Invoice preview" disabled={!has} onClick={() => setPreview({ invoiceNo: x.invoiceNo, shareToken: x.shareToken })}><DocIcon /></button>
         <button type="button" className="ra eye" title="Quick details" aria-label="Quick details" disabled={!has} onClick={() => load(s => setDetail(s))}><EyeIcon /></button>
         <button type="button" className="ra ret" title="Return items" aria-label="Return items" disabled={!has} onClick={() => setReturning(x.invoiceNo)}><RetIcon /></button>

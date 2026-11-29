@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { api } from '../lib/api';
 import { inr } from '../lib/format';
 import { waLink } from '../lib/contact';
+import { shortMessage } from '../lib/waMessage';
 import { Icon } from '../components/AdminShell';
 import Modal from '../components/Modal';
 import { downloadCsv } from '../components/StockMovements';
@@ -14,12 +15,13 @@ const offerText = c => c.discountType === 'percent' ? `${c.discountValue}% OFF` 
 const expired = c => c.expiresOn && String(c.expiresOn).slice(0, 10) < new Date().toISOString().slice(0, 10);
 
 // The message opened in WhatsApp: the offer, its rules and the link to the printable coupon card.
-const message = (c, name, shop) => [
-  `Dear${name ? ' ' + name : ' valued customer'},`, '', `✨ A special gift from *${shop?.name || 'DHANYA'}* ✨`, '', `🎁 *${offerText(c)}*`, `🔑 Your code: *${c.code}*`, '',
-  ...(c.minOrder ? [`• Valid on purchases of ${inr(c.minOrder)} or more`] : []), ...(c.expiresOn ? [`• Valid till ${dmy(c.expiresOn)}`] : []),
-  ...(c.sentOnly ? ['• Only for the mobile number it was sent to'] : []), '• Show this code at billing. Discount applies to the item value only.', '',
-  `💳 Open your coupon: ${location.origin}/coupon/${c.code}`, ...(shop?.phone ? ['', `📞 ${shop.phone}`] : []),
-].join('\n');
+const message = (c, name, shop) => shortMessage(shop, name, [
+  `Here is a special gift for you from *${shop?.name || 'DHANYA BOUTIQUE'}* 🎁`, '',
+  `🏷️ *Offer:* ${offerText(c)}`, `🔑 *Coupon Code:* ${c.code}`, '',
+  '📋 *How to use*', ...(c.minOrder ? [`▫️ Valid on purchases of ${inr(c.minOrder)} or more`] : []), ...(c.expiresOn ? [`📅 Valid till ${dmy(c.expiresOn)}`] : []),
+  ...(c.sentOnly ? ['🔒 Only for the mobile number it was sent to'] : []), '🧾 Show this code at billing. The discount applies to the item value only.', '',
+  '🎟️ *Your Coupon*', `👉 ${location.origin}/coupon/${c.code}`, '(open to view, download as PDF or print)',
+]);
 
 function SendModal({ c, shop, onClose, onDone }) {
   const [phone, setPhone] = useState(''); const [name, setName] = useState(''); const [only, setOnly] = useState(false); const [err, setErr] = useState(); const [busy, setBusy] = useState(false);
