@@ -338,3 +338,73 @@
   .home > :not(.bh):not(.phx) .studio-card .eyebrow, .home > :not(.bh):not(.phx) .ed-in .ed-label { color: var(--app-gold2) !important }
 }
 @media (max-width: 699px) { .home .svc .svc-ico { background: rgba(217, 182, 118, .14) !important; border: 1px solid rgba(217, 182, 118, .55) !important; color: #d9b676 !important; box-shadow: none !important } .home .svc .svc-ico svg, .home .svc .svc-ico svg * { color: #d9b676 !important; stroke: #d9b676 !important; opacity: 1 !important } }
+
+/* side menu: log out at the bottom */
+.sm-end { margin: auto 16px 18px; padding-top: 12px; border-top: 1px solid rgba(217, 182, 118, .22) }
+.sm-logout { width: 100%; height: 46px; display: flex; align-items: center; gap: 14px; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(217, 182, 118, .35); background: rgba(255, 255, 255, .05); color: #f3e3c8; font: inherit; font-size: 14.5px; font-weight: 600; text-decoration: none; cursor: pointer }
+.sm-logout svg { color: #d9b676 }
+
+@media (max-width: 699px) {
+  /* top bar stays full width and solid while scrolling */
+  .site-header.compact .hdr { transform: none !important; background: #2a0630 !important }
+
+  /* About page in the app style */
+  body:has(.about2) { background: linear-gradient(180deg, var(--app-bg), var(--app-bg2)) fixed !important }
+  body:has(.about2) main.page, body:has(.about2) .about2 { background: transparent !important; color: #f3e3c8 !important }
+  body:has(.about2) .site-footer, body:has(.about2) .footer-fade { display: none !important }
+  .about2 .ab-hero { display: block !important; padding: 76px 18px 10px !important }
+  .about2 .ab-hero .eyebrow, .about2 .eyebrow { color: var(--app-gold) !important; letter-spacing: .22em !important; font-size: 10.5px !important }
+  .about2 .ab-hero h1 { font-size: 30px !important; line-height: 1.12 !important; margin: 8px 0 12px !important; color: #f3e3c8 !important; letter-spacing: 0 !important }
+  .about2 .ab-lead { font-size: 14.5px !important; color: #f3e3c8 !important; margin: 0 0 6px !important }
+  .about2 .ab-sub { font-size: 13px !important; color: rgba(243, 227, 200, .72) !important }
+  .about2 .ab-cta { display: flex !important; align-items: center; gap: 16px !important; margin-top: 16px !important; flex-wrap: wrap }
+  .about2 .btn.solid { background: linear-gradient(135deg, #f1d79c, #c9a05a) !important; color: var(--app-ink) !important; border: 0 !important; height: 44px; padding: 0 20px !important; font-size: 11px !important; font-weight: 800; letter-spacing: .1em !important }
+  .about2 .hl-link { color: var(--app-gold) !important; border-color: var(--app-gold) !important; font-size: 11px !important }
+  .about2 .ab-photo { margin: 20px 0 0 !important; border-radius: 18px !important; overflow: hidden; background: radial-gradient(120% 90% at 60% 30%, #6b1a70, #3b0b42) !important; aspect-ratio: 4 / 3.6; max-height: 380px; position: relative }
+  .about2 .ab-photo img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100% }
+  .about2 .ab-chip { background: rgba(247, 239, 227, .95) !important; color: var(--app-ink) !important; font-size: 11px !important; border-radius: 999px !important; padding: 5px 10px !important }
+  .about2 .ab-chip b { color: var(--app-ink) !important }
+
+  .about2 .ab-stats { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; padding: 18px !important; margin: 0 !important; border: 0 !important; background: none !important }
+  .about2 .ab-stat { padding: 14px 12px !important; border: 1px solid var(--app-line) !important; border-radius: 14px !important; background: rgba(255, 255, 255, .05) !important; text-align: left }
+  .about2 .ab-stat strong { display: block; font-size: 22px !important; color: var(--app-gold) !important }
+  .about2 .ab-stat span { font-size: 11.5px !important; color: rgba(243, 227, 200, .75) !important }
+
+  .about2 :is(.ab-make, .ab-steps, .ab-traits, .ab-end, .svc, .studio) { padding: 26px 18px !important; margin: 0 !important; background: transparent !important }
+  .about2 .sec-head { margin: 0 0 14px !important; text-align: left !important }
+  .about2 :is(h2, h3) { color: #f3e3c8 !important }
+  .about2 .sec-head h2, .about2 .ab-end h2, .about2 .svc h2 { font-size: 24px !important; line-height: 1.15 !important; letter-spacing: 0 !important }
+  .about2 p { color: rgba(243, 227, 200, .78) }
+
+  .about2 .ab-cats { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; padding: 0 !important; margin: 0 !important; list-style: none }
+  .about2 .ab-cat { display: block; position: relative; aspect-ratio: 1 / 1.05; border-radius: 14px; overflow: hidden; border: 1px solid var(--app-line) }
+  .about2 .ab-cat-img { position: absolute !important; inset: 0 }
+  .about2 .ab-cat-img img { width: 100%; height: 100%; object-fit: cover }
+  .about2 .ab-cat::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(20, 2, 22, .8)) }
+  .about2 .ab-cat-t { position: absolute !important; left: 10px; right: 10px; bottom: 9px; z-index: 2; display: grid !important; background: none !important; padding: 0 !important }
+  .about2 .ab-cat-t strong { color: #fff !important; font-size: 15px }
+  .about2 .ab-cat-t span { color: rgba(255, 255, 255, .8) !important; font-size: 11px }
+
+  .about2 .ab-steps-grid { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; padding: 0 !important; margin: 0 !important; list-style: none }
+  .about2 .ab-step { display: grid !important; grid-template-columns: 40px minmax(0, 1fr); gap: 2px 12px; align-items: start; padding: 14px !important; border-radius: 14px !important; background: var(--app-card) !important; border: 0 !important; box-shadow: none !important }
+  .about2 .ab-step > span { grid-row: span 2; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--app-ink); color: var(--app-gold) !important; font-weight: 800; font-size: 13px }
+  .about2 .ab-step h3 { margin: 2px 0 0 !important; color: var(--app-ink) !important; font-size: 15px !important }
+  .about2 .ab-step p { margin: 2px 0 0 !important; color: #5b4a57 !important; font-size: 12.5px !important; line-height: 1.5 }
+
+  .about2 .ab-traits ul { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; padding: 0 !important; margin: 0 !important; list-style: none }
+  .about2 .ab-traits li { height: 44px; display: grid !important; place-items: center; border-radius: 999px !important; border: 1px solid var(--app-line) !important; background: rgba(255, 255, 255, .05) !important; color: var(--app-gold) !important; font-size: 11.5px !important; letter-spacing: .16em !important; padding: 0 !important }
+
+  .about2 .svc-ico { background: rgba(217, 182, 118, .14) !important; border: 1px solid rgba(217, 182, 118, .55) !important; color: #d9b676 !important; box-shadow: none !important }
+  .about2 .svc-ico svg, .about2 .svc-ico svg * { stroke: #d9b676 !important; color: #d9b676 !important }
+  .about2 .studio-card { background: var(--app-card) !important }
+  .about2 .studio-card :is(h2, h3, .serif, b, span, small, li) { color: var(--app-ink) !important }
+  .about2 .studio-card :is(p, .muted) { color: #5b4a57 !important }
+  .about2 .studio-card .eyebrow { color: var(--app-gold2) !important }
+  .about2 .ab-end { text-align: center; padding-bottom: 34px !important }
+  .about2 .ab-end h2 { margin-bottom: 14px !important }
+}
+/* bottom tab bar removed: the side menu has the same links */
+@media (max-width: 699px) { html body .mtab { display: none !important } body:has(.mtab) { padding-bottom: 0 !important } }
+.about2 .ab-steps-grid, .about2 .ab-traits ul, .about2 .ab-cats { list-style: none !important; padding-left: 0 !important }
+.about2 .ab-steps-grid > li::marker { content: none }
+.about2 .ab-stats:has(> :only-child) { grid-template-columns: 1fr !important }

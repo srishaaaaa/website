@@ -39,7 +39,7 @@ export function About() {
       </header>
 
       <section className="ab-stats" aria-label="DHANYA at a glance">
-        {[[total || '—', 'Pieces in the collection'], [cats.length || '—', 'Categories, from sarees to couple combos'], [cols.length || '—', 'Curated categories'], ['India', 'Delivered across the country']].map(([n, l]) => (
+        {[[total, 'Pieces in the collection'], [cats.length, 'Categories, from sarees to couple combos'], [cols.length, 'Curated categories'], ['India', 'Delivered across the country']].filter(([n]) => n).map(([n, l]) => (
           <Reveal key={l} className="ab-stat"><strong>{n}</strong><span>{l}</span></Reveal>
         ))}
       </section>

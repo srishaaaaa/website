@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useApp } from '../context/App';
 import { useModal, useReduced } from '../lib/hooks';
@@ -49,14 +49,13 @@ const MENU = [
   ['Categories', '/collections', <><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" /></>],
   ['Shop all', '/shop', <><path d="M5 8h14l-1 12H6z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></>],
   ['Wishlist', '/wishlist', <path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z" />],
-  ['Track Order', '/account?tab=orders', <><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" /><circle cx="7" cy="18" r="1.6" /><circle cx="17" cy="18" r="1.6" /></>],
   ['Account', '/account', <><circle cx="12" cy="8" r="3.6" /><path d="M4.5 20.5c0-4 3.3-6.8 7.5-6.8s7.5 2.8 7.5 6.8" /></>],
   ['About Us', '/about', <><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5M12 8v.5" /></>],
   ['Contact Us', '/#contact', <><path d="M4 5h16v12H8l-4 3z" /></>],
-  ['Help & Support', '/shipping-returns', <><circle cx="12" cy="12" r="8.5" /><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 16.8v.2" /></>],
 ];
 function MobileMenu() {
-  const { menuOpen, setMenuOpen, user, wish } = useApp();
+  const { menuOpen, setMenuOpen, user, wish, signOut } = useApp();
+  const nav = useNavigate();
   const ref = useRef(); const close = () => setMenuOpen(false);
   const { pathname } = useLocation();
   useModal(menuOpen, close, ref);
@@ -77,9 +76,9 @@ function MobileMenu() {
               return <Link key={n} to={to} onClick={close} className={on ? 'on' : ''}><MI d={d} /><span>{n}</span>{n === 'Wishlist' && wish.length > 0 && <b className="sm-count">{wish.length}</b>}</Link>;
             })}
           </nav>
-          <div className="sm-promo">
-            <p>Join our exclusive list for early access to new arrivals.</p>
-            <Link to={user ? '/shop' : '/register'} onClick={close} className="sm-promo-btn">{user ? 'Shop new arrivals' : 'Subscribe'}</Link>
+          <div className="sm-end">
+            {user ? <button type="button" className="sm-logout" onClick={async () => { close(); await signOut(); nav('/') }}><MI d={<><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" /><path d="M10 17l5-5-5-5M15 12H3" /></>} />Log out</button>
+              : <Link to="/login" className="sm-logout" onClick={close}><MI d={<><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3" /><path d="M14 17l5-5-5-5M19 12H8" /></>} />Sign in</Link>}
           </div>
         </motion.div>
       </>)}
