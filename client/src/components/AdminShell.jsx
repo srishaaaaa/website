@@ -97,14 +97,18 @@ export default function AdminShell({ title, sub, actions, children }) {
   const pages = useStaffAccess(user); const { pathname } = useLocation();
   const allNav = NAV.flatMap(g => g.items.map(i => i[0]));
   const here = pages && allNav.filter(p => pathname === p || pathname.startsWith(p + '/')).sort((a, b) => b.length - a.length)[0];
-  if (pages && here && !pages.includes(here)) return <Navigate to={pages.find(p => allNav.includes(p)) || '/'} replace />;
   const initial = (user?.name || user?.email || 'A').trim()[0].toUpperCase();
   const [hidden, setHidden] = useState(readHidden);
+  const [drawer, setDrawer] = useState(false); // phones: the menu slides in from the left
+  useEffect(() => { setDrawer(false) }, [pathname]);
+  useEffect(() => { if (!drawer) return; const k = e => e.key === 'Escape' && setDrawer(false); window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k) }, [drawer]);
   const toggleSide = () => setHidden(h => { const n = !h; try { localStorage.setItem('dhanya.sideHidden', n ? '1' : '0') } catch { /* storage unavailable */ } return n });
+  if (pages && here && !pages.includes(here)) return <Navigate to={pages.find(p => allNav.includes(p)) || '/'} replace />;
   return (
-    <div className={`dpos ${hidden ? 'side-off' : ''}`}>
+    <div className={`dpos ${hidden ? 'side-off' : ''} ${drawer ? 'drawer-on' : ''}`}>
+      {drawer && <div className="dpos-shade" onClick={() => setDrawer(false)} aria-hidden="true" />}
       <nav className="dpos-side" aria-label="Admin sections" ref={side} onScroll={e => { sideScroll.top = e.currentTarget.scrollTop; sideScroll.left = e.currentTarget.scrollLeft }}>
-        <button type="button" className="dpos-side-x" title="Close menu" aria-label="Close menu (full screen)" onClick={toggleSide}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+        <button type="button" className="dpos-side-x" title="Close menu" aria-label="Close menu" onClick={() => (drawer ? setDrawer(false) : toggleSide())}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
         <Link to="/admin/billing" className="dpos-brand" aria-label={nm}><span className="wm-text"><b>{nm.split(' ')[0]}</b><i>{nm.split(' ').slice(1).join(' ') || 'Boutique'}</i></span><i className="dpos-role">{user?.role === 'inventory' ? 'STOCK' : manager ? 'ADMIN' : 'CASHIER'}</i></Link>
         {NAV.map(g => {
           const items = g.roles && !g.roles.includes(user?.role) ? [] : g.items.filter(i => pages ? pages.includes(i[0]) : (!i[3] || manager));
@@ -116,7 +120,7 @@ export default function AdminShell({ title, sub, actions, children }) {
         })}
       </nav>
       <main className="dpos-main" id="main">
-        <div className="dpos-top">{hidden && <button type="button" className="dpos-side-open" title="Open menu" aria-label="Open menu" onClick={toggleSide}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button>}<b className="dpos-top-name">{nm.toUpperCase()}</b>
+        <div className="dpos-top"><button type="button" className="dpos-burger" aria-label="Open menu" aria-expanded={drawer} onClick={() => setDrawer(true)}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button>{hidden && <button type="button" className="dpos-side-open" title="Open menu" aria-label="Open menu" onClick={toggleSide}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button>}<b className="dpos-top-name">{nm.toUpperCase()}</b>
           <div className="dpos-top-r"><span id="dpos-top-slot" className="dpos-top-slot" /><Link to="/" className="dpos-view">← View Store</Link><span className="dpos-av" title={user?.email} aria-label={`Signed in as ${user?.email || ''}`}>{initial}</span></div></div>
         <div className="dpos-head dpos-titlebar"><div><h1>{title}</h1>{sub && <p className="sub">{sub}</p>}</div>
           {actions && <div className="dpos-head-r">{actions}</div>}</div>
