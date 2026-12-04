@@ -203,6 +203,17 @@ export default function pos({ db, auth }) {
     sleeveTypes: z.array(text(40).min(1)).max(40).default([]), sleeveLengths: z.array(text(40).min(1)).max(40).default([]),
   });
   const EMPTY_DESIGNS = { front: [], back: [], sleeveTypes: [], sleeveLengths: [] };
+  // Measurement options (Measurements → Options): the exact lists offered in the measurement window. null = the built-in lists.
+  const optList = z.array(text(60).min(1)).max(80);
+  const optBody = z.object({ neck: optList, sleeve_type: optList, sleeve_length: optList });
+  r.get('/pos/measure-options', biller, wrap(async (_req, res) => res.json(await getSetting(db, 'measure_options', null))));
+  r.put('/pos/measure-options', biller, wrap(async (req, res) => {
+    const v = optBody.parse(req.body);
+    const clean = l => { const m = new Map(); for (const x of l) { const t = x.trim(); if (t && !m.has(t.toLowerCase())) m.set(t.toLowerCase(), t) } return [...m.values()] };
+    const out = { neck: clean(v.neck), sleeve_type: clean(v.sleeve_type), sleeve_length: clean(v.sleeve_length) };
+    await putSetting(db, 'measure_options', out); await audit(db, req.user.id, 'pos.measure_options', 'pos_settings', 'measure_options', { neck: out.neck.length });
+    res.json(out);
+  }));
   r.get('/pos/stitch-designs', biller, wrap(async (_req, res) => res.json({ ...EMPTY_DESIGNS, ...(await getSetting(db, 'stitch_designs', {})) })));
   r.put('/pos/stitch-designs', area('/admin/stitching/designs'), wrap(async (req, res) => {
     const v = designBody.parse(req.body);
@@ -242,7 +253,7 @@ export default function pos({ db, auth }) {
     res.json(await editSale(db, req.user, req.params.invoice, d));
   }));
   r.patch('/pos/sales/:invoice/tailoring', biller, wrap(async (req, res) => {
-    const { status, kind } = z.object({ status: z.enum(['pending', 'completed']), kind: z.enum(['bill', 'advance']).default('bill') }).parse(req.body);
+    const { status, kind } = z.object({ status: z.enum(['pending', 'completed', 'cancelled']), kind: z.enum(['bill', 'advance']).default('bill') }).parse(req.body);
     res.json(await setTailoring(db, req.user, req.params.invoice, status, kind));
   }));
   r.delete('/pos/measurements/:invoice', manager, wrap(async (req, res) => {

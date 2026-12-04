@@ -61,3 +61,19 @@ test('measurements: open advance orders with measurements are listed and can be 
   assert.equal((await o('DELETE', `/admin/pos/measurements/${code}?kind=advance`)).status, 200);
   assert.ok(!(await o('GET', '/admin/pos/measurements?name=Chitra')).body.bills.length);
 });
+
+test('measurements: Cancelled can be chosen by hand and undone; the option lists are saved exactly', async () => {
+  const o = client(); await o('POST', '/auth/login', { email: 'owner@test.dev', password: 'OwnerPass123!' });
+  const bill = (await sale(o, [stitch], 'Esha Cancel')).body;
+  assert.equal((await o('PATCH', `/admin/pos/sales/${bill.invoiceNo}/tailoring`, { status: 'cancelled' })).status, 200);
+  let row = (await o('GET', '/admin/pos/measurements?name=Esha')).body.bills[0];
+  assert.equal(row.status, 'cancelled');
+  assert.equal((await o('PATCH', `/admin/pos/sales/${bill.invoiceNo}/tailoring`, { status: 'pending' })).status, 200);
+  row = (await o('GET', '/admin/pos/measurements?name=Esha')).body.bills[0];
+  assert.equal(row.status, 'pending', 'back to pending');
+  assert.equal((await o('GET', '/admin/pos/measure-options')).body, null, 'built-in lists until changed');
+  const put = await o('PUT', '/admin/pos/measure-options', { neck: ['V Neck', 'Round', ' round ', 'Princess'], sleeve_type: ['Short'], sleeve_length: ['Full', 'Elbow'] });
+  assert.equal(put.status, 200);
+  assert.deepEqual(put.body.neck, ['V Neck', 'Round', 'Princess'], 'trimmed, one of each');
+  assert.deepEqual((await o('GET', '/admin/pos/measure-options')).body.sleeve_length, ['Full', 'Elbow']);
+});

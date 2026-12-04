@@ -36,11 +36,9 @@ function PageLoader() {
 const lazyEl = (load, name) => { const C = lazy(() => load().then(m => ({ default: name ? m[name] : m.default }))); return <Suspense fallback={<PageLoader />}><C /></Suspense> };
 const store = () => import('./pages/AdminStore'), media = () => import('./pages/AdminMedia'), more = () => import('./pages/AdminMore');
 const A = {
-  stitchDash: lazyEl(() => import('./pages/StitchPages').then(m => ({ default: m.StitchDashboard }))), stitchOrders: lazyEl(() => import('./pages/StitchPages').then(m => ({ default: m.StitchOrders }))), stitchReports: lazyEl(() => import('./pages/StitchPages').then(m => ({ default: m.StitchReports }))),
-  stitch: lazyEl(() => import('./pages/AdminStitching')), stitchNew: lazyEl(() => import('./pages/AdminStitching').then(m => ({ default: () => <m.default view="new" /> }))), stitchDetail: lazyEl(() => import('./pages/AdminStitching').then(m => ({ default: () => <m.default view="detail" /> }))), stitchPrint: lazyEl(() => import('./pages/stitching/Print')),
   pos: lazyEl(() => import('./pages/AdminPos')), invoice: lazyEl(() => import('./pages/InvoicePage')), coupon: lazyEl(() => import('./pages/CouponCard')),
   orders: lazyEl(store, 'AdminOrders'), reviews: lazyEl(store, 'AdminReviews'), users: lazyEl(store, 'AdminUsers'), settings: lazyEl(store, 'AdminSettings'),
-  designs: lazyEl(() => import('./pages/StitchDesigns')), delivery: lazyEl(() => import('./pages/AdminDelivery')), categories: lazyEl(more, 'AdminCategories'), reels: lazyEl(more, 'AdminReels'),
+  delivery: lazyEl(() => import('./pages/AdminDelivery')), categories: lazyEl(more, 'AdminCategories'), reels: lazyEl(more, 'AdminReels'),
   storefront: lazyEl(media, 'AdminStorefront'), trending: lazyEl(media, 'AdminTrending'), sitetext: lazyEl(media, 'AdminSiteText'), enquiries: lazyEl(media, 'AdminEnquiries'), sample: lazyEl(media, 'AdminSample'),
 };
 
@@ -61,7 +59,7 @@ let adminWarm = false;
 function warmAdmin() {
   if (adminWarm) return; adminWarm = true;
   const go = () => [store, media, more, () => import('./pages/AdminPos'), () => import('./pages/InvoicePage'), () => import('./pages/AdminDelivery'),
-    () => import('./pages/StitchDesigns'), () => import('./pages/StitchPages'), () => import('./pages/AdminStitching')].reduce((p, f) => p.then(() => f()).catch(() => {}), Promise.resolve());
+].reduce((p, f) => p.then(() => f()).catch(() => {}), Promise.resolve());
   (window.requestIdleCallback || (f => setTimeout(f, 1200)))(go, { timeout: 2500 });
 }
 
@@ -105,7 +103,6 @@ export default function App() {
           <Route path="/admin/reels" element={A.reels} />
           <Route path="/admin/settings" element={<Navigate to="/admin/billing/settings" replace />} />
           <Route path="/admin/delivery" element={A.delivery} />
-          <Route path="/admin/stitching/designs" element={A.designs} />
           <Route path="/admin/products" element={<Navigate to="/admin/billing/inventory" replace />} />
           <Route path="/admin/storefront" element={A.storefront} />
           <Route path="/admin/trending" element={A.trending} />
@@ -114,13 +111,7 @@ export default function App() {
           <Route path="/admin/sample" element={A.sample} />
           <Route path="/invoice/:token" element={A.invoice} />
           <Route path="/coupon/:code" element={A.coupon} />
-          <Route path="/admin/stitching" element={<Navigate to="/admin/billing/analytics?tab=stitching" replace />} />
-          <Route path="/admin/stitching/orders" element={<Navigate to="/admin/billing/measurements" replace />} />
-          <Route path="/admin/stitching/reports" element={<Navigate to="/admin/billing/analytics?tab=stitching" replace />} />
-          <Route path="/admin/stitching/print/:id" element={A.stitchPrint} />
-          <Route path="/admin/stitching/orders/new" element={A.stitchNew} />
-          <Route path="/admin/stitching/orders/:id" element={A.stitchDetail} />
-          <Route path="/admin/stitching/:tab" element={A.stitch} />
+          <Route path="/admin/stitching/*" element={<Navigate to="/admin/billing/measurements" replace />} />
           <Route path="/admin/billing" element={A.pos} />
           <Route path="/admin/billing/:tab" element={A.pos} />
           <Route path="/about" element={<About />} />

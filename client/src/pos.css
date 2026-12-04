@@ -1516,3 +1516,41 @@ html body div.dpos .mse-rh > .mse-st { flex: none !important; width: auto !impor
 html body div.dpos .mse-rh > .mse-who { flex: 1 1 auto !important; min-width: 0 !important }
 html body div.dpos .mse-l2 span { white-space: nowrap }
 html body div.dpos .mse-search .mse-in input { padding-left: 34px !important }
+
+/* Measurements → Options (HM Boutique "Manage Options") */
+div.dpos .mse-opt.on { background: #5a1560; border-color: #5a1560; color: #fff }
+div.dpos .mso { display: grid; gap: 14px; padding: 18px; border-radius: 16px; border: 1px solid rgba(90, 21, 96, .3); background: #fff }
+div.dpos .mso-head { display: flex; justify-content: space-between; gap: 12px }
+div.dpos .mso-head h3 { margin: 0; font-size: 14px; font-weight: 900 }
+div.dpos .mso-head p { margin: 2px 0 0; font-size: 11.5px; font-weight: 600; color: #6b6670 }
+div.dpos .mso-x { width: 30px; height: 30px; border: 0; border-radius: 8px; background: none; cursor: pointer }
+div.dpos .mso-x:hover { background: #f1eef2 }
+div.dpos .mso-tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid #ebe6ee }
+div.dpos .mso-tabs button { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; margin-bottom: -1px; border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; font-size: 12px; font-weight: 900; color: #8a8290; cursor: pointer }
+div.dpos .mso-tabs button.on { border-bottom-color: #5a1560; color: #5a1560 }
+div.dpos .mso-tabs i { font-style: normal; font-size: 10px; padding: 1px 6px; border-radius: 999px; background: #f1eef2; color: #4a3d47 }
+div.dpos .mso-tabs button.on i { background: #5a1560; color: #fff }
+div.dpos .mso-bar { display: flex; gap: 8px }
+div.dpos .mso-bar .mse-in { flex: 1 }
+div.dpos .mso-bar input { width: 100%; height: 38px; border: 1px solid #e3dde6; border-radius: 9px; padding: 0 12px 0 34px; font: inherit; font-size: 12.5px; font-weight: 600 }
+div.dpos .mso-add { height: 38px; padding: 0 16px; border: 0; border-radius: 9px; background: #5a1560; color: #fff; font: inherit; font-size: 12px; font-weight: 900; cursor: pointer; white-space: nowrap }
+div.dpos .mso-list { list-style: none; margin: 0; padding: 0; border: 1px solid #ebe6ee; border-radius: 12px; overflow: hidden }
+div.dpos .mso-list li { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-top: 1px solid #f3eff4 }
+div.dpos .mso-list li:first-child { border-top: 0 }
+div.dpos .mso-list li.none { justify-content: center; padding: 18px; font-size: 12px; font-weight: 600; color: #9a8fa0 }
+div.dpos .mso-list li.adding { background: #faf5fb }
+div.dpos .mso-list form { flex: 1; display: flex; gap: 8px; align-items: center; padding: 6px 0 }
+div.dpos .mso-list form input { flex: 1; min-width: 0; height: 34px; border: 1px solid #5a1560; border-radius: 8px; padding: 0 10px; font: inherit; font-size: 12.5px; font-weight: 700 }
+div.dpos .mso-list form button { width: 34px; height: 34px; border-radius: 8px; border: 1px solid #e3dde6; background: #fff; cursor: pointer; font-weight: 900 }
+div.dpos .mso-list form button.ok { background: #5a1560; border-color: #5a1560; color: #fff }
+div.dpos .mso-ic { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #f6eef7; color: #5a1560 }
+div.dpos .mso-ic svg, div.dpos .mso-ic img { width: 22px !important; height: 16px !important }
+div.dpos .mso-name { flex: 1; text-align: left; border: 0; background: none; padding: 12px 0; font: inherit; font-size: 12.5px; font-weight: 700; cursor: text; color: #17131a }
+div.dpos .mso-ib { width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 8px; background: none; color: #6b6670; cursor: pointer }
+div.dpos .mso-ib:hover { background: #f1eef2 }
+div.dpos .mso-ib.del { color: #c0262d } div.dpos .mso-ib.del:hover { background: #fef2f2 }
+div.dpos .mso-undo { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; background: #1c1520; color: #f3eff4; font-size: 12px; font-weight: 700 }
+div.dpos .mso-undo button { border: 0; background: none; color: #e9b7ef; font: inherit; font-weight: 800; cursor: pointer }
+div.dpos .mso-note { margin: 0; font-size: 11px; font-weight: 600; color: #8a8290 }
+@media (max-width: 640px) { div.dpos .mso-bar { flex-direction: column } div.dpos .mso { padding: 14px } }
+html body div.dpos .mso-bar .mse-in input { padding-left: 36px !important }

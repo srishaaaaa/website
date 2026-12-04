@@ -42,9 +42,32 @@ export function applyDesigns(d) {
   for (const x of d.back || []) BACK_NECKS.push([x.name, img(x)]);
   SLEEVE_TYPES_X.length = 0; SLEEVE_TYPES_X.push(...(d.sleeveTypes || [])); SLEEVE_LENGTHS_X.length = 0; SLEEVE_LENGTHS_X.push(...(d.sleeveLengths || []));
 }
+// The option lists of the measurement window (HM Boutique): one Neck Types list for front and back, Sleeve Types, Sleeve Lengths.
+// Managed in Measurements → Options; until changed there they are the built-in lists (plus any designs added earlier).
+export const HM_NECKS = ['V Neck', 'Round', 'Square', 'Boat', 'Sweetheart', 'Queen', 'Pentagon', 'Keyhole', 'Teardrop', 'Collar', 'Round With Cut'];
+export const HM_SLEEVE_TYPES = ['Sleeveless', 'Short', '3/4', 'Full', 'Puff', 'Bell', 'Custom'];
+export const HM_SLEEVE_LENGTHS = ['Short', 'Elbow', '3/4', 'Full'];
+export const NECKS = [], SLEEVE_T = [], SLEEVE_L = [];
+export const OPTIONS = { saved: null };
+export const neckDrawing = name => { const n = String(name || '').toLowerCase(); return (FRONT_NECKS.find(([l]) => l.toLowerCase() === n) || BACK_NECKS.find(([l]) => l.toLowerCase() === n))?.[1] || <P d="M6 6C14 30 46 30 54 6" /> };
+export const defaultOptions = (d = {}) => ({
+  neck: [...HM_NECKS, ...(d.front || []).map(x => x.name), ...(d.back || []).map(x => x.name)].filter((x, i, a) => a.findIndex(y => y.toLowerCase() === x.toLowerCase()) === i),
+  sleeve_type: [...HM_SLEEVE_TYPES, ...(d.sleeveTypes || [])].filter((x, i, a) => a.indexOf(x) === i),
+  sleeve_length: [...HM_SLEEVE_LENGTHS, ...(d.sleeveLengths || [])].filter((x, i, a) => a.indexOf(x) === i),
+});
+let lastDesigns = {};
+export function applyOptions(o) {
+  OPTIONS.saved = o || null;
+  const use = o || defaultOptions(lastDesigns);
+  NECKS.length = 0; NECKS.push(...use.neck.map(n => [n, neckDrawing(n)]));
+  SLEEVE_T.length = 0; SLEEVE_T.push(...use.sleeve_type); SLEEVE_L.length = 0; SLEEVE_L.push(...use.sleeve_length);
+}
+applyOptions(null);
 export function loadDesigns(force) {
   if (!force && designsP && Date.now() - designsAt < 60000) return designsP;
-  designsAt = Date.now(); designsP = api('/admin/pos/stitch-designs').then(d => { applyDesigns(d); return d }).catch(() => ({}));
+  designsAt = Date.now();
+  designsP = Promise.all([api('/admin/pos/stitch-designs').catch(() => ({})), api('/admin/pos/measure-options').catch(() => null)])
+    .then(([d, o]) => { lastDesigns = d || {}; applyDesigns(lastDesigns); applyOptions(o); return d });
   return designsP;
 }
 export const useDesigns = () => { const [, tick] = useState(0); useEffect(() => { let dead = false; loadDesigns().then(() => { if (!dead) tick(x => x + 1) }); return () => { dead = true } }, []); };

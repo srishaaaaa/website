@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { api } from '../lib/api';
 import { inr } from '../lib/format';
 import { useApp } from '../context/App';
 import ExportCsv from '../components/ExportCsv';
 import { PeriodFilter, periodRange, usePeriod } from '../components/PeriodFilter';
 import { CM_FIELDS } from '../components/MeasureModal';
-import { BACK_NECKS, FRONT_NECKS, useDesigns } from './stitching/NeckPicker';
+import { NECKS, OPTIONS, SLEEVE_L, SLEEVE_T, applyOptions, loadDesigns, neckDrawing, useDesigns } from './stitching/NeckPicker';
 import { loadShop } from '../lib/waMessage';
 
 // Measurements, in the HM Boutique layout: period + Export Excel + Preview, four status cards, a search card,
@@ -14,7 +13,6 @@ import { loadShop } from '../lib/waMessage';
 // measurements of each item. Preview / Print make a measurement sheet: one A4 / A5 page or thermal slip per item.
 const STATUS = { pending: ['Pending', 'amber'], completed: ['Completed', 'green'], cancelled: ['Cancelled', 'red'] };
 const fmtDate = d => d ? new Date(String(d).length === 10 ? d + 'T00:00:00' : d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '-';
-const drawing = (list, name) => list.find(([n]) => n.toLowerCase() === String(name || '').toLowerCase())?.[1];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const rupee = p => '₹' + (Number(p || 0) / 100).toLocaleString('en-IN');
 const PAPERS = [['a4', 'A4'], ['a5', 'A5'], ['80', '80 mm'], ['58', '58 mm']];
@@ -130,8 +128,56 @@ function SheetPreview({ list, onClose }) {
   );
 }
 
-function Info({ label, value, list }) {
-  return <div className="mse-info"><span>{label}</span><b>{list && value && <i className="mse-draw">{drawing(list, value)}</i>}{value || '-'}</b></div>;
+function Info({ label, value, neck }) {
+  return <div className="mse-info"><span>{label}</span><b>{neck && value && <i className="mse-draw">{neckDrawing(value)}</i>}{value || '-'}</b></div>;
+}
+
+// Options (HM Boutique): add, rename and remove every neck type, sleeve type and sleeve length offered in the measurement window.
+const KINDS = [['neck', 'Neck Types'], ['sleeve_type', 'Sleeve Types'], ['sleeve_length', 'Sleeve Lengths']];
+function OptionsManager({ onClose }) {
+  const [lists, setLists] = useState(null); const [err, setErr] = useState(); const [kind, setKind] = useState('neck'); const [q, setQ] = useState('');
+  const [adding, setAdding] = useState(false); const [draft, setDraft] = useState(''); const [edit, setEdit] = useState(null); const [busy, setBusy] = useState(false);
+  const [undo, setUndo] = useState(null); const undoT = useRef();
+  useEffect(() => { loadDesigns(true).then(() => setLists({ neck: NECKS.map(([n]) => n), sleeve_type: [...SLEEVE_T], sleeve_length: [...SLEEVE_L] })) }, []);
+  useEffect(() => () => clearTimeout(undoT.current), []);
+  const save = async next => {
+    setBusy(true); setErr();
+    try { const out = await api('/admin/pos/measure-options', { method: 'PUT', body: next }); applyOptions(out); setLists(out); return true }
+    catch (e) { setErr(e.issues?.[0]?.message || e.message); return false } finally { setBusy(false) }
+  };
+  if (!lists) return <section className="mso"><p className="muted">Loading…</p></section>;
+  const title = KINDS.find(([k]) => k === kind)[1], one = title.toLowerCase().replace(/s$/, '');
+  const list = lists[kind], shown = list.filter(n => n.toLowerCase().includes(q.trim().toLowerCase()));
+  const exists = (name, except) => list.some(n => n !== except && n.toLowerCase() === name.trim().toLowerCase());
+  const add = async e => { e.preventDefault(); const t = draft.trim(); if (!t) return; if (exists(t)) return setErr(`"${t}" already exists`); if (await save({ ...lists, [kind]: [...list, t] })) { setDraft(''); setAdding(false) } };
+  const rename = async (old, e) => { e.preventDefault(); const t = edit.value.trim(); if (!t || t === old) return setEdit(null); if (exists(t, old)) return setErr(`"${t}" already exists`); if (await save({ ...lists, [kind]: list.map(n => n === old ? t : n) })) setEdit(null) };
+  const remove = async name => {
+    const before = lists;
+    if (await save({ ...lists, [kind]: list.filter(n => n !== name) })) { clearTimeout(undoT.current); setUndo({ name, before }); undoT.current = setTimeout(() => setUndo(null), 5000) }
+  };
+  return (
+    <section className="mso" aria-label="Manage options">
+      <div className="mso-head"><div><h3>Manage Options</h3><p>Add, rename or remove any option. Changes appear in the measurement form in the Billing Panel.</p></div><button type="button" className="mso-x" aria-label="Close" onClick={onClose}>✕</button></div>
+      {err && <p className="dpos-err" role="alert">{err}</p>}
+      <div className="mso-tabs" role="tablist">{KINDS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={kind === k} className={kind === k ? 'on' : ''} onClick={() => { setKind(k); setQ(''); setAdding(false); setEdit(null) }}>{l}<i>{lists[k].length}</i></button>)}</div>
+      <div className="mso-bar"><span className="mse-in"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg><input value={q} onChange={e => setQ(e.target.value)} placeholder={`Search ${title.toLowerCase()}...`} /></span>
+        <button type="button" className="mso-add" onClick={() => setAdding(true)}>+ Add {one}</button></div>
+      <ul className="mso-list">
+        {adding && <li className="adding"><form onSubmit={add}><input autoFocus value={draft} maxLength={60} onChange={e => setDraft(e.target.value)} onKeyDown={e => e.key === 'Escape' && (setAdding(false), setDraft(''))} placeholder={`New ${one} name`} /><button className="ok" disabled={busy || !draft.trim()} aria-label="Save">✓</button><button type="button" aria-label="Cancel" onClick={() => { setAdding(false); setDraft('') }}>✕</button></form></li>}
+        {!shown.length && !adding && <li className="none">{list.length ? 'No matches.' : `No ${title.toLowerCase()} yet. Use "Add ${one}".`}</li>}
+        {shown.map(n => (
+          <li key={n}>
+            {kind === 'neck' && <span className="mso-ic">{neckDrawing(n)}</span>}
+            {edit?.name === n ? <form className="mso-edit" onSubmit={e => rename(n, e)}><input autoFocus value={edit.value} maxLength={60} onChange={e => setEdit({ name: n, value: e.target.value })} onKeyDown={e => e.key === 'Escape' && setEdit(null)} /><button className="ok" disabled={busy} aria-label="Save">✓</button><button type="button" aria-label="Cancel" onClick={() => setEdit(null)}>✕</button></form>
+              : <><button type="button" className="mso-name" onClick={() => setEdit({ name: n, value: n })}>{n}</button>
+                <button type="button" className="mso-ib" aria-label={`Rename ${n}`} onClick={() => setEdit({ name: n, value: n })}><I s={15} d={<path d="M4 20h4L19 9l-4-4L4 16z" />} /></button>
+                <button type="button" className="mso-ib del" aria-label={`Remove ${n}`} disabled={busy} onClick={() => remove(n)}><TrashI /></button></>}
+          </li>))}
+      </ul>
+      {undo && <div className="mso-undo"><span>Removed “{undo.name}”</span><button type="button" onClick={async () => { clearTimeout(undoT.current); const u = undo; setUndo(null); await save(u.before) }}>↶ Undo</button></div>}
+      <p className="mso-note">Saved measurements that already use a removed option keep their value.{OPTIONS.saved ? '' : ' These are the built-in lists until you change one.'}</p>
+    </section>
+  );
 }
 
 export default function PosMeasurements() {
@@ -140,7 +186,7 @@ export default function PosMeasurements() {
   const canDelete = !!user && ['owner', 'admin'].includes(user.role);
   const [per, setPer] = usePeriod('all'); const [f, setF] = useState({ q: '', name: '', phone: '' }); const [status, setStatus] = useState('all');
   const [data, setData] = useState(null); const [err, setErr] = useState(); const [open, setOpen] = useState(null); const [n, setN] = useState(0); const [busy, setBusy] = useState(false);
-  const [preview, setPreview] = useState(null);
+  const [preview, setPreview] = useState(null); const [showOpts, setShowOpts] = useState(false);
   const [from, to] = periodRange(per);
   useEffect(() => {
     setBusy(true);
@@ -191,10 +237,12 @@ export default function PosMeasurements() {
         <label>Customer Phone<input inputMode="tel" value={f.phone} onChange={e => setF({ ...f, phone: e.target.value })} placeholder="Search phone..." /></label>
         <label>Status<select value={status} onChange={e => setStatus(e.target.value)}><option value="all">All Statuses</option><option value="pending">Pending</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label>
         <div className="mse-sbtns">
-          <Link className="mse-opt" to="/admin/stitching/designs"><I s={14} d={<><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></>} />OPTIONS</Link>
+<button type="button" className={`mse-opt ${showOpts ? 'on' : ''}`} aria-pressed={showOpts} onClick={() => setShowOpts(v => !v)}><I s={14} d={<><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></>} />OPTIONS</button>
           <button type="button" className="mse-ref" aria-label="Refresh" onClick={() => setN(x => x + 1)}><span className={busy ? 'spin' : ''}><I s={14} d={<path d="M20 11a8 8 0 0 0-14-4M4 5v3h3M4 13a8 8 0 0 0 14 4M20 19v-3h-3" />} /></span></button>
         </div>
       </div>
+
+      {showOpts && <OptionsManager onClose={() => setShowOpts(false)} />}
 
       {err && <p className="dpos-err" role="alert">{err}</p>}
 
@@ -210,8 +258,8 @@ export default function PosMeasurements() {
                   <span className="mse-l1"><b>{b.customerName || 'Guest'}</b><em className="mse-chip">{b.invoiceNo}</em>{b.kind === 'advance' && <em className="mse-adv">ADVANCE</em>}</span>
                   <span className="mse-l2">{b.customerPhone && <span>☏ {b.customerPhone}</span>}<span>▦ {fmtDate(b.billDate)}</span><span>{b.items.length} item{b.items.length === 1 ? '' : 's'}</span></span>
                 </button>
-                {b.status === 'cancelled' ? <span className={`mse-st ${sc}`}>{sl}</span>
-                  : <select className={`mse-st ${sc}`} value={b.status} aria-label={`Status of ${b.invoiceNo}`} onChange={e => changeStatus(b, e.target.value)}><option value="pending">Pending</option><option value="completed">Completed</option></select>}
+                {b.status === 'cancelled' && !b.manualCancel ? <span className={`mse-st ${sc}`} title={b.kind === 'advance' ? 'The advance order was cancelled' : 'The bill was voided'}>{sl}</span>
+                  : <select className={`mse-st ${sc}`} value={b.status} aria-label={`Status of ${b.invoiceNo}`} onChange={e => changeStatus(b, e.target.value)}><option value="pending">Pending</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select>}
                 <button type="button" className="mse-ib eye" title="Preview" aria-label="Preview" onClick={() => setPreview([b])}><EyeI /></button>
                 <button type="button" className="mse-ib print" title="Print" aria-label="Print" onClick={() => setPreview([b])}><PrintI /></button>
                 {canDelete && <button type="button" className="mse-ib del" title="Delete measurements" aria-label="Delete measurements" onClick={() => remove(b)}><TrashI /></button>}
@@ -225,7 +273,7 @@ export default function PosMeasurements() {
                     return (
                       <section key={k} className="mse-item">
                         <div className="mse-ih"><b>{it.name || `Item ${k + 1}`}</b><span>{it.quantity > 1 ? `${it.quantity} × ` : ''}{inr(it.unitPrice)}{m.dueDate && <em>Due {fmtDate(m.dueDate)}</em>}</span></div>
-                        <div className="mse-infos"><Info label="Front Neck" value={m.frontNeck} list={FRONT_NECKS} /><Info label="Back Neck" value={m.backNeck} list={BACK_NECKS} /><Info label="Sleeve Type" value={m.sleeveType} /><Info label="Sleeve Length" value={m.sleeveLength} /></div>
+                        <div className="mse-infos"><Info label="Front Neck" value={m.frontNeck} neck /><Info label="Back Neck" value={m.backNeck} neck /><Info label="Sleeve Type" value={m.sleeveType} /><Info label="Sleeve Length" value={m.sleeveLength} /></div>
                         {filled.length > 0 && <div className="mse-cm">{filled.map(([key, l]) => <div key={key}><span>{l}</span><b>{m.cm[key]} cm</b></div>)}</div>}
                         {m.remarks?.length > 0 && <div className="mse-rem"><span>Remarks</span><ul>{m.remarks.map((r, x) => <li key={x}>{r}</li>)}</ul></div>}
                       </section>);

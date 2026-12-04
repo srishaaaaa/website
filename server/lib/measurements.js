@@ -1,6 +1,15 @@
 import { rows, one } from '../db/index.js';
 import { HttpError } from './http.js';
 import { audit } from './orders.js';
+import { getSetting, putSetting } from './pos.js';
+
+// Measurement status "Cancelled" chosen by hand: kept as a list of bill / advance numbers (no extra column needed).
+const CANCEL_KEY = 'measure_cancelled';
+const cancelledSet = async db => new Set(await getSetting(db, CANCEL_KEY, []));
+async function markCancelled(db, ref, on) {
+  const s = await cancelledSet(db); if (on) s.add(ref); else s.delete(ref);
+  await putSetting(db, CANCEL_KEY, [...s].slice(-5000));
+}
 
 const like = v => `%${String(v).trim().replace(/[\\%_]/g, m => '\\' + m)}%`;
 
@@ -40,6 +49,8 @@ export async function listMeasurements(db, { q = '', name = '', phone = '', stat
   for (const b of advs) {
     b.items = (b.items || []).filter(i => i.measure).map(i => ({ name: i.name, unitPrice: i.price, quantity: i.qty, lineTotal: (i.price || 0) * (i.qty || 1), measure: i.measure }));
   }
+  const cancelled = await cancelledSet(db);
+  for (const b of [...sales, ...advs]) if (cancelled.has(b.invoiceNo)) { b.status = 'cancelled'; b.manualCancel = true }
   const list = [...sales, ...advs].sort((x, y) => new Date(y.createdAt) - new Date(x.createdAt));
   const counts = { all: list.length, pending: 0, completed: 0, cancelled: 0 };
   for (const b of list) counts[b.status]++;
@@ -48,6 +59,14 @@ export async function listMeasurements(db, { q = '', name = '', phone = '', stat
 
 // Pending / completed for a bill; for an open advance order "completed" marks it ready for collection.
 export async function setTailoring(db, user, invoice, status, kind = 'bill') {
+  if (status === 'cancelled') {
+    const ok = kind === 'advance' ? await one(db, 'SELECT 1 FROM pos_advances WHERE code = $1', [invoice]) : await one(db, 'SELECT 1 FROM pos_sales WHERE invoice_no = $1', [invoice]);
+    if (!ok) throw new HttpError(404, kind === 'advance' ? 'Advance order not found' : 'Invoice not found');
+    await markCancelled(db, invoice, true);
+    await audit(db, user.id, 'pos.tailoring', kind === 'advance' ? 'pos_advance' : 'pos_sale', invoice, { status });
+    return { invoiceNo: invoice, status };
+  }
+  await markCancelled(db, invoice, false);
   if (kind === 'advance') {
     const a = await one(db, "SELECT id, status FROM pos_advances WHERE code = $1 AND finalized_invoice IS NULL", [invoice]);
     if (!a) throw new HttpError(404, 'Advance order not found');
