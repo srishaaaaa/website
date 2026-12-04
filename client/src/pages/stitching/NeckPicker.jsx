@@ -56,7 +56,7 @@ const parse = v => {
 };
 export const joinNeck = (front, back) => [front && `Front: ${front}`, back && `Back: ${back}`].filter(Boolean).join(' · ');
 
-export function Sheet({ title, options, value, onCancel, onNext, last }) {
+export function Sheet({ title, options, value, onCancel, onNext, last, cancelLabel = 'Cancel' }) {
   const known = options.some(([l]) => l === value);
   const [sel, setSel] = useState(value); const [custom, setCustom] = useState(value && !known ? value : '');
   useEffect(() => { const k = e => e.key === 'Escape' && onCancel(); document.addEventListener('keydown', k); return () => document.removeEventListener('keydown', k) }, [onCancel]);
@@ -70,7 +70,7 @@ export function Sheet({ title, options, value, onCancel, onNext, last }) {
             <button key={label} type="button" className={`pick-card ${sel === label && !custom.trim() ? 'on' : ''}`} aria-pressed={sel === label && !custom.trim()} onClick={() => { setSel(sel === label ? '' : label); setCustom('') }}>{icon}<b>{label}</b></button>))}
           <label className={`pick-card custom ${custom.trim() ? 'on' : ''}`}><b>CUSTOM</b><input value={custom} maxLength={60} onChange={e => { setCustom(e.target.value); setSel('') }} placeholder="Type neck style" /></label>
         </div>
-        <div className="pick-foot"><button type="button" className="pick-cancel" onClick={onCancel}>Cancel</button><button type="button" className="pick-go" onClick={() => onNext(chosen)}>{last ? 'SKIP / DONE' : 'SKIP / NEXT'}</button></div>
+        <div className="pick-foot"><button type="button" className="pick-cancel" onClick={onCancel}>{cancelLabel}</button><button type="button" className="pick-go" onClick={() => onNext(chosen)}>{chosen ? (last ? 'DONE' : 'NEXT') : (last ? 'SKIP / DONE' : 'SKIP / NEXT')}</button></div>
       </div>
     </div>
   );

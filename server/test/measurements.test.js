@@ -39,3 +39,25 @@ test('measurements: only bills with stitching lines are listed, with counts by s
   assert.deepEqual((await o('GET', '/admin/pos/measurements?name=Anita')).body.bills.map(x => x.invoiceNo), [a.invoiceNo]);
   assert.deepEqual((await o('GET', '/admin/pos/measurements?status=cancelled')).body.bills.map(x => x.invoiceNo).includes(b.invoiceNo), true);
 });
+
+test('measurements: open advance orders with measurements are listed and can be marked done; a manager can delete measurements and the bill stays', async () => {
+  const o = client(); await o('POST', '/auth/login', { email: 'owner@test.dev', password: 'OwnerPass123!' });
+  const adv = await o('POST', '/admin/pos/advances', { items: [stitch], customerName: 'Chitra Advance', customerPhone: '90000 44444', deposit: 20000, depositMode: 'cash' });
+  assert.equal(adv.status, 201, JSON.stringify(adv.body));
+  const code = adv.body.code;
+  let list = (await o('GET', '/admin/pos/measurements?name=Chitra')).body;
+  const row = list.bills.find(x => x.invoiceNo === code);
+  assert.ok(row, 'the advance order is listed'); assert.equal(row.kind, 'advance'); assert.equal(row.status, 'pending'); assert.equal(row.items[0].measure.cm.chest, 92);
+  assert.equal((await o('PATCH', `/admin/pos/sales/${code}/tailoring`, { status: 'completed', kind: 'advance' })).status, 200);
+  list = (await o('GET', '/admin/pos/measurements?name=Chitra')).body;
+  assert.equal(list.bills.find(x => x.invoiceNo === code).status, 'completed');
+  assert.equal((await o('GET', `/admin/pos/advances/${code}`)).body.status, 'ready', 'completed marks the advance ready for collection');
+
+  const bill = (await sale(o, [stitch], 'Deepa Delete')).body;
+  assert.equal((await o('DELETE', `/admin/pos/measurements/${bill.invoiceNo}`)).status, 200);
+  assert.ok(!(await o('GET', '/admin/pos/measurements?name=Deepa')).body.bills.length, 'no longer listed');
+  const kept = (await o('GET', `/admin/pos/sales/${bill.invoiceNo}`)).body;
+  assert.equal((kept.sale || kept).total, bill.total, 'the bill itself is untouched');
+  assert.equal((await o('DELETE', `/admin/pos/measurements/${code}?kind=advance`)).status, 200);
+  assert.ok(!(await o('GET', '/admin/pos/measurements?name=Chitra')).body.bills.length);
+});

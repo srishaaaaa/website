@@ -6,6 +6,7 @@ const like = v => `%${String(v).trim().replace(/[\\%_]/g, m => '\\' + m)}%`;
 
 // Retail bills with at least one stitching line (a line whose snapshot carries `measure`), newest first.
 export async function listMeasurements(db, { q = '', name = '', phone = '', status = 'all', from, to }) {
+  // 1) bills with stitching lines
   const w = ["s.channel = 'retail'", "EXISTS (SELECT 1 FROM pos_sale_items i WHERE i.sale_id = s.id AND i.variant_snapshot ? 'measure')"], a = [];
   const add = v => { a.push(v); return '$' + a.length };
   if (q.trim()) w.push(`s.invoice_no ILIKE ${add(like(q))}`);
@@ -13,29 +14,70 @@ export async function listMeasurements(db, { q = '', name = '', phone = '', stat
   if (phone.trim()) w.push(`regexp_replace(s.customer_phone, '\\D', '', 'g') LIKE ${add(like(phone.replace(/\D/g, '')))}`);
   if (from) w.push(`s.bill_date >= ${add(from)}::date`);
   if (to) w.push(`s.bill_date <= ${add(to)}::date`);
-  const list = await rows(db, `
-    SELECT s.id, s.invoice_no AS "invoiceNo", s.customer_name AS "customerName", s.customer_phone AS "customerPhone", s.customer_address AS "customerAddress",
+  const sales = await rows(db, `
+    SELECT s.id, 'bill' AS kind, s.invoice_no AS "invoiceNo", s.customer_name AS "customerName", s.customer_phone AS "customerPhone", s.customer_address AS "customerAddress",
            s.bill_date::text AS "billDate", s.created_at AS "createdAt", s.total_amount AS total, s.share_token AS "shareToken",
            CASE WHEN s.status = 'voided' THEN 'cancelled' ELSE s.tailoring_status END AS status
     FROM pos_sales s WHERE ${w.join(' AND ')} ORDER BY s.id DESC LIMIT 300`, a);
-  const counts = { all: list.length, pending: 0, completed: 0, cancelled: 0 };
-  for (const b of list) counts[b.status]++;
-  const bills = list.filter(b => status === 'all' || b.status === status);
-  for (const b of bills) {
+  for (const b of sales) {
     b.items = await rows(db, `SELECT name_snapshot AS name, unit_price AS "unitPrice", quantity, line_total AS "lineTotal", variant_snapshot -> 'measure' AS measure
       FROM pos_sale_items WHERE sale_id = $1 AND variant_snapshot ? 'measure' ORDER BY id`, [b.id]);
     delete b.id;
   }
-  return { counts, bills };
+  // 2) advance orders not billed yet whose lines carry measurements (once billed they appear as the bill above)
+  const w2 = ['a.finalized_invoice IS NULL', "EXISTS (SELECT 1 FROM jsonb_array_elements(a.items) e WHERE e ? 'measure')"], a2 = [];
+  const add2 = v => { a2.push(v); return '$' + a2.length };
+  if (q.trim()) w2.push(`a.code ILIKE ${add2(like(q))}`);
+  if (name.trim()) w2.push(`a.customer_name ILIKE ${add2(like(name))}`);
+  if (phone.trim()) w2.push(`regexp_replace(a.customer_phone, '\\D', '', 'g') LIKE ${add2(like(phone.replace(/\D/g, '')))}`);
+  if (from) w2.push(`(a.created_at AT TIME ZONE 'Asia/Kolkata')::date >= ${add2(from)}::date`);
+  if (to) w2.push(`(a.created_at AT TIME ZONE 'Asia/Kolkata')::date <= ${add2(to)}::date`);
+  const advs = await rows(db, `
+    SELECT 'advance' AS kind, a.code AS "invoiceNo", a.customer_name AS "customerName", a.customer_phone AS "customerPhone", a.customer_address AS "customerAddress",
+           (a.created_at AT TIME ZONE 'Asia/Kolkata')::date::text AS "billDate", a.created_at AS "createdAt", a.total_amount AS total, NULL AS "shareToken",
+           CASE WHEN a.status = 'cancelled' THEN 'cancelled' WHEN a.status = 'ready' THEN 'completed' ELSE 'pending' END AS status, a.items
+    FROM pos_advances a WHERE ${w2.join(' AND ')} ORDER BY a.id DESC LIMIT 300`, a2);
+  for (const b of advs) {
+    b.items = (b.items || []).filter(i => i.measure).map(i => ({ name: i.name, unitPrice: i.price, quantity: i.qty, lineTotal: (i.price || 0) * (i.qty || 1), measure: i.measure }));
+  }
+  const list = [...sales, ...advs].sort((x, y) => new Date(y.createdAt) - new Date(x.createdAt));
+  const counts = { all: list.length, pending: 0, completed: 0, cancelled: 0 };
+  for (const b of list) counts[b.status]++;
+  return { counts, bills: list.filter(b => status === 'all' || b.status === status) };
 }
 
-export async function setTailoring(db, user, invoice, status) {
+// Pending / completed for a bill; for an open advance order "completed" marks it ready for collection.
+export async function setTailoring(db, user, invoice, status, kind = 'bill') {
+  if (kind === 'advance') {
+    const a = await one(db, "SELECT id, status FROM pos_advances WHERE code = $1 AND finalized_invoice IS NULL", [invoice]);
+    if (!a) throw new HttpError(404, 'Advance order not found');
+    if (a.status === 'cancelled') throw new HttpError(409, 'A cancelled advance order cannot be changed', 'cancelled');
+    await db.query('UPDATE pos_advances SET status = $2 WHERE id = $1', [a.id, status === 'completed' ? 'ready' : 'pending']);
+    await audit(db, user.id, 'pos.tailoring', 'pos_advance', invoice, { status });
+    return { invoiceNo: invoice, status };
+  }
   const s = await one(db, 'SELECT id, status FROM pos_sales WHERE invoice_no = $1', [invoice]);
   if (!s) throw new HttpError(404, 'Invoice not found');
   if (s.status === 'voided') throw new HttpError(409, 'A cancelled bill cannot be changed', 'voided');
   await db.query('UPDATE pos_sales SET tailoring_status = $2 WHERE id = $1', [s.id, status]);
   await audit(db, user.id, 'pos.tailoring', 'pos_sale', invoice, { status });
   return { invoiceNo: invoice, status };
+}
+
+// Deletes the measurements of a bill or an open advance order. The bill itself, its items and its amounts are kept.
+export async function removeMeasurements(db, user, invoice, kind = 'bill') {
+  if (kind === 'advance') {
+    const a = await one(db, 'SELECT id, items FROM pos_advances WHERE code = $1', [invoice]);
+    if (!a) throw new HttpError(404, 'Advance order not found');
+    const items = (a.items || []).map(({ measure, ...i }) => i); // eslint-disable-line no-unused-vars
+    await db.query('UPDATE pos_advances SET items = $2::jsonb WHERE id = $1', [a.id, JSON.stringify(items)]);
+  } else {
+    const s = await one(db, 'SELECT id FROM pos_sales WHERE invoice_no = $1', [invoice]);
+    if (!s) throw new HttpError(404, 'Invoice not found');
+    await db.query("UPDATE pos_sale_items SET variant_snapshot = variant_snapshot - 'measure' WHERE sale_id = $1", [s.id]);
+  }
+  await audit(db, user.id, 'pos.measurements.delete', kind === 'advance' ? 'pos_advance' : 'pos_sale', invoice, {});
+  return { invoiceNo: invoice, deleted: true };
 }
 
 // Changes the promised (due) date of a stitching order: a bill (by invoice number) or an open advance order (by code).

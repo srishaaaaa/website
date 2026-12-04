@@ -5,7 +5,7 @@ import { HttpError, wrap } from '../lib/http.js';
 import { audit } from '../lib/orders.js';
 import { hasCostColumns, hasBestSeller } from '../lib/cost.js';
 import { createReturn, getReturn } from '../lib/returns.js';
-import { listMeasurements, setTailoring, stitchingOrders, stitchingOverview, setDueDate } from '../lib/measurements.js';
+import { listMeasurements, setTailoring, removeMeasurements, stitchingOrders, stitchingOverview, setDueDate } from '../lib/measurements.js';
 import { DEFAULT_RULES, loadRules } from '../lib/delivery.js';
 import { loadAccess, pagesFor, CAN, PAGES } from '../lib/staffAccess.js';
 import { syncWebInvoices } from '../lib/webInvoices.js';
@@ -242,8 +242,12 @@ export default function pos({ db, auth }) {
     res.json(await editSale(db, req.user, req.params.invoice, d));
   }));
   r.patch('/pos/sales/:invoice/tailoring', biller, wrap(async (req, res) => {
-    const { status } = z.object({ status: z.enum(['pending', 'completed']) }).parse(req.body);
-    res.json(await setTailoring(db, req.user, req.params.invoice, status));
+    const { status, kind } = z.object({ status: z.enum(['pending', 'completed']), kind: z.enum(['bill', 'advance']).default('bill') }).parse(req.body);
+    res.json(await setTailoring(db, req.user, req.params.invoice, status, kind));
+  }));
+  r.delete('/pos/measurements/:invoice', manager, wrap(async (req, res) => {
+    const { kind } = z.object({ kind: z.enum(['bill', 'advance']).default('bill') }).parse(req.query);
+    res.json(await removeMeasurements(db, req.user, req.params.invoice, kind));
   }));
 
   // ---- advance orders (deposit now, bill on collection) ----

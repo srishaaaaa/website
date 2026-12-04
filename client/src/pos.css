@@ -1385,3 +1385,134 @@ html body div.dpos .dpos-titlebar h1 { font-size: 22px !important }
   html body div.dpos .dpos-top .dpos-side-open { display: none !important }
   html body div.dpos { grid-template-columns: minmax(0, 1fr) !important }
 }
+
+/* ===== Measurements page (HM Boutique layout, Dhanya plum) ===== */
+div.dpos .mse { display: grid; gap: 16px }
+div.dpos .mse-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px }
+div.dpos .mse-acts { display: flex; gap: 8px; flex-wrap: wrap }
+div.dpos .mse-acts .dpos-btn { display: inline-flex; align-items: center; gap: 6px }
+div.dpos .mse-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px }
+div.dpos .mse-card { text-align: left; padding: 12px 16px; border-radius: 16px; border: 2px solid #ebe6ee; background: #fff; cursor: pointer; display: grid; gap: 2px; font: inherit; transition: border-color .15s }
+div.dpos .mse-card:hover { border-color: rgba(90, 21, 96, .35) }
+div.dpos .mse-card.on { border-color: #5a1560 }
+div.dpos .mse-card span { font-size: 9.5px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: #6b6670 }
+div.dpos .mse-card b { font-size: 24px; font-weight: 900; color: #17131a }
+div.dpos .mse-card b.amber { color: #b86e00 } div.dpos .mse-card b.green { color: #15803d } div.dpos .mse-card b.red { color: #c0262d }
+div.dpos .mse-search { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 14px; align-items: end; padding: 16px 18px; border-radius: 16px; border: 1px solid #ebe6ee; background: #fff }
+div.dpos .mse-search label { display: grid; gap: 5px; font-size: 9.5px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: #17131a; min-width: 0 }
+div.dpos .mse-search input, div.dpos .mse-search select { height: 38px; width: 100%; min-width: 0; border: 1px solid #e3dde6; border-radius: 9px; padding: 0 12px; font: inherit; font-size: 12.5px; font-weight: 600; text-transform: none; letter-spacing: 0; background: #fff; color: #17131a }
+div.dpos .mse-in { position: relative; display: block }
+div.dpos .mse-in svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: #9a8fa0 }
+div.dpos .mse-in input { padding-left: 34px }
+div.dpos .mse-sbtns { display: flex; gap: 8px }
+div.dpos .mse-opt, div.dpos .mse-ref { height: 38px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border: 1px solid #e3dde6; border-radius: 9px; background: #fff; color: #17131a; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-decoration: none; cursor: pointer }
+div.dpos .mse-opt:hover, div.dpos .mse-ref:hover { background: #f7f3f8 }
+div.dpos .mse-ref .spin { display: inline-flex; animation: mse-spin 1s linear infinite }
+@keyframes mse-spin { to { transform: rotate(360deg) } }
+div.dpos .mse-empty { display: grid; justify-items: center; gap: 6px; padding: 48px 20px; border-radius: 16px; border: 1px solid #ebe6ee; background: #fff; text-align: center; color: #9a8fa0 }
+div.dpos .mse-empty b { color: #4a3d47; font-size: 14px }
+div.dpos .mse-empty p { margin: 0; font-size: 11.5px; max-width: 460px }
+div.dpos .mse-list { display: grid; gap: 10px }
+div.dpos .mse-row { border: 1px solid #ebe6ee; border-radius: 16px; background: #fff; overflow: hidden }
+div.dpos .mse-rh { display: flex; align-items: center; gap: 10px; padding: 14px 16px }
+div.dpos .mse-who { flex: 1; min-width: 0; display: grid; gap: 4px; text-align: left; border: 0; background: none; padding: 0; font: inherit; cursor: pointer; color: inherit }
+div.dpos .mse-l1 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px }
+div.dpos .mse-l1 b { font-size: 14px; font-weight: 900; color: #17131a }
+div.dpos .mse-chip { font-style: normal; font-size: 10px; font-weight: 800; color: #5a1560; background: #f6eef7; border: 1px solid #e3c8e7; padding: 2px 8px; border-radius: 999px }
+div.dpos .mse-adv { font-style: normal; font-size: 9px; font-weight: 900; letter-spacing: .1em; color: #6b6670; background: #f1eef2; padding: 2px 8px; border-radius: 999px }
+div.dpos .mse-l2 { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 11px; font-weight: 600; color: #6b6670 }
+div.dpos .mse-st { height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid; font: inherit; font-size: 10px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center }
+div.dpos .mse-st.amber { background: #fffbeb; color: #b45309; border-color: #fde68a }
+div.dpos .mse-st.green { background: #ecfdf5; color: #047857; border-color: #a7f3d0 }
+div.dpos .mse-st.red { background: #fef2f2; color: #b91c1c; border-color: #fecaca; cursor: default }
+div.dpos .mse-ib { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 9px; border: 0; cursor: pointer; background: #f1f0f2; color: #2b2730 }
+div.dpos .mse-ib.print { background: #f6eef7; color: #5a1560 }
+div.dpos .mse-ib.del { background: #fff; border: 1px solid #e3dde6 }
+div.dpos .mse-ib.chev { background: none }
+div.dpos .mse-ib.chev svg { transition: transform .2s } div.dpos .mse-ib.chev.on svg { transform: rotate(180deg) }
+div.dpos .mse-body { border-top: 1px solid #ebe6ee; padding: 14px 16px; display: grid; gap: 12px; background: #fbf8fc }
+div.dpos .mse-addr { margin: 0; font-size: 11.5px; font-weight: 600; color: #6b6670 }
+div.dpos .mse-item { display: grid; gap: 12px; padding: 14px; border: 1px solid #ebe6ee; border-radius: 12px; background: #fff }
+div.dpos .mse-ih { display: flex; justify-content: space-between; align-items: center; gap: 12px }
+div.dpos .mse-ih b { font-size: 14px; font-weight: 900 }
+div.dpos .mse-ih span { font-size: 11.5px; font-weight: 700; color: #6b6670; white-space: nowrap }
+div.dpos .mse-ih em { font-style: normal; margin-left: 12px; color: #b45309 }
+div.dpos .mse-infos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px }
+div.dpos .mse-info span { display: block; font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #8a8290 }
+div.dpos .mse-info b { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; color: #17131a }
+div.dpos .mse-draw { display: inline-flex; color: #5a1560 }
+div.dpos .mse-draw svg { width: 26px !important; height: 18px !important }
+div.dpos .mse-cm { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px }
+div.dpos .mse-cm > div { padding: 8px 12px; border-radius: 9px; border: 1px solid #ebe6ee; background: #faf5fb }
+div.dpos .mse-cm span { display: block; font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #8a8290 }
+div.dpos .mse-cm b { font-size: 14px; font-weight: 900 }
+div.dpos .mse-rem span { display: block; font-size: 10px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px }
+div.dpos .mse-rem ul { margin: 0; padding-left: 18px; font-size: 12px; font-weight: 600 }
+
+/* measurement sheet preview */
+.mss-ov { position: fixed; inset: 0; z-index: 400; background: rgba(10, 2, 12, .6); display: grid; place-items: center; padding: 12px }
+.mss { width: min(1000px, 100%); height: 94vh; display: flex; flex-direction: column; overflow: hidden; border-radius: 16px; background: #fff; box-shadow: 0 30px 80px rgba(0, 0, 0, .4) }
+.mss-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px; background: #1c1520; color: #fff }
+.mss-bar > b { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; letter-spacing: .08em; margin-right: auto }
+.mss-bar > b i { width: 9px; height: 9px; border-radius: 50%; background: #d9b676 }
+.mss-bar > b span { color: #a59aa9; font-family: ui-monospace, monospace; letter-spacing: 0 }
+.mss-papers { display: inline-flex; gap: 2px; padding: 2px; border-radius: 9px; background: rgba(255, 255, 255, .1) }
+.mss-papers button { height: 28px; padding: 0 10px; border: 0; border-radius: 7px; background: none; color: #d8cfdb; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer }
+.mss-papers button.on { background: #fff; color: #2a0630 }
+.mss-print { height: 32px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border: 0; border-radius: 8px; background: #6b1a70; color: #fff; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer }
+.mss-full, .mss-x { height: 32px; padding: 0 10px; border: 0; border-radius: 8px; background: rgba(255, 255, 255, .12); color: #fff; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer }
+.mss iframe { flex: 1; width: 100%; border: 0; background: #d9dce1 }
+
+/* measurement window (HM flow): one portrait column */
+.dpos-sheet.msr-modal.hm { width: min(520px, 96vw) !important; max-width: 520px !important; max-height: 92vh; display: flex; flex-direction: column }
+.dpos-sheet.msr-modal.hm > .msr.hm { overflow-y: auto; min-height: 0; flex: 1 }
+.msr.hm { display: grid; gap: 18px; padding-right: 2px }
+.msr.hm .msr-sec { display: grid; gap: 12px }
+.msr.hm .msr-h { margin: 0; font-size: 11px; font-weight: 900; letter-spacing: .15em; text-transform: uppercase; color: #6b1a70 }
+.msr.hm .msr-f { display: grid; gap: 5px }
+.msr.hm .msr-l { font-size: 10px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: #17131a }
+.msr.hm .msr-neck { width: 100%; height: 42px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid #e3dde6; border-radius: 10px; background: #fff; font: inherit; font-size: 13px; cursor: pointer; text-align: left }
+.msr.hm .msr-neck > svg:last-child { margin-left: auto; color: #9a8fa0 }
+.msr.hm .msr-neck svg:not(:last-child) { width: 28px; height: 20px; color: #6b1a70 }
+.msr.hm .msr-chips { display: flex; flex-wrap: wrap; gap: 6px }
+.msr.hm .msr-chips button { height: 32px; padding: 0 13px; border-radius: 999px; border: 1px solid #e3dde6; background: #fff; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer }
+.msr.hm .msr-chips button.on { background: #6b1a70; border-color: #6b1a70; color: #fff }
+.msr.hm input[type="date"] { height: 42px; border: 1px solid #e3dde6; border-radius: 10px; padding: 0 12px; font: inherit }
+.msr.hm .msr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+.msr.hm .msr-cm { position: relative; display: block }
+.msr.hm .msr-cm input { width: 100%; height: 40px; border: 1px solid #e3dde6; border-radius: 10px; padding: 0 34px 0 12px; font: inherit; font-size: 13px; font-weight: 600 }
+.msr.hm .msr-cm em { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 10px; font-weight: 700; color: #9a8fa0 }
+.msr.hm .msr-amt { width: 140px; margin-top: 8px }
+.msr.hm .msr-amt em { left: 12px; right: auto } .msr.hm .msr-amt input { padding: 0 12px 0 26px }
+.msr.hm .msr-rh { display: flex; align-items: center; justify-content: space-between }
+.msr.hm .msr-addrem { height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid #e3c8e7; background: #f6eef7; color: #6b1a70; font: inherit; font-size: 10px; font-weight: 800; letter-spacing: .08em; cursor: pointer }
+.msr.hm .msr-none { margin: 0; font-size: 11.5px; font-weight: 600; color: #9a8fa0 }
+.msr.hm .msr-remrow { display: flex; gap: 8px; align-items: flex-start }
+.msr.hm .msr-remrow textarea { flex: 1; min-width: 0; resize: none; border: 1px solid #e3dde6; border-radius: 10px; padding: 9px 12px; font: inherit; font-size: 13px }
+.msr.hm .msr-remrow button { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 10px; border: 1px solid #e3dde6; background: #fff; cursor: pointer }
+.dpos-sheet.msr-modal.hm .mfoot { flex-wrap: nowrap !important; justify-content: stretch !important }
+.dpos-sheet.msr-modal.hm .msr-remove { height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #fecaca; background: #fff; color: #b91c1c; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer }
+.dpos-sheet.msr-modal.hm .msr-save { flex: 1; height: 44px; border-radius: 12px; border: 0; background: linear-gradient(180deg, #6b1a70, #4a0f50); color: #fff; font: inherit; font-size: 12px; font-weight: 900; letter-spacing: .1em; cursor: pointer }
+
+@media (max-width: 900px) {
+  div.dpos .mse-search { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  div.dpos .mse-sbtns { grid-column: 1 / -1 }
+}
+@media (max-width: 640px) {
+  div.dpos .mse-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
+  div.dpos .mse-card { padding: 10px 12px }
+  div.dpos .mse-card b { font-size: 20px }
+  div.dpos .mse-search { grid-template-columns: minmax(0, 1fr); padding: 14px }
+  div.dpos .mse-acts { width: 100% } div.dpos .mse-acts > * { flex: 1; justify-content: center }
+  div.dpos .mse-rh { flex-wrap: wrap; padding: 12px; gap: 8px }
+  div.dpos .mse-who { flex-basis: 100% }
+  div.dpos .mse-st { margin-right: auto }
+  div.dpos .mse-infos, div.dpos .mse-cm { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  div.dpos .mse-ih { flex-wrap: wrap }
+  .mss { height: 92vh } .mss-bar > b { flex-basis: 100% }
+  .dpos-sheet.msr-modal.hm { width: 100vw !important; max-width: none !important; border-radius: 18px 18px 0 0 !important; max-height: 94vh }
+}
+html body div.dpos .mse-rh > .mse-st { flex: none !important; width: auto !important; min-width: 0 !important; max-width: 160px }
+html body div.dpos .mse-rh > .mse-who { flex: 1 1 auto !important; min-width: 0 !important }
+html body div.dpos .mse-l2 span { white-space: nowrap }
+html body div.dpos .mse-search .mse-in input { padding-left: 34px !important }
