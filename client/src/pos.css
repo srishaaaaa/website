@@ -1554,3 +1554,120 @@ div.dpos .mso-undo button { border: 0; background: none; color: #e9b7ef; font: i
 div.dpos .mso-note { margin: 0; font-size: 11px; font-weight: 600; color: #8a8290 }
 @media (max-width: 640px) { div.dpos .mso-bar { flex-direction: column } div.dpos .mso { padding: 14px } }
 html body div.dpos .mso-bar .mse-in input { padding-left: 36px !important }
+
+/* ===== Advance Orders (reference layout, Dhanya plum) ===== */
+div.dpos .advh { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; margin-bottom: 14px }
+div.dpos .advh-per { display: flex; flex-wrap: wrap; gap: 10px; margin-right: auto }
+div.dpos .advh-pills, div.dpos .advh-dates { display: inline-flex; align-items: center; gap: 2px; padding: 4px; border: 1px solid #e6e1e9; border-radius: 999px; background: #fff; box-shadow: 0 1px 3px rgba(20, 10, 30, .05) }
+div.dpos .advh-pills > span { font-size: 9px; font-weight: 900; letter-spacing: .1em; padding: 0 8px 0 10px; color: #17131a }
+div.dpos .advh-pills button { height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 10.5px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; color: #17131a; cursor: pointer }
+div.dpos .advh-pills button.on { background: #5a1560; color: #fff }
+div.dpos .advh-dates { padding: 4px 14px; gap: 10px }
+div.dpos .advh-dates label { display: inline-flex; align-items: center; gap: 6px; font-size: 9px; font-weight: 900; letter-spacing: .1em }
+div.dpos .advh-dates input { border: 0; background: none; font: inherit; font-size: 12px; font-weight: 800; letter-spacing: 0; height: 28px }
+div.dpos .advh .dpos-btn { height: 40px; border-radius: 12px !important; border: 1.5px solid #5a1560 !important; color: #5a1560 !important; background: #fff !important; font-weight: 900 }
+div.dpos .advk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px }
+div.dpos .advk-c { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 18px 20px; border: 1px solid #e6e1e9; border-radius: 16px; background: #fff; box-shadow: 0 1px 4px rgba(20, 10, 30, .05) }
+div.dpos .advk-c span { display: block; font-size: 10.5px; font-weight: 900; letter-spacing: .06em; color: #6b1a70 }
+div.dpos .advk-c b { display: block; margin-top: 10px; font-size: 20px; font-weight: 900; color: #17131a }
+div.dpos .advk-c i { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 10px }
+div.dpos .advk-c i.rose { background: #fde8ea; color: #c0262d } div.dpos .advk-c i.blue { background: #e4eefc; color: #2563eb } div.dpos .advk-c i.green { background: #e4f5ea; color: #15803d }
+div.dpos .advs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 20px; border: 1px solid #e6e1e9; border-radius: 16px; background: #fff; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(20, 10, 30, .05) }
+div.dpos .advs label { display: grid; gap: 8px; font-size: 9.5px; font-weight: 900; letter-spacing: .08em; color: #17131a; min-width: 0 }
+div.dpos .advs input, div.dpos .advs select { height: 38px; width: 100%; min-width: 0; border: 1px solid #e3dde6; border-radius: 9px; padding: 0 12px; font: inherit; font-size: 12.5px; font-weight: 600; letter-spacing: 0; background: #fff; color: #17131a }
+div.dpos .advs select { font-weight: 800 }
+div.dpos .advs-in { position: relative; display: block } div.dpos .advs-in svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #8a8290 }
+html body div.dpos .advs-in input { padding-left: 36px !important }
+div.dpos .advt { border: 1px solid #e6e1e9; border-radius: 16px; background: #fff; overflow: hidden; box-shadow: 0 1px 4px rgba(20, 10, 30, .05) }
+div.dpos .advt table { width: 100%; border-collapse: collapse }
+div.dpos .advt th { padding: 16px 16px 12px; text-align: left; font-size: 10.5px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: #17131a; border-bottom: 1px solid #ece7ef; background: #fff }
+div.dpos .advt th.r, div.dpos .advt td.r { text-align: right }
+div.dpos .advt td { padding: 14px 16px; vertical-align: middle; font-size: 12.5px; border-bottom: 1px solid #f3eff4 }
+div.dpos .advt tr:last-child td { border-bottom: 0 }
+div.dpos .advt-id { font-weight: 600; white-space: nowrap }
+div.dpos .advt-ph { font-family: ui-monospace, monospace; font-weight: 700; white-space: nowrap }
+div.dpos .advt-due b { display: block; font-size: 13.5px; color: #6b1a70 }
+div.dpos .advt-due small { display: block; font-size: 10.5px; font-weight: 700 }
+div.dpos .advt-due .ok { color: #15803d } div.dpos .advt-due .bad { color: #c0262d }
+div.dpos .advt-date { height: 36px; border: 1px solid #e3dde6; border-radius: 9px; padding: 0 10px; font: inherit; font-size: 12px; font-weight: 700; color: #6b1a70; background: #fff }
+div.dpos .advt-date.late { border-color: #fca5a5; color: #c0262d }
+div.dpos .advt-st { display: inline-grid; justify-items: end; gap: 8px }
+div.dpos .advt-pill { height: 28px; padding: 0 10px; border-radius: 8px; border: 1px solid; font: inherit; font-size: 10.5px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; display: inline-flex; align-items: center }
+html body div.dpos select.advt-pill { width: auto !important; min-width: 110px; cursor: pointer }
+div.dpos .advt-pill.pending { background: #fff7e0; color: #a16207; border-color: #f5d27a }
+div.dpos .advt-pill.ready { background: #e4eefc; color: #1d4ed8; border-color: #bcd3f7 }
+div.dpos .advt-pill.completed { background: #e4f5ea; color: #15803d; border-color: #bfe3cd }
+div.dpos .advt-pill.cancelled { background: #fef2f2; color: #b91c1c; border-color: #fecaca }
+div.dpos .advt .dpos-rowact { justify-content: flex-end; flex-wrap: nowrap; gap: 6px }
+div.dpos .advt .ra.print { background: #f1f0f2; color: #2b2730 }
+@media (max-width: 900px) { div.dpos .advs { grid-template-columns: repeat(2, minmax(0, 1fr)) } div.dpos .advk { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 640px) {
+  div.dpos .advh { justify-content: stretch } div.dpos .advh-per { width: 100% }
+  div.dpos .advh-pills { flex-wrap: wrap; border-radius: 14px; width: 100% } div.dpos .advh-dates { width: 100%; justify-content: space-between }
+  div.dpos .advh .dpos-btn { width: 100% }
+  div.dpos .advs { grid-template-columns: minmax(0, 1fr); padding: 14px }
+  html body div.dpos .advt .dpos-tw { overflow-x: auto !important }
+  html body div.dpos .advt table { width: max-content !important; min-width: 100% }
+  html body div.dpos .advt :is(th, td) { white-space: nowrap !important; padding: 10px 12px !important }
+}
+
+/* ===== Coupon Management (reference layout, Dhanya plum) ===== */
+div.dpos .cp2 { display: grid; gap: 16px }
+div.dpos .cp2-top { display: flex; justify-content: flex-end; margin-top: -6px }
+div.dpos .cp2-ref { height: 38px; display: inline-flex; align-items: center; gap: 8px; padding: 0 18px; border: 1.5px solid #5a1560; border-radius: 12px; background: #fff; color: #5a1560; font: inherit; font-size: 11.5px; font-weight: 900; letter-spacing: .08em; cursor: pointer }
+div.dpos .cp2-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
+div.dpos .cp2-k { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 18px 20px; border: 1px solid #e6e1e9; border-radius: 16px; background: #fff; box-shadow: 0 1px 4px rgba(20, 10, 30, .05) }
+div.dpos .cp2-k span { display: block; font-size: 10.5px; font-weight: 900; letter-spacing: .06em; color: #6b1a70 }
+div.dpos .cp2-k b { display: block; margin: 8px 0 2px; font-size: 20px; font-weight: 900; color: #17131a } div.dpos .cp2-k b.g { color: #15803d }
+div.dpos .cp2-k small { font-size: 11px; color: #6b6670 }
+div.dpos .cp2-k i { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 10px; border: 1px solid }
+div.dpos .cp2-k i.gold { background: #faf4e6; color: #a77b23; border-color: #efdfb8 } div.dpos .cp2-k i.green { background: #e7f7ee; color: #15803d; border-color: #c4ead3 } div.dpos .cp2-k i.blue { background: #e7f0fd; color: #2563eb; border-color: #c9dbf7 }
+div.dpos .cp2-note { display: flex; align-items: center; gap: 10px; margin: 0; padding: 11px 16px; border: 1px solid #e6e1e9; border-radius: 12px; background: #fff; font-size: 12px; color: #3a3540 }
+div.dpos .cp2-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start }
+div.dpos .cp2-card { display: grid; gap: 16px; padding: 22px; border: 1px solid #e6e1e9; border-radius: 16px; background: #fff; box-shadow: 0 1px 4px rgba(20, 10, 30, .05) }
+div.dpos .cp2-h { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 16px; font-weight: 900; color: #17131a }
+div.dpos .cp2-badge { min-width: 22px; height: 22px; padding: 0 6px; display: inline-grid; place-items: center; border-radius: 999px; background: #5a1560; color: #fff; font-size: 11px }
+div.dpos .cp2-l { display: grid; gap: 8px; font-size: 10px; font-weight: 900; letter-spacing: .06em; color: #17131a; min-width: 0 }
+div.dpos .cp2-l input { height: 40px; width: 100%; min-width: 0; border: 1px solid #e3dde6; border-radius: 9px; padding: 0 12px; font: inherit; font-size: 12.5px; font-weight: 600; letter-spacing: 0; background: #fff; color: #17131a }
+div.dpos .cp2-code { position: relative; display: block } div.dpos .cp2-code input { padding-right: 100px; text-transform: uppercase }
+div.dpos .cp2-code button { position: absolute; right: 4px; top: 4px; height: 32px; padding: 0 12px; border: 0; border-radius: 7px; background: #5a1560; color: #fff; font: inherit; font-size: 10.5px; font-weight: 900; letter-spacing: .06em; cursor: pointer }
+div.dpos .cp2-g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px }
+div.dpos .cp2-lt { display: flex; align-items: center; justify-content: space-between; gap: 6px }
+div.dpos .cp2-type { display: inline-flex; padding: 2px; gap: 2px; border-radius: 7px; background: #f1eef2 }
+div.dpos .cp2-type button { height: 20px; min-width: 24px; border: 0; border-radius: 5px; background: none; font: inherit; font-size: 10.5px; font-weight: 900; cursor: pointer; color: #6b6670 }
+div.dpos .cp2-type button.on { background: #5a1560; color: #fff }
+div.dpos .cp2-sw { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border: 1px solid #e6e1e9; border-radius: 12px; cursor: pointer }
+div.dpos .cp2-sw b { display: block; font-size: 12.5px; color: #17131a } div.dpos .cp2-sw small { display: block; font-size: 11px; color: #6b6670; margin-top: 2px }
+div.dpos .cp2-go { height: 44px; border: 0; border-radius: 10px; background: #17131a; color: #fff; font: inherit; font-size: 12px; font-weight: 900; letter-spacing: .1em; cursor: pointer }
+div.dpos .cp2-go:disabled { opacity: .6 }
+div.dpos .cp2-filt { display: flex; flex-wrap: wrap; gap: 8px }
+div.dpos .cp2-filt button { height: 30px; padding: 0 12px; border: 1px solid #e3dde6; border-radius: 999px; background: #fff; font: inherit; font-size: 11px; font-weight: 900; letter-spacing: .04em; color: #17131a; cursor: pointer }
+div.dpos .cp2-filt button small { font-size: 11px; color: #6b1a70; margin-left: 2px }
+div.dpos .cp2-filt button.on { background: #5a1560; border-color: #5a1560; color: #fff } div.dpos .cp2-filt button.on small { color: #fff }
+div.dpos .cp2-search { position: relative; display: block } div.dpos .cp2-search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #8a8290 }
+html body div.dpos .cp2-search input { width: 100%; height: 38px; border: 1px solid #e3dde6; border-radius: 10px; padding: 0 12px 0 38px !important; font: inherit; font-size: 12.5px }
+div.dpos .cp2-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px }
+div.dpos .cp2-list > li { padding: 16px; border: 1px solid #e6e1e9; border-radius: 14px; background: #fff; box-shadow: 0 1px 3px rgba(20, 10, 30, .04) }
+div.dpos .cp2-list > li.off { opacity: .75 }
+div.dpos .cp2-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
+div.dpos .cp2-c { font-family: ui-monospace, monospace; font-size: 13.5px; font-weight: 800; letter-spacing: .18em; color: #17131a }
+div.dpos .cp2-st { height: 20px; padding: 0 8px; display: inline-flex; align-items: center; border-radius: 5px; border: 1px solid #e3dde6; font-size: 9.5px; font-weight: 900; letter-spacing: .06em; color: #6b6670; background: #f7f5f8 }
+div.dpos .cp2-st.on { color: #15803d; border-color: #bfe3cd; background: #e9f8ef } div.dpos .cp2-st.sent { color: #6b1a70; border-color: #e3c8e7; background: #f6eef7 }
+div.dpos .cp2-d { margin: 10px 0 4px; font-size: 14px; font-weight: 900; color: #6b1a70 }
+div.dpos .cp2-meta { margin: 0 0 12px; font-size: 11.5px; color: #6b6670 }
+div.dpos .cp2-act { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+div.dpos .cp2-bt { height: 34px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 9px; border: 1.5px solid; font: inherit; font-size: 11.5px; font-weight: 900; letter-spacing: .04em; cursor: pointer }
+div.dpos .cp2-bt.ev { background: #fff; color: #15803d; border-color: #22c55e }
+div.dpos .cp2-bt.send { background: #16c45b; color: #fff; border-color: #16c45b }
+div.dpos .cp2-bt.tog.on { background: #5a1560; color: #fff; border-color: #5a1560 } div.dpos .cp2-bt.tog.off { background: #fff; color: #6b6670; border-color: #e3dde6 }
+div.dpos .cp2-ic { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; border: 1px solid #e3dde6; background: #fff; color: #4a3d47; cursor: pointer }
+@media (max-width: 1000px) { div.dpos .cp2-two { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 640px) {
+  div.dpos .cp2-kpis { grid-template-columns: minmax(0, 1fr); gap: 10px }
+  div.dpos .cp2-card { padding: 16px }
+  div.dpos .cp2-g2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }
+  div.dpos .cp2-act { display: grid; grid-template-columns: 1fr 1fr 1fr 34px 34px; gap: 6px } div.dpos .cp2-bt { padding: 0 6px; justify-content: center; font-size: 10px }
+}
+html body div.dpos .cp2-sw input.cp-toggle { width: 45px !important; min-width: 45px !important; height: 25px !important; flex: none !important; margin: 0 !important; display: inline-block !important }
+html body div.dpos .advt td:nth-child(2), html body div.dpos .advt .advt-due small, html body div.dpos .advt td:nth-child(2) b { white-space: nowrap }
+html body div.dpos .advt .advt-due { white-space: nowrap }

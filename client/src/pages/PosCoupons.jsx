@@ -5,7 +5,6 @@ import { waLink } from '../lib/contact';
 import { shortMessage } from '../lib/waMessage';
 import { Icon } from '../components/AdminShell';
 import Modal from '../components/Modal';
-import { downloadCsv } from '../components/StockMovements';
 
 const toPaise = s => { const n = Math.round(parseFloat(String(s || '').replace(/,/g, '')) * 100); return Number.isFinite(n) && n > 0 ? n : 0 };
 const dmy = d => d ? String(d).slice(0, 10).split('-').reverse().join('-') : '';
@@ -107,54 +106,49 @@ export default function PosCoupons({ shop }) {
   const del = async c => { if (!confirm(`Delete coupon ${c.code}?`)) return; try { await api(`/admin/pos/coupons/${c.id}`, { method: 'DELETE' }); load() } catch (x) { setErr(x.message) } };
   const all = list || [];
   const active = all.filter(c => c.active && !expired(c)).length, uses = all.reduce((s, c) => s + c.usedCount, 0);
-  const counts = { all: all.length, active, inactive: all.filter(c => !c.active).length, sent: all.filter(c => c.sentOnly).length };
-  const shown = useMemo(() => all.filter(c => (filter === 'all' || (filter === 'active' && c.active && !expired(c)) || (filter === 'inactive' && !c.active) || (filter === 'sent' && c.sentOnly)) && (!q.trim() || c.code.toLowerCase().includes(q.trim().toLowerCase()))), [all, filter, q]);
-  const exportCsv = () => downloadCsv('coupons.csv', ['Code', 'Discount', 'Minimum order', 'Expires', 'Usage limit', 'Used', 'Status', 'Only sent customers'],
-    all.map(c => [c.code, c.discountType === 'percent' ? `${c.discountValue}%` : (c.discountValue / 100).toFixed(2), (c.minOrder / 100).toFixed(2), c.expiresOn ? dmy(c.expiresOn) : '', c.usageLimit ?? '', c.usedCount, c.active ? 'Active' : 'Inactive', c.sentOnly ? 'Yes' : 'No']));
+  const counts = { all: all.length, everyone: all.filter(c => !c.sentOnly).length, sent: all.filter(c => c.sentOnly).length };
+  const shown = useMemo(() => all.filter(c => (filter === 'all' || (filter === 'everyone' && !c.sentOnly) || (filter === 'sent' && c.sentOnly)) && (!q.trim() || c.code.toLowerCase().includes(q.trim().toLowerCase()))), [all, filter, q]);
   return (
-    <div className="cp">
-      <div className="cp-top"><span />
-        <div style={{ display: 'flex', gap: 8 }}><button type="button" className="cp-ref" disabled={!all.length} onClick={exportCsv}><Icon n="download" size={16} /> Download Excel</button>
-          <button type="button" className="cp-ref" onClick={load}><Icon n="refresh" size={16} /> Refresh</button></div></div>
-      <div className="cp-kpis">
-        <div className="cp-k"><div><span>TOTAL COUPONS</span><b>{list ? list.length : '…'}</b><small>Configured promotional codes</small></div><i><Icon n="tag" size={18} /></i></div>
-        <div className="cp-k"><div><span>ACTIVE COUPONS</span><b className="g">{list ? active : '…'}</b><small>Live &amp; ready at POS checkout</small></div><i className="g"><Icon n="check" size={18} /></i></div>
-        <div className="cp-k"><div><span>TOTAL REDEMPTIONS</span><b>{list ? uses : '…'}</b><small>Total customer discount usages</small></div><i className="dark">%</i></div>
+    <div className="cp2">
+      <div className="cp2-top"><button type="button" className="cp2-ref" onClick={load}><Icon n="refresh" size={15} /> REFRESH</button></div>
+      <div className="cp2-kpis">
+        <div className="cp2-k"><div><span>TOTAL COUPONS</span><b>{list ? list.length : '…'}</b><small>Configured promotional codes</small></div><i className="gold"><Icon n="tag" size={18} /></i></div>
+        <div className="cp2-k"><div><span>ACTIVE COUPONS</span><b className="g">{list ? active : '…'}</b><small>Live &amp; ready at POS checkout</small></div><i className="green"><Icon n="check" size={18} /></i></div>
+        <div className="cp2-k"><div><span>TOTAL REDEMPTIONS</span><b>{list ? uses : '…'}</b><small>Times used on bills</small></div><i className="blue"><Icon n="swap" size={18} /></i></div>
       </div>
-      <p className="cp-note"><Icon n="info" size={16} /> Coupon discount applies to the product subtotal only, not delivery charges or GST. Staff can apply a coupon in Billing; enter the customer's phone first for member-only coupons.</p>
+      <p className="cp2-note"><Icon n="info" size={15} /> Coupon discount applies to product subtotal only — delivery charges are excluded.</p>
       {err && <p className="dpos-err" role="alert">{err}</p>}
-      <div className="cp-two">
-        <form className="cp-card" onSubmit={create}>
-          <p className="cp-eb">NEW COUPON</p><h3 className="cp-h">Create Coupon</h3>
-          <label className="cp-l">COUPON CODE <em className="req">*</em></label>
-          <div className="cp-code"><input required value={f.code} maxLength={40} onChange={e => setF({ ...f, code: e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, '') })} placeholder="E.G. SUMMER20" /><button type="button" onClick={() => setF({ ...f, code: generate() })}>Generate</button></div>
-          <div className="cp-g2">
-            <label className="cp-l">DISCOUNT {f.type === 'percent' ? '%' : '(₹)'} <em>*</em><input required inputMode="decimal" value={f.value} onChange={e => setF({ ...f, value: e.target.value })} placeholder={f.type === 'percent' ? 'e.g. 15' : 'e.g. 500'} /></label>
-            <label className="cp-l">MIN ORDER (₹)<input inputMode="decimal" value={f.min} onChange={e => setF({ ...f, min: e.target.value })} placeholder="e.g. 100" /></label>
+      <div className="cp2-two">
+        <form className="cp2-card" onSubmit={create}>
+          <h3 className="cp2-h"><Icon n="plus" size={17} /> New Coupon</h3>
+          <label className="cp2-l">COUPON CODE *
+            <span className="cp2-code"><input required value={f.code} maxLength={40} onChange={e => setF({ ...f, code: e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, '') })} placeholder="E.G. SUMMER20" /><button type="button" onClick={() => setF({ ...f, code: generate() })}>GENERATE</button></span></label>
+          <div className="cp2-g2">
+            <label className="cp2-l"><span className="cp2-lt">DISCOUNT {f.type === 'percent' ? '%' : '(₹)'} *<span className="cp2-type" role="radiogroup" aria-label="Discount type">{[['percent', '%'], ['fixed', '₹']].map(([v, l]) => <button key={v} type="button" role="radio" aria-checked={f.type === v} className={f.type === v ? 'on' : ''} onClick={() => setF({ ...f, type: v })}>{l}</button>)}</span></span>
+              <input required inputMode="decimal" value={f.value} onChange={e => setF({ ...f, value: e.target.value })} placeholder={f.type === 'percent' ? 'e.g. 15' : 'e.g. 500'} /></label>
+            <label className="cp2-l">MIN ORDER (₹)<input inputMode="decimal" value={f.min} onChange={e => setF({ ...f, min: e.target.value })} placeholder="e.g. 1000" /></label>
+            <label className="cp2-l">EXPIRY DATE<input type="date" value={f.expires} onChange={e => setF({ ...f, expires: e.target.value })} /></label>
+            <label className="cp2-l">USAGE LIMIT<input inputMode="numeric" value={f.limit} onChange={e => setF({ ...f, limit: e.target.value.replace(/\D/g, '') })} placeholder="e.g. 50" /></label>
           </div>
-          <div className="cp-type" role="radiogroup" aria-label="Discount type">{[['percent', '% off'], ['fixed', '₹ off']].map(([v, l]) => <button key={v} type="button" role="radio" aria-checked={f.type === v} className={f.type === v ? 'on' : ''} onClick={() => setF({ ...f, type: v })}>{l}</button>)}</div>
-          <div className="cp-g2">
-            <label className="cp-l">EXPIRY DATE<input type="date" value={f.expires} onChange={e => setF({ ...f, expires: e.target.value })} /></label>
-            <label className="cp-l">USAGE LIMIT<input inputMode="numeric" value={f.limit} onChange={e => setF({ ...f, limit: e.target.value.replace(/\D/g, '') })} placeholder="e.g. 50" /></label>
-          </div>
-          <label className="cp-swrow"><span><b>Only for customers it's sent to</b><small>Works only for the mobile numbers you send it to from this page</small></span><input type="checkbox" role="switch" className="cp-toggle" checked={f.sentOnly} onChange={e => setF({ ...f, sentOnly: e.target.checked })} /></label>
-          <button className="cp-go" disabled={busy}>CREATE COUPON</button>
+          <label className="cp2-sw"><span><b>Only for customers it's sent to</b><small>Works only for the mobile numbers you send it to from this page.</small></span><input type="checkbox" role="switch" className="cp-toggle" checked={f.sentOnly} onChange={e => setF({ ...f, sentOnly: e.target.checked })} /></label>
+          <button className="cp2-go" disabled={busy}>CREATE COUPON</button>
         </form>
-        <section className="cp-card">
-          <div className="cp-lh"><div><p className="cp-eb">COUPON ROSTER</p><h3>All Coupons <span className="cp-n">({all.length})</span></h3></div><span className="cp-admin">ADMIN ONLY</span></div>
-          <div className="cp-filt">{[['all', 'All'], ['active', 'Active'], ['inactive', 'Inactive'], ['sent', 'Sent only']].map(([k, l]) => <button key={k} type="button" className={filter === k ? 'on' : ''} aria-pressed={filter === k} onClick={() => setFilter(k)}>{l} <small>{counts[k]}</small></button>)}
-            <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search code…" aria-label="Search coupons" /></div>
+        <section className="cp2-card">
+          <h3 className="cp2-h">All Coupons <span className="cp2-badge">{all.length}</span></h3>
+          <div className="cp2-filt">{[['all', 'ALL'], ['everyone', 'EVERYONE'], ['sent', 'SENT ONLY']].map(([k, l]) => <button key={k} type="button" className={filter === k ? 'on' : ''} aria-pressed={filter === k} onClick={() => setFilter(k)}>{l} <small>{counts[k]}</small></button>)}</div>
+          <label className="cp2-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg><input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search coupons by code..." aria-label="Search coupons" /></label>
           {!list ? <p className="dpos-empty">Loading…</p> : !shown.length ? <div className="cp-empty">{all.length ? 'No coupons match.' : 'No coupons yet. Create your first coupon!'}</div> : (
-            <ul className="cp-list">{shown.map(c => (
+            <ul className="cp2-list">{shown.map(c => (
               <li key={c.id} className={c.active ? '' : 'off'}>
-                <div><b className="cp-c">{c.code}</b><span className={`cp-st ${c.active ? 'on' : ''}`}>{c.active ? 'ACTIVE' : 'INACTIVE'}</span>{c.sentOnly && <span className="cp-st sent">SENT ONLY</span>}<span className="cp-d">{c.discountType === 'percent' ? `${c.discountValue}% off` : `${inr(c.discountValue)} off`}{c.minOrder ? ` · min ${inr(c.minOrder)}` : ''}</span></div>
-                <p>Used {c.usedCount}{c.usageLimit ? ` of ${c.usageLimit}` : ' times'} · {c.expiresOn ? `expires ${dmy(c.expiresOn)}` : 'no expiry'} · sent to {c.sentCount}</p>
-                <div className="cp-act">
-                  <button type="button" className="cp-bt wa-o" onClick={() => setRec(c)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.9 7L4 20l1.1-4A8 8 0 1 1 20 12Z" /><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.2-1.7-1-.8.6a3.5 3.5 0 0 1-1.6-1.6l.6-.8-1-1.7Z" /></svg> EVERYONE</button>
-                  <button type="button" className="cp-bt wa" onClick={() => setSend(c)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.9 7L4 20l1.1-4A8 8 0 1 1 20 12Z" /><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.2-1.7-1-.8.6a3.5 3.5 0 0 1-1.6-1.6l.6-.8-1-1.7Z" /></svg> SEND</button>
-                  <button type="button" className={`cp-bt ${c.active ? 'on' : 'off'}`} aria-pressed={c.active} onClick={() => toggle(c)}>{c.active ? 'ACTIVE' : 'INACTIVE'}</button>
-                  <button type="button" className="cp-ic" aria-label={`Edit ${c.code}`} onClick={() => setEdit(c)}><Icon n="edit" size={15} /></button>
-                  <button type="button" className="cp-ic" aria-label={`Delete ${c.code}`} onClick={() => del(c)}><Icon n="trash" size={16} /></button>
+                <div className="cp2-row"><b className="cp2-c">{c.code}</b><span className={`cp2-st ${c.active && !expired(c) ? 'on' : ''}`}>{expired(c) ? 'EXPIRED' : c.active ? 'ACTIVE' : 'INACTIVE'}</span>{c.sentOnly && <span className="cp2-st sent">SENT ONLY</span>}</div>
+                <p className="cp2-d">{c.discountType === 'percent' ? `${c.discountValue}% OFF` : `${inr(c.discountValue)} OFF`}{c.minOrder ? ` · MIN ${inr(c.minOrder)}` : ''}</p>
+                <p className="cp2-meta">Used {c.usedCount}{c.usageLimit ? ` of ${c.usageLimit}` : ' times'} • {c.expiresOn ? `expires ${dmy(c.expiresOn)}` : 'no expiry'} • sent {c.sentCount}×</p>
+                <div className="cp2-act">
+                  <button type="button" className="cp2-bt ev" title="Send to many customers" onClick={() => setRec(c)}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.9 7L4 20l1.1-4A8 8 0 1 1 20 12Z" /></svg> EVERYONE</button>
+                  <button type="button" className="cp2-bt send" title="Send to one customer" onClick={() => setSend(c)}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.9 7L4 20l1.1-4A8 8 0 1 1 20 12Z" /></svg> SEND</button>
+                  <button type="button" className={`cp2-bt tog ${c.active ? 'on' : 'off'}`} aria-pressed={c.active} onClick={() => toggle(c)}>{c.active ? 'ACTIVE' : 'INACTIVE'}</button>
+                  <button type="button" className="cp2-ic" aria-label={`Edit ${c.code}`} onClick={() => setEdit(c)}><Icon n="edit" size={15} /></button>
+                  <button type="button" className="cp2-ic" aria-label={`Delete ${c.code}`} onClick={() => del(c)}><Icon n="trash" size={16} /></button>
                 </div>
               </li>))}</ul>)}
         </section>

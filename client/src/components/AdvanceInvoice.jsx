@@ -7,9 +7,9 @@ import '../invoice.css';
 
 // Balance invoice for an advance order that has not been collected yet. It uses the same layout as a finished bill:
 // the items, the deposit paid (and how), and the balance still due. Print asks thermal / A4 / A5 first.
-export default function AdvanceInvoice({ code, onClose }) {
+export default function AdvanceInvoice({ code, onClose, autoPrint = false }) {
   const [a, setA] = useState(null); const [shop, setShop] = useState(null); const [err, setErr] = useState();
-  const [ps, setPs] = useState(false); const [paper, setPaper] = useState(null);
+  const [ps, setPs] = useState(autoPrint); const [paper, setPaper] = useState(null);
   useEffect(() => { Promise.all([api('/admin/pos/advances/' + encodeURIComponent(code)), api('/admin/pos/shop')]).then(([x, s]) => { setA(x); setShop(s) }).catch(e => setErr(e.message)) }, [code]);
   useEffect(() => { const k = e => e.key === 'Escape' && !ps && onClose(); addEventListener('keydown', k); return () => removeEventListener('keydown', k) }, [onClose, ps]);
 
