@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { api } from '../lib/api';
 import { inr } from '../lib/format';
 import Modal from '../components/Modal';
-import { Icon } from '../components/AdminShell';
+import { Icon, TitleActions } from '../components/AdminShell';
 import PrintSettings from '../components/PrintSettings';
 import { Chips, PeriodFilter, chipValue, inPeriod, periodRange, todayStr, usePeriod } from '../components/PeriodFilter';
 import { MODE, clock, longDate, money } from '../lib/invoiceFormat';
@@ -433,12 +433,12 @@ export function AdvanceOrders({ manager, tick, onBilled, initialCode }) {
   const when = t => t ? new Date(t) : null;
   return (
     <>
-      <div className="advh">
+      <TitleActions><div className="advh">
         <PeriodDates value={per} onChange={setPer} />
         <ExportCsv label="Export CSV" name="advance-orders" header={['Deposit ID', 'Date', 'Customer', 'Mobile', 'Delivery date', 'Items', 'Total (₹)', 'Paid (₹)', 'Balance (₹)', 'Status']} rows={shown.map(r => [r.code, String(r.createdAt || '').slice(0, 10), r.customerName || '', r.customerPhone || '', r.deliveryDate || '', r.itemsText || r.itemCount, (r.total / 100).toFixed(2), (r.deposit / 100).toFixed(2), (r.balance / 100).toFixed(2), ADV_STATUS[r.status]?.[0] || r.status])} />
-      </div>
+      </div></TitleActions>
       <div className="advk">
-        <div className="advk-c"><div><span>OUTSTANDING BALANCE</span><b>{rows ? inr(sum(openP, 'balance')) : '…'}</b></div><i className="rose"><Ico size={20}><path d="M7 5h10M7 9h10M9 5c4 0 6 2 6 4s-2 4-6 4H7l7 6" /></Ico></i></div>
+        <div className="advk-c"><div><span>OUTSTANDING BALANCE</span><b>{rows ? money(sum(openP, 'balance')) : '…'}</b></div><i className="rose"><Ico size={20}><path d="M7 5h10M7 9h10M9 5c4 0 6 2 6 4s-2 4-6 4H7l7 6" /></Ico></i></div>
         <div className="advk-c"><div><span>READY FOR COLLECTION</span><b>{rows ? inP.filter(r => r.status === 'ready').length : '…'}</b></div><i className="blue"><Ico size={20}><path d="M21 8 12 3 3 8v8l9 5 9-5Z" /><path d="M3 8l9 5 9-5M12 13v8" /></Ico></i></div>
         <div className="advk-c"><div><span>COMPLETED DEPOSITS</span><b>{rows ? doneP.length : '…'}</b></div><i className="green"><Ico size={20}><circle cx="12" cy="12" r="8.5" /><path d="m8.5 12.3 2.4 2.4 4.6-5" /></Ico></i></div>
       </div>
@@ -458,7 +458,7 @@ export function AdvanceOrders({ manager, tick, onBilled, initialCode }) {
                 <td><b>{t ? t.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }) : '—'}</b><div className="muted small">{t ? clock(r.createdAt) : ''}</div></td>
                 <td><b>{r.customerName || 'Guest'}</b></td>
                 <td className="advt-ph">{r.customerPhone || '—'}</td>
-                <td className="advt-due"><b>{inr(r.total)}</b><small className="ok">Paid {inr(r.status === 'completed' ? r.total : r.deposit)}</small>{r.status === 'cancelled' ? <small className="bad">Hand back {inr(r.deposit)}</small> : r.status !== 'completed' && <small className="bad">Balance {inr(r.balance)}</small>}</td>
+                <td className="advt-due"><b>{money(r.total)}</b><small className="ok">Paid {money(r.status === 'completed' ? r.total : r.deposit)}</small>{r.status === 'cancelled' ? <small className="bad">Hand back {money(r.deposit)}</small> : r.status !== 'completed' && <small className="bad">Balance {money(r.balance)}</small>}</td>
                 <td>{open ? <input type="date" className={`advt-date ${late ? 'late' : ''}`} value={r.deliveryDate || ''} aria-label={`Delivery date for ${r.code}`} onChange={e => setDue(r, e.target.value)} /> : <span className="muted">{r.deliveryDate ? longDate(r.deliveryDate) : '—'}</span>}</td>
                 <td className="r"><div className="advt-st">
                   {open ? <select className={`advt-pill ${r.status}`} value={r.status} aria-label={`Status of ${r.code}`} onChange={e => e.target.value === 'cancelled' ? cancelAdv(r) : setAdvStatus(r, e.target.value)}><option value="pending">Pending</option><option value="ready">Ready</option>{manager && <option value="cancelled">Cancel order</option>}</select>

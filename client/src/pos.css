@@ -1671,3 +1671,19 @@ div.dpos .cp2-ic { width: 34px; height: 34px; display: grid; place-items: center
 html body div.dpos .cp2-sw input.cp-toggle { width: 45px !important; min-width: 45px !important; height: 25px !important; flex: none !important; margin: 0 !important; display: inline-block !important }
 html body div.dpos .advt td:nth-child(2), html body div.dpos .advt .advt-due small, html body div.dpos .advt td:nth-child(2) b { white-space: nowrap }
 html body div.dpos .advt .advt-due { white-space: nowrap }
+/* page controls in the title row (Coupons Refresh, Advance Orders period + export) */
+html body div.dpos .dpos-head.dpos-titlebar { align-items: center !important; justify-content: space-between; gap: 14px; flex-wrap: wrap }
+html body div.dpos .dpos-titlebar > .tslot { margin-left: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
+html body div.dpos .dpos-titlebar .advh { margin: 0 !important; flex-wrap: wrap; justify-content: flex-end }
+html body div.dpos .dpos-titlebar .advh-per { margin-right: 0 !important }
+@media (max-width: 640px) { html body div.dpos .dpos-titlebar > .tslot { width: 100%; margin-left: 0 } html body div.dpos .dpos-titlebar .advh { width: 100% } }
+html body div.dpos .dpos-titlebar .advh-pills button { padding: 0 9px; font-size: 10px }
+html body div.dpos .dpos-titlebar .advh-dates { padding: 4px 10px; gap: 6px }
+html body div.dpos .dpos-titlebar .advh-dates input { width: 112px; font-size: 11.5px }
+html body div.dpos .dpos-titlebar .advh .dpos-btn { height: 38px; padding: 0 14px }
+html body div.dpos .advt .dpos-tw { overflow-x: auto }
+html body div.dpos .advt :is(th, td) { padding-left: 12px !important; padding-right: 12px !important }
+html body div.dpos .advt .advt-date { width: 128px; padding: 0 8px }
+html body div.dpos .advt .dpos-rowact { gap: 4px !important }
+html body div.dpos .advt .dpos-rowact .ra { width: 30px !important; height: 30px !important; min-width: 30px !important }
+html body div.dpos .dpos-titlebar .advh-dates input { width: 134px !important }

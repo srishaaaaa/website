@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { installInstantSelect } from '../lib/instantSelect';
 import { Link, NavLink, Navigate, useLocation } from 'react-router-dom';
 import { useStaffAccess } from '../lib/staffAccess';
@@ -53,6 +54,13 @@ const ICONS = {
   save: <><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6" /></>,
 };
 export const Icon = ({ n, size = 18 }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[n]}</svg>;
+
+// Controls a page shows on the right of its title row (e.g. Refresh, period + Export).
+export function TitleActions({ children }) {
+  const [el, setEl] = useState(null);
+  useEffect(() => { setEl(document.querySelector('.dpos-titlebar')) }, []);
+  return el ? createPortal(<div className="dpos-head-r tslot">{children}</div>, el) : null;
+}
 
 // [path, label, icon, managerOnly]
 export const NAV = [

@@ -3,7 +3,7 @@ import { api } from '../lib/api';
 import { inr } from '../lib/format';
 import { waLink } from '../lib/contact';
 import { shortMessage } from '../lib/waMessage';
-import { Icon } from '../components/AdminShell';
+import { Icon, TitleActions } from '../components/AdminShell';
 import Modal from '../components/Modal';
 
 const toPaise = s => { const n = Math.round(parseFloat(String(s || '').replace(/,/g, '')) * 100); return Number.isFinite(n) && n > 0 ? n : 0 };
@@ -110,7 +110,7 @@ export default function PosCoupons({ shop }) {
   const shown = useMemo(() => all.filter(c => (filter === 'all' || (filter === 'everyone' && !c.sentOnly) || (filter === 'sent' && c.sentOnly)) && (!q.trim() || c.code.toLowerCase().includes(q.trim().toLowerCase()))), [all, filter, q]);
   return (
     <div className="cp2">
-      <div className="cp2-top"><button type="button" className="cp2-ref" onClick={load}><Icon n="refresh" size={15} /> REFRESH</button></div>
+      <TitleActions><button type="button" className="cp2-ref" onClick={load}><Icon n="refresh" size={15} /> REFRESH</button></TitleActions>
       <div className="cp2-kpis">
         <div className="cp2-k"><div><span>TOTAL COUPONS</span><b>{list ? list.length : '…'}</b><small>Configured promotional codes</small></div><i className="gold"><Icon n="tag" size={18} /></i></div>
         <div className="cp2-k"><div><span>ACTIVE COUPONS</span><b className="g">{list ? active : '…'}</b><small>Live &amp; ready at POS checkout</small></div><i className="green"><Icon n="check" size={18} /></i></div>
@@ -124,8 +124,8 @@ export default function PosCoupons({ shop }) {
           <label className="cp2-l">COUPON CODE *
             <span className="cp2-code"><input required value={f.code} maxLength={40} onChange={e => setF({ ...f, code: e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, '') })} placeholder="E.G. SUMMER20" /><button type="button" onClick={() => setF({ ...f, code: generate() })}>GENERATE</button></span></label>
           <div className="cp2-g2">
-            <label className="cp2-l"><span className="cp2-lt">DISCOUNT {f.type === 'percent' ? '%' : '(₹)'} *<span className="cp2-type" role="radiogroup" aria-label="Discount type">{[['percent', '%'], ['fixed', '₹']].map(([v, l]) => <button key={v} type="button" role="radio" aria-checked={f.type === v} className={f.type === v ? 'on' : ''} onClick={() => setF({ ...f, type: v })}>{l}</button>)}</span></span>
-              <input required inputMode="decimal" value={f.value} onChange={e => setF({ ...f, value: e.target.value })} placeholder={f.type === 'percent' ? 'e.g. 15' : 'e.g. 500'} /></label>
+            <label className="cp2-l">DISCOUNT % *
+              <input required inputMode="decimal" value={f.value} onChange={e => setF({ ...f, value: e.target.value })} placeholder="e.g. 15" /></label>
             <label className="cp2-l">MIN ORDER (₹)<input inputMode="decimal" value={f.min} onChange={e => setF({ ...f, min: e.target.value })} placeholder="e.g. 1000" /></label>
             <label className="cp2-l">EXPIRY DATE<input type="date" value={f.expires} onChange={e => setF({ ...f, expires: e.target.value })} /></label>
             <label className="cp2-l">USAGE LIMIT<input inputMode="numeric" value={f.limit} onChange={e => setF({ ...f, limit: e.target.value.replace(/\D/g, '') })} placeholder="e.g. 50" /></label>
