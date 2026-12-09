@@ -2152,3 +2152,8 @@ html body div.dpos .cp2-card input:not([type=checkbox]), html body div.dpos .cp2
 html body div.dpos .cp2-card input:not([type=checkbox]), html body div.dpos .cp2-card select, html body div.dpos .cp2-search, html body div.dpos .cp2-code, html body div.dpos .cp2-sw, html body div.dpos .cp2-list > li, html body div.dpos .cp2-filt button:not(.on) { border: 1px solid #cdc4d4 !important }
 html body div.dpos .cp2-card .cp2-search input:not([type=checkbox]), html body div.dpos .cp2-card .cp2-code input:not([type=checkbox]) { border: 0 !important }
 html body div.dpos .cp2-card input::placeholder, html body div.dpos input::placeholder { color: #7d7585; opacity: 1 }
+/* Switches: no outline or peach glow, just grey (off) and purple (on) */
+html body div.dpos input.cp-toggle, html body div.dpos input.cp-toggle:focus, html body div.dpos input.cp-toggle:focus-visible, html body div.dpos input[role=switch], html body div.dpos input[role=switch]:focus { border: 0 !important; outline: 0 !important; box-shadow: none !important }
+html body div.dpos input.cp-toggle:not(:checked) { background-color: #d6d1dc !important }
+html body div.dpos input.cp-toggle:checked { background-color: #5a1560 !important }
+html body div.dpos input.cp-toggle:focus-visible { box-shadow: 0 0 0 3px rgba(90, 21, 96, .2) !important }
