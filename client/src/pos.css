@@ -1982,3 +1982,4 @@ html body div.dpos .inv-filters input[type=search], html body div.dpos .inv-filt
 html body div.dpos .inv-filters label:has(input[type=search]) input { width: 100% !important }
 /* one accent bar only */
 html body div.dpos .dpos-titlebar > div:first-child { border-left: 0 !important; padding-left: 0 !important }
+html body div.dpos .dpos-lines .dpos-line select:disabled { opacity: .5; background: #f6f4f1; cursor: not-allowed }
