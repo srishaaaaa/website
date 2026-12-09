@@ -2145,3 +2145,10 @@ html body div.dpos .cp2-code { box-shadow: none; overflow: visible }
 html body div.dpos .cp2-card .cp2-search input:not([type=checkbox]), html body div.dpos .cp2-card .cp2-code input:not([type=checkbox]) { border: 0 !important; box-shadow: none !important; background: transparent !important; height: 36px !important; padding: 0 !important }
 html body div.dpos .cp2-card .cp2-code { padding: 0 6px 0 14px !important }
 html body div.dpos .cp2-card .cp2-search input:not([type=checkbox]) { padding-left: 30px !important }
+
+/* One box colour for every admin panel: fields, selects, search bars and option boxes share the same border and white fill */
+html body div.dpos input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]), html body div.dpos select, html body div.dpos textarea,
+html body div.dpos .cp2-card input:not([type=checkbox]), html body div.dpos .cp2-card select, html body div.dpos .cp2-search, html body div.dpos .cp2-code, html body div.dpos .cp2-sw, html body div.dpos .cp2-list > li, html body div.dpos .cp2-filt button:not(.on) { border: 1px solid #cdc4d4; background-color: #fff }
+html body div.dpos .cp2-card input:not([type=checkbox]), html body div.dpos .cp2-card select, html body div.dpos .cp2-search, html body div.dpos .cp2-code, html body div.dpos .cp2-sw, html body div.dpos .cp2-list > li, html body div.dpos .cp2-filt button:not(.on) { border: 1px solid #cdc4d4 !important }
+html body div.dpos .cp2-card .cp2-search input:not([type=checkbox]), html body div.dpos .cp2-card .cp2-code input:not([type=checkbox]) { border: 0 !important }
+html body div.dpos .cp2-card input::placeholder, html body div.dpos input::placeholder { color: #7d7585; opacity: 1 }
