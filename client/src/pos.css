@@ -1776,3 +1776,33 @@ div.dpos .dpos-btn, div.dpos button.bp-hb, div.dpos .dpos-cta { font-family: inh
 div.dpos table th { font-size: 11px !important; font-weight: 800 !important; letter-spacing: .1em !important }
 div.dpos table td { font-size: 13px; font-weight: 600 }
 div.dpos .dpos-card { border: 1px solid rgba(0, 0, 0, .1) !important; border-radius: 14px !important; box-shadow: 0 1px 3px rgba(0, 0, 0, .05) !important }
+
+/* ===== One look for every row action and status chip on every admin page ===== */
+html body div.dpos .ra, html body div.dpos .mse-ib, html body div.dpos .mso-ib, html body div.dpos .dpos-trash, html body div.dpos .dlv2-del, html body div.dpos .bp-trash {
+  width: 32px !important; height: 32px !important; min-width: 32px !important; min-height: 32px !important; padding: 0 !important; display: inline-grid !important; place-items: center; flex: none;
+  border: 0 !important; border-radius: 9px !important; background: #f1ebf3; color: #5a1560; cursor: pointer; text-decoration: none; transition: transform .12s, filter .12s }
+html body div.dpos .ra svg, html body div.dpos .mse-ib svg, html body div.dpos .mso-ib svg, html body div.dpos .dpos-trash svg, html body div.dpos .dlv2-del svg, html body div.dpos .bp-trash svg { width: 16px !important; height: 16px !important }
+html body div.dpos .ra:hover:not(:disabled), html body div.dpos .mse-ib:hover:not(:disabled), html body div.dpos .mso-ib:hover:not(:disabled), html body div.dpos .dpos-trash:hover, html body div.dpos .dlv2-del:hover, html body div.dpos .bp-trash:hover { transform: translateY(-1px); filter: brightness(.96) }
+/* colours by meaning */
+html body div.dpos .ra.wa { background: #e3f6ea !important; color: #1fa855 !important }
+html body div.dpos .ra.doc, html body div.dpos .ra.del, html body div.dpos .mse-ib.del, html body div.dpos .mso-ib.del, html body div.dpos .dpos-trash, html body div.dpos .dlv2-del, html body div.dpos .bp-trash { background: #fde8ea !important; color: #e0313f !important }
+html body div.dpos .ra.eye, html body div.dpos .mse-ib.eye, html body div.dpos .ra.print, html body div.dpos .mse-ib.print { background: #eeeef0 !important; color: #1c1a1f !important }
+html body div.dpos .ra.ret, html body div.dpos .ra.edit, html body div.dpos .mso-ib:not(.del) { background: #f1ebf3 !important; color: #5a1560 !important }
+html body div.dpos .ra.pay { background: #fff3dc !important; color: #b4690e !important }
+html body div.dpos .mse-ib.chev { background: #eeeef0 !important; color: #1c1a1f !important }
+html body div.dpos .ra:disabled, html body div.dpos .mse-ib:disabled { opacity: .35; cursor: not-allowed }
+html body div.dpos .dpos-rowact, html body div.dpos .mse-acts { gap: 6px !important; flex-wrap: nowrap !important }
+/* status chips: same bold uppercase pill everywhere */
+html body div.dpos .dpos-pill, html body div.dpos .mse-st, html body div.dpos .sd-pill, html body div.dpos .usr-status, html body div.dpos .adv-st { height: auto !important; padding: 5px 12px !important; border-radius: 999px !important; font-family: inherit !important; font-size: 10px !important; font-weight: 800 !important; letter-spacing: .08em !important; text-transform: uppercase !important; line-height: 1.2; white-space: nowrap }
+html body div.dpos .mse-st.amber { background: #fff3dc !important; color: #b4690e !important; border: 1px solid #f6d99a !important }
+html body div.dpos .mse-st.green { background: #e3f6ea !important; color: #17803f !important; border: 1px solid #b8e6c9 !important }
+html body div.dpos .mse-st.red { background: #fde8ea !important; color: #c0262d !important; border: 1px solid #f6c1c6 !important }
+html body div.dpos .dpos-pill.ok { background: #e3f6ea !important; color: #17803f !important }
+html body div.dpos .dpos-pill.bad { background: #fde8ea !important; color: #c0262d !important }
+/* active sidebar item: soft light purple instead of dark plum */
+html body div.dpos > .dpos-side .dpos-nav.on { background: #ece0ef !important; color: #330533 !important; box-shadow: none !important }
+html body div.dpos > .dpos-side .dpos-nav.on svg { color: #5a1560 }
+html body div.dpos > .dpos-side .dpos-nav:hover:not(.on) { background: #f6f1f7 !important }
+html body div.dpos .dpos-export { height: 34px !important; padding: 0 16px !important; font-size: 10.5px !important; letter-spacing: .12em !important; background: #fff !important; color: #330533 !important; border: 1.5px solid #5a1560 !important; box-shadow: none !important }
+html body div.dpos .dpos-export svg { color: #5a1560 !important; width: 15px !important; height: 15px !important }
+html body div.dpos .dpos-export:hover:not(:disabled) { background: #f6f1f7 !important }
