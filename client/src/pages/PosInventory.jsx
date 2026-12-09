@@ -33,7 +33,7 @@ function StockModal({ product, variantId, onClose, onDone }) {
   };
   return (
     <Modal title="Adjust Inventory Stock" sub="Restock, return, deduct loss, or reconcile count" onClose={onClose}
-      footer={<><button className="dpos-btn ghost" onClick={onClose}>Cancel</button><button className="dpos-btn" disabled={bad || busy} onClick={submit}>{busy ? 'Saving…' : `Update (${type === 'reconcile' ? n : (type === 'loss' ? '−' : '+') + n})`}</button></>}>
+      footer={<><button className="dpos-btn ghost" onClick={onClose}>Cancel</button><button className="dpos-btn" disabled={bad || busy} onClick={submit}>{busy ? 'Saving…' : <><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m8 12.5 2.8 2.8L16 9.5" /></svg>{` Update (${type === 'reconcile' ? n : (type === 'loss' ? '−' : '+') + n})`}</>}</button></>}>
       <div style={{ display: 'grid', gap: 14 }}>
         <div className="dpos-box" style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'center' }}>
           <div><span className="muted small" style={{ letterSpacing: '.12em', fontWeight: 800 }}>TARGET ITEM</span><div style={{ fontWeight: 800, fontSize: 17 }}>{product.name}</div>
