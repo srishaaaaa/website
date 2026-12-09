@@ -167,6 +167,9 @@ test('a piece from a paid order can still be reviewed after its product was dele
   const co = await buyer('POST', '/checkout', { email: 'gone@test.dev', address });
   await buyer('POST', '/payments/verify', { razorpay_order_id: co.body.providerOrderId, razorpay_payment_id: 'pay_g', razorpay_signature: crypto.createHmac('sha256', SECRET).update(`${co.body.providerOrderId}|pay_g`).digest('hex') });
   // the product is deleted from the shop: the order line keeps only its snapshot
+  const snap = (await db.query("SELECT variant_snapshot->>'image' AS image FROM order_items WHERE order_id = (SELECT id FROM orders WHERE order_number = $1)", [co.body.orderNumber])).rows[0];
+  assert.ok('image' in (await db.query("SELECT variant_snapshot FROM order_items WHERE order_id = (SELECT id FROM orders WHERE order_number = $1)", [co.body.orderNumber])).rows[0].variant_snapshot, 'the order line keeps the piece photo');
+  await db.query("UPDATE order_items SET variant_snapshot = variant_snapshot || '{\"image\": \"/images/kept.jpg\"}'::jsonb WHERE order_id = (SELECT id FROM orders WHERE order_number = $1)", [co.body.orderNumber]);
   await db.query("UPDATE order_items SET product_id = NULL, variant_id = NULL WHERE order_id = (SELECT id FROM orders WHERE order_number = $1)", [co.body.orderNumber]);
   const el = (await buyer('GET', '/reviews/eligible')).body;
   assert.equal(el.length, 1); assert.match(el[0].slug, /^item:\d+$/);
@@ -180,6 +183,7 @@ test('a piece from a paid order can still be reviewed after its product was dele
   await staff('PATCH', `/admin/reviews/${pending.id}`, { status: 'published' });
   const shown = (await client()('GET', '/reviews')).body.items.find(i => i.body === 'Loved it, sad it is gone.');
   assert.ok(shown && shown.product_name && shown.product_slug === null);
+  assert.equal(shown.product_image, '/images/kept.jpg', 'the photo kept from the order shows on the review');
   await db.query("DELETE FROM product_reviews WHERE user_id = (SELECT id FROM profiles WHERE email = 'gone@test.dev')");
 });
 

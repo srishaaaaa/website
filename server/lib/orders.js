@@ -33,7 +33,7 @@ export async function createPendingOrder({ db, cfg }, { cartId, user, email, add
       const r = await t.query('UPDATE product_variants SET stock_quantity = stock_quantity - $1 WHERE id = $2 AND stock_quantity >= $1 RETURNING id', [l.qty, l.variantId]);
       if (!r.rows.length) throw new HttpError(409, `Stock changed for ${l.name} (${l.size}). Please review your bag.`, 'stock_changed');
       await t.query(`INSERT INTO order_items (order_id, product_id, variant_id, product_name_snapshot, sku_snapshot, variant_snapshot, unit_price, quantity, line_total)
-                     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`, [order.id, l.productId, l.variantId, l.name, l.sku, JSON.stringify({ size: l.size, color: l.color }), l.price, l.qty, l.price * l.qty]);
+                     VALUES ($1,$2,$3,$4,$5,$6::jsonb || jsonb_build_object('image', (SELECT image_url FROM product_images WHERE product_id = $2 ORDER BY display_order, id LIMIT 1)),$7,$8,$9)`, [order.id, l.productId, l.variantId, l.name, l.sku, JSON.stringify({ size: l.size, color: l.color }), l.price, l.qty, l.price * l.qty]);
       await t.query('INSERT INTO inventory_movements (variant_id, quantity_change, reason, reference_id) VALUES ($1,$2,$3,$4)', [l.variantId, -l.qty, 'order_reserved', number]);
     }
     return order;

@@ -12,6 +12,8 @@ export const sweepMedia = (db, grace = false) => db.query(`
     AND NOT EXISTS (SELECT 1 FROM product_images i WHERE i.image_url = '/api/media/' || m.id)
     AND NOT EXISTS (SELECT 1 FROM categories c WHERE c.image_url = '/api/media/' || m.id)
     AND NOT EXISTS (SELECT 1 FROM collections c WHERE c.hero_image = '/api/media/' || m.id)
+    AND NOT EXISTS (SELECT 1 FROM order_items oi WHERE oi.variant_snapshot->>'image' = '/api/media/' || m.id)
+    AND NOT EXISTS (SELECT 1 FROM product_reviews rv WHERE rv.product_image = '/api/media/' || m.id)
     AND NOT EXISTS (SELECT 1 FROM store_settings s WHERE s.value::text LIKE '%/api/media/' || m.id || '"%')`, [grace]);
 
 // Admin tools for demo data and product removal. Every deletion is a real, audited action done by staff.

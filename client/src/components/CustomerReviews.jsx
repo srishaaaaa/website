@@ -51,8 +51,8 @@ export function ReviewModal() {
               <form onSubmit={submit} aria-describedby={err ? 'rvm-err' : undefined}>
                 <label className="field"><span>Piece</span><select value={f.slug} onChange={e => setF({ ...f, slug: e.target.value })}>{eligible.map(p => <option key={p.slug} value={p.slug}>{p.name}</option>)}</select></label>
                 <fieldset className="rate"><legend className="eyebrow">Rating</legend>
-                  <div role="radiogroup" aria-label="Rating">{[1, 2, 3, 4, 5].map(n => <button type="button" key={n} role="radio" aria-checked={f.rating === n} aria-label={`${n} star${n > 1 ? 's' : ''}`} className={f.rating >= n ? 'on' : ''} onClick={() => setF({ ...f, rating: n })}>★</button>)}</div></fieldset>
-                <label className="field"><span>Your review</span><textarea rows="4" minLength="10" maxLength="600" required value={f.body} onChange={e => setF({ ...f, body: e.target.value })} /></label>
+                  <div role="radiogroup" aria-label="Rating">{[1, 2, 3, 4, 5].map(n => <button type="button" key={n} role="radio" aria-checked={f.rating === n} aria-label={`${n} star${n > 1 ? 's' : ''}`} className={f.rating >= n ? 'on' : ''} onClick={() => setF({ ...f, rating: n })}>★</button>)}</div><span className="rate-t" aria-live="polite">{['', 'Poor', 'Fair', 'Good', 'Very good', 'Loved it'][f.rating]}</span></fieldset>
+                <label className="field"><span>Your review</span><textarea rows="4" minLength="10" maxLength="600" required value={f.body} onChange={e => setF({ ...f, body: e.target.value })} placeholder="What did you love about it? Fit, fabric, finish…" /><small className="rvm-count">{f.body.length} / 600</small></label>
                 {err && <p role="alert" id="rvm-err" className="err">{err}</p>}
                 <div className="rvm-actions"><button className="btn solid" disabled={busy}>{busy ? 'SENDING…' : 'SUBMIT REVIEW'}</button><button type="button" className="btn ghost" onClick={close}>CANCEL</button></div>
               </form>
