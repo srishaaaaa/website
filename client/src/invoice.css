@@ -186,3 +186,36 @@ html:has(.inv-page), html:has(.inv-page) body { background: #f6f6f7 }
 .inv-th .inv-tr.sub { padding-left: 10px !important; opacity: 1 !important; font-size: .9em }
 .inv-th .inv-tr.sub > span:first-child { max-width: 75% }
 .inv-th .inv-tr.b { margin-top: 5px }
+
+/* Print settings header in the brand purple */
+.inv-ps-head { background: linear-gradient(135deg, #4a1550 0%, #330533 100%) !important; color: #fff !important }
+.inv-ps-head b, .inv-ps-head svg { color: #fff !important }
+
+/* A4 / sheet invoice: every light-grey piece of text is dark enough to read and to print */
+.inv-doc, .inv-doc * { -webkit-font-smoothing: antialiased }
+.inv-doc .muted, .inv-doc small, .inv-doc .mono, .inv-doc [class*="muted"], .inv-doc .inv-m, .inv-doc td, .inv-doc th, .inv-doc dt, .inv-doc dd, .inv-doc span, .inv-doc p, .inv-doc em { color: #1a1420 !important; opacity: 1 !important }
+.inv-doc small, .inv-doc .muted { font-weight: 500 }
+.inv-doc th, .inv-doc dt { font-weight: 800 !important; color: #0e0a12 !important }
+.inv-doc b, .inv-doc strong { color: #0e0a12 !important }
+.inv-doc h1 { color: #330533 !important }
+.inv-doc .inv-total, .inv-doc .inv-total * { color: #330533 !important }
+.inv-doc hr, .inv-doc table, .inv-doc td, .inv-doc th { border-color: #8a8290 !important }
+
+/* ===== Darker ink: bolder strokes and true black on every printed bill ===== */
+.inv-th, .inv-th * { color: #000 !important; opacity: 1 !important; font-weight: 700 !important; -webkit-text-stroke: .3px #000; text-shadow: 0 0 0 #000 }
+.inv-th h1 { font-weight: 900 !important; -webkit-text-stroke: .5px #000 }
+.inv-th hr { border-color: #000 !important }
+.inv-th .inv-tr.sub, .inv-th .inv-tr.sub * { font-weight: 600 !important }
+.inv-doc, .inv-doc * { -webkit-text-stroke: .12px currentColor }
+.inv-doc .muted, .inv-doc small, .inv-doc .mono, .inv-doc td, .inv-doc span, .inv-doc p, .inv-doc em, .inv-doc dd { color: #0a070d !important; font-weight: 600 !important }
+.inv-doc th, .inv-doc dt, .inv-doc b, .inv-doc strong { color: #000 !important; font-weight: 800 !important }
+.inv-doc .mono { font-weight: 700 !important }
+@media print {
+  .inv-th, .inv-th * { color: #000 !important; font-weight: 700 !important; -webkit-text-stroke: .35px #000; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  .inv-doc, .inv-doc * { -webkit-text-stroke: .2px currentColor; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  .inv-doc .muted, .inv-doc small, .inv-doc td, .inv-doc span, .inv-doc p, .inv-doc .mono { color: #000 !important; font-weight: 700 !important }
+  .inv-doc h1, .inv-doc .inv-total, .inv-doc .inv-total * { color: #330533 !important }
+}
+
+/* the staff toolbar (Return to POS, WhatsApp, Copy link, Return items, Void, Print) is not shown on the invoice or thermal view */
+.inv-bar { display: none !important }

@@ -2063,3 +2063,6 @@ div.dpos .cust-sugg button { width: 100%; display: grid; gap: 2px; text-align: l
 div.dpos .cust-sugg button:hover, div.dpos .cust-sugg button:focus { background: #f6f1f7 }
 div.dpos .cust-sugg b { font-size: 13px; font-weight: 700; color: #17131a; text-transform: none; letter-spacing: 0 }
 div.dpos .cust-sugg span { font-size: 12px; font-weight: 500; color: #6b6b73; text-transform: none; letter-spacing: 0 }
+/* titles on dark headers are always white */
+html body div.dpos-modal .dn-head h2, html body .dn-head h2, html body div.dpos .dn-head h2, html body .dpos-mhead b, html body .dpos-mhead h2, html body .dpos-mhead small { color: #fff !important }
+html body .dn-head .dn-tag { color: #fff }
