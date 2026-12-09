@@ -1834,3 +1834,12 @@ div.dpos .dpos-filterbar .ol-inline select { height: 34px !important; min-height
 div.dpos .dpos-filterbar .of-count { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #6b6b73; background: #f4f0f6; border-radius: 999px; padding: 6px 12px; white-space: nowrap }
 div.dpos .dpos-filterbar { flex-wrap: wrap !important; overflow: visible !important; row-gap: 8px }
 div.dpos .dpos-filterbar > .dpos-pg { max-width: 100% !important }
+/* sidebar panel in light purple */
+html body div.dpos > .dpos-side { background: #f1e9f5 !important; box-shadow: 1px 0 0 #dccbe3 !important }
+html body div.dpos > .dpos-side .dpos-brand { border-bottom-color: #dccbe3 !important }
+html body div.dpos > .dpos-side .dpos-nav.on { box-shadow: inset 0 0 0 1px #d5c0de, 0 2px 8px rgba(51, 5, 51, .08) !important }
+html body div.dpos > .dpos-side .dpos-nav:hover:not(.on) { background: #e8dcee !important }
+html body div.dpos > .dpos-side .dpos-side-x { background: #e8dcee !important }
+html body div.dpos > .dpos-side .dpos-sfoot { background: #f1e9f5 !important; border-top-color: #dccbe3 !important }
+html body div.dpos > .dpos-side .dpos-logout, html body div.dpos > .dpos-side .dpos-access { background: #fff !important; border-color: #dccbe3 !important }
+html body div.dpos > .dpos-side .dpos-grp { color: #8a7a93 !important }
