@@ -1810,3 +1810,8 @@ html body div.dpos .dpos-export:hover:not(:disabled) { background: #f6f1f7 !impo
 html body div.dpos > .dpos-side .dpos-nav.on { background: #fff8ea !important; color: #330533 !important; box-shadow: inset 0 0 0 1px #f3dfae !important }
 html body div.dpos > .dpos-side .dpos-nav.on svg { color: #b4690e }
 html body div.dpos > .dpos-side .dpos-nav:hover:not(.on) { background: #fffaf0 !important }
+/* Billing: when the summary on the right grows (a product is added) the left cards must not stretch into blank space */
+html body div.dpos .dpos-bill { align-items: start !important }
+html body div.dpos .dpos-bill > .dpos-col { align-self: start !important; align-content: start !important; grid-auto-rows: max-content !important; height: auto !important }
+html body div.dpos .dpos-bill > .dpos-col > section { height: auto !important; min-height: 0 !important; align-self: start }
+html body div.dpos .bp-hb { white-space: nowrap !important; flex: none }
