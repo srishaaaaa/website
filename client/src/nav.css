@@ -864,3 +864,8 @@ html:has(.auth2) { background: #f3e9dd }
   .account .acc-panel .acc-form .btn.dark { justify-self: start; margin-top: 6px; min-width: 220px; height: 50px; border-radius: 999px; border: 1px solid #c6a052; background: linear-gradient(135deg, #4a1550, #330533); color: #f3e3c8; letter-spacing: .24em; font-weight: 700; box-shadow: 0 8px 20px rgba(51, 5, 51, .25) }
   .account .acc-panel .acc-form .btn.dark:hover { background: linear-gradient(135deg, #5a1560, #3d0a3d); box-shadow: 0 10px 24px rgba(51, 5, 51, .32) }
 }
+/* Account: headings and notes inside a form span the whole row, so the password fields sit in one tidy row */
+@media (min-width: 760px) {
+  .account .acc-panel form.acc-form:not(.acc-card) > h3, .account .acc-panel form.acc-form:not(.acc-card) > p { grid-column: 1 / -1; margin: 0 }
+  .account .acc-panel form.acc-form:not(.acc-card) > h3 { padding-bottom: 6px }
+}
