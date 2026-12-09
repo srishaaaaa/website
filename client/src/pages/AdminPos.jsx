@@ -117,7 +117,7 @@ function Billing({ channel, shop, onSale, onAdvance }) {
   const { toast } = useApp();
   const ws = channel === 'wholesale';
   const [q, setQ] = useState(''); const [results, setResults] = useState(null); const [searching, setSearching] = useState(false);
-  const [topSlot, setTopSlot] = useState(null); useEffect(() => setTopSlot(document.getElementById('dpos-top-slot')), []);
+  const [topSlot, setTopSlot] = useState(null); useEffect(() => setTopSlot(document.querySelector('.dpos-titlebar')), []);
   const [lines, setLines] = useState(() => [blankCustom()]); // always one empty row ready to type in
   const [measureFor, setMeasureFor] = useState(null); // key of the service line whose Measurements window is open
   const [wsItems, setWsItems] = useState([]);
@@ -276,7 +276,7 @@ function Billing({ channel, shop, onSale, onAdvance }) {
     </div>));
 
   const srcSwitch = !ws && topSlot && createPortal(
-    <div className="bp-src" role="group" aria-label="Order source">{[['offline', 'OFFLINE (POS)'], ['online', 'ONLINE ORDER']].map(([v, l]) => <button key={v} type="button" className={source === v ? 'on' : ''} aria-pressed={source === v} onClick={() => setSource(v)}><i aria-hidden="true" />{l}</button>)}</div>, topSlot);
+    <div className="dpos-head-r tslot">    <div className="bp-src" role="group" aria-label="Order source">{[['offline', 'OFFLINE (POS)'], ['online', 'ONLINE ORDER']].map(([v, l]) => <button key={v} type="button" className={source === v ? 'on' : ''} aria-pressed={source === v} onClick={() => setSource(v)}><i aria-hidden="true" />{l}</button>)}</div></div>, topSlot);
   return (
     <div className="bpw">
       {srcSwitch}
@@ -711,8 +711,6 @@ function Settings({ onSaved }) {
       <form onSubmit={save} className="pset-grid">
         <div className="pset-col">
           <StockAlertsCard />
-        </div>
-        <div className="pset-col">
           <section className="dpos-card"><h2><Icon n="shop" />Shop profile</h2>
             <p className="sub" style={{ marginBottom: 10 }}>Printed on POS bills. Leave a box empty to use your website’s store details.</p>
             <div className="dpos-grid">{f('ownerName', 'Shop owner name')}{f('shopName', 'Shop name')}</div>
@@ -726,7 +724,7 @@ function Settings({ onSaved }) {
             <LogoCard />
           </section>
         </div>
-        <div className="pset-wide">
+        <div className="pset-col">
         <section className="dpos-card"><h2><Icon n="doc" />GST &amp; invoice number</h2>
           <p className="sub" style={{ marginBottom: 12 }}>Your GSTIN is in Shop profile above. Turn it on per bill type here. Amounts are unchanged.</p>
           <div className="dpos-grid" style={{ marginTop: 12 }}>

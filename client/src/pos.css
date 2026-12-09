@@ -1913,3 +1913,60 @@ html body div.dpos .dpos-bill > .dpos-col > section { width: 100% !important; ma
 html body div.dpos .bp-items .dpos-lines, html body div.dpos .bp-items .dpos-lh, html body div.dpos .bp-items .dpos-line { width: 100% !important }
 html body div.dpos .bp-items .dpos-head { flex-wrap: wrap !important; gap: 10px !important }
 html body div.dpos .dpos-lines .dpos-line .ln-cols > input { min-width: 0 }
+/* Taxonomy: search sits beside Add category in the title row; section headings and cards line up */
+div.dpos .tx-search { width: 320px; height: 40px; border-radius: 999px !important; padding: 0 16px }
+div.dpos .dpos-tx { gap: 18px !important; margin-top: 4px }
+div.dpos .dpos-tx h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 10px !important; font-size: 16px !important }
+div.dpos .dpos-txc { padding: 14px 18px !important }
+
+/* ===== Every admin page: the same heading block and section headings ===== */
+html body div.dpos .dpos-titlebar { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 16px !important; min-height: 64px; padding: 6px 0 12px !important; margin: 0 0 14px !important; border-bottom: 1px solid #e3e0da }
+html body div.dpos .dpos-titlebar > div:first-child { border-left: 4px solid #5a1560; padding-left: 14px; display: grid; gap: 3px; align-content: center }
+html body div.dpos .dpos-titlebar h1 { margin: 0 !important; font-size: 28px !important; line-height: 1.15 !important; font-weight: 900 !important; letter-spacing: -.01em !important; color: #111 }
+html body div.dpos .dpos-titlebar .sub { margin: 0 !important; font-size: 13px !important; font-weight: 500 !important; line-height: 1.35 !important; color: #4b4b52 !important }
+html body div.dpos .dpos-titlebar .dpos-head-r, html body div.dpos .dpos-titlebar .tslot { display: flex !important; align-items: center !important; gap: 10px !important; flex-wrap: wrap; justify-content: flex-end }
+/* section headings inside pages */
+html body div.dpos .dpos-main h2, html body div.dpos .dpos-main .adm-h2 { display: flex; align-items: center; gap: 10px; font-size: 16px !important; font-weight: 800 !important; letter-spacing: 0 !important; line-height: 1.25; color: #111 }
+html body div.dpos .dpos-main h2 small, html body div.dpos .dpos-main h2 span.muted { font-size: 12px; font-weight: 500; color: #6b6b73 }
+html body div.dpos .dpos-main h3 { font-size: 14px !important; font-weight: 800 !important }
+
+/* ===== No empty gaps: one tight vertical rhythm on every admin page ===== */
+html body div.dpos .dpos-main { gap: 10px !important; align-content: start }
+html body div.dpos .dpos-top { margin: 0 !important; padding: 0 0 6px !important; min-height: 0 !important }
+html body div.dpos .dpos-titlebar { min-height: 0 !important; padding: 0 0 8px !important; margin: 0 !important }
+html body div.dpos .dpos-main > .an-all, html body div.dpos .an-tabrow { margin: 0 !important }
+html body div.dpos .dpos-bar-tools, html body div.dpos .dpos-filterbar { margin: 0 !important }
+html body div.dpos .adm { gap: 10px !important; padding-top: 0 !important; margin-top: 0 !important }
+html body div.dpos .adm > p, html body div.dpos .adm-help, html body div.dpos .bd-top { margin: 0 !important }
+html body div.dpos .dpos-k4, html body div.dpos .dpos-k6, html body div.dpos .dpos-kpis, html body div.dpos .advk { margin: 0 !important; gap: 10px !important }
+html body div.dpos .dpos-foot { margin-top: 12px !important }
+html body div.dpos .dpos-sticky { top: 8px }
+/* Settings: cards never split across the two columns */
+div.dpos .pset-grid > *, div.dpos .pset-grid > section, div.dpos .pset-grid .dpos-card { break-inside: avoid; page-break-inside: avoid; -webkit-column-break-inside: avoid }
+/* Settings: two real columns (no card is ever cut across them) */
+html body div.dpos .pset-grid { display: grid !important; columns: auto !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 16px !important; align-items: start !important }
+html body div.dpos .pset-grid > .pset-col { display: grid !important; gap: 16px !important; align-content: start; min-width: 0 }
+html body div.dpos .pset-grid > .pset-wide { grid-column: 1 / -1 }
+html body div.dpos .pset-grid .dpos-card { margin: 0 !important }
+@media (max-width: 1000px) { html body div.dpos .pset-grid { grid-template-columns: 1fr !important } }
+html body div.dpos .pset-grid > .pset-col { grid-template-columns: minmax(0, 1fr) !important; columns: auto !important }
+/* Settings: left = alerts + shop profile, right = GST, passwords, website; every card full column width */
+html body div.dpos .pset-grid > .pset-col > * { width: 100%; min-width: 0 }
+html body div.dpos .pset-grid .dpos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important }
+html body div.dpos .pset-grid .dpos-card { padding: 18px 20px !important }
+html body div.dpos .pset-grid .f { margin: 0 }
+html body div.dpos .pset-grid .dpos-card > .f, html body div.dpos .pset-grid .dpos-card > .dpos-grid { margin-top: 12px }
+
+/* Top bar folded into the title row: View Store + avatar sit at the end of the title line, the separate top row is gone */
+html body div.dpos .dpos-titlebar .tslot { order: 5 }
+html body div.dpos .dpos-titlebar .dpos-top-r { order: 9; display: flex; align-items: center; gap: 12px; margin-left: 10px; flex: none }
+@media (min-width: 900px) { html body div.dpos:not(.side-off) > .dpos-main > .dpos-top { display: none !important } }
+html body div.dpos .dpos-titlebar .dpos-head-r { margin-left: auto }
+/* Settings: two even columns — left: alerts, profile, GST; right: password, website, access */
+html body div.dpos .pset { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; align-items: start }
+html body div.dpos .pset > .pset-top { grid-column: 1 / -1 }
+html body div.dpos .pset > .pset-grid { grid-template-columns: minmax(0, 1fr) !important }
+html body div.dpos .pset > .pset-flow { display: grid !important; columns: auto !important; grid-template-columns: minmax(0, 1fr) !important; gap: 16px !important; align-content: start }
+html body div.dpos .pset > .pset-flow .pset-span { grid-column: auto }
+@media (max-width: 1000px) { html body div.dpos .pset { grid-template-columns: 1fr } }
+html body div.dpos .dpos-titlebar { padding-top: 14px !important }

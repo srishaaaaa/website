@@ -96,8 +96,7 @@ export function AdminCategories() {
   if (gate) return gate;
   const act = async (fn, msg) => { try { await fn(); if (msg) toast(msg); await load(); loadCatalog?.(); loadSite?.() } catch (e) { setErr(e.message) } };
   return (
-    <AdminShell title="Taxonomy" sub="Manage departments and categories" actions={<button className="dpos-btn" onClick={() => setModal('category')}><Icon n="plus" size={16} />Add category</button>}>
-      <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search departments or categories…" aria-label="Search" />
+    <AdminShell title="Taxonomy" sub="Manage departments and categories" actions={<><input type="search" className="tx-search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search departments or categories…" aria-label="Search" /><button className="dpos-btn" onClick={() => setModal('category')}><Icon n="plus" size={16} />Add category</button></>}>
       <Err>{err}</Err>
       <div className="dpos-tx">
         <div>
