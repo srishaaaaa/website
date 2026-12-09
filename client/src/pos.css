@@ -1970,3 +1970,10 @@ html body div.dpos .pset > .pset-flow { display: grid !important; columns: auto 
 html body div.dpos .pset > .pset-flow .pset-span { grid-column: auto }
 @media (max-width: 1000px) { html body div.dpos .pset { grid-template-columns: 1fr } }
 html body div.dpos .dpos-titlebar { padding-top: 14px !important }
+/* Inventory: line 1 = tabs + count + stock warning, line 2 = filters; Alerts / Add product live in the title row */
+html body div.dpos .inv-headrow { display: flex !important; align-items: center !important; gap: 12px !important; flex-wrap: wrap; margin: 0 !important }
+html body div.dpos .inv-headrow .inv-slot { display: contents }
+html body div.dpos .inv-headrow .inv-top { display: contents }
+html body div.dpos .inv-count { margin: 0 !important; display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600 }
+html body div.dpos .inv-warn { margin: 0 !important }
+html body div.dpos .inv-tabs { height: 38px }

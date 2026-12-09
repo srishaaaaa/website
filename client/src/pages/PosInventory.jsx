@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { api, uploadImage } from '../lib/api';
 import { inr } from '../lib/format';
 import { useApp } from '../context/App';
-import { Icon } from '../components/AdminShell';
+import { Icon, TitleActions } from '../components/AdminShell';
 import Modal from '../components/Modal';
 import { Chips } from '../components/PeriodFilter';
 import { ColourModal, colourGroups } from '../components/ColourOptions';
@@ -235,12 +235,8 @@ function ProductsStock({ manager, stocker, slot }) {
         const top = (
           <div className="inv-top">
             <p className="inv-count">{list ? `${list.length} products` : '…'}{warn && <span className="inv-warn" title="Restock soon">⚠ {warn}</span>}</p>
-            <div className="inv-top-r">
-              <button className="dpos-btn ghost inv-alerts" onClick={() => setAlerts(true)}>⚠ Alerts{needs.length > 0 && <b className="dpos-count">{needs.length}</b>}</button>
-              {manager && <button className="dpos-btn" onClick={() => setModal({ t: 'add' })}><Icon n="plus" size={15} />Add product</button>}
-            </div>
           </div>);
-        return slot ? createPortal(top, slot) : top;
+        return <>{slot ? createPortal(top, slot) : top}<TitleActions><button className="dpos-btn ghost inv-alerts" onClick={() => setAlerts(true)}>⚠ Alerts{needs.length > 0 && <b className="dpos-count">{needs.length}</b>}</button>              {manager && <button className="dpos-btn" onClick={() => setModal({ t: 'add' })}><Icon n="plus" size={15} />Add product</button>}</TitleActions></>;
       })()}
       <div className="dpos-bar-tools inv-filters">
         <div className="inv-chips" role="radiogroup" aria-label="Stock">{[['all', 'All'], ['best', `Best Sellers (${(list || []).filter(p => p.bestSeller).length})`], ['low', 'Low Stock'], ['out', 'Out of Stock']].map(([k, l]) => <button key={k} type="button" role="radio" aria-checked={stock === k} className={`${stock === k ? 'on' : ''} ${k === 'best' && stock !== k ? 'hl' : ''}`} onClick={() => setStock(k)}>{l}</button>)}</div>
