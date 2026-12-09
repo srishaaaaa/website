@@ -3,7 +3,9 @@ import { rows, one } from '../db/index.js';
 import { HttpError } from './http.js';
 import { cartLines, gstSplit, issueFor, shippingFor } from './cart.js';
 
-export const orderNumber = () => 'DH' + Date.now().toString(36).toUpperCase() + crypto.randomBytes(2).toString('hex').toUpperCase();
+const ORD_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no look-alikes (0/O, 1/I)
+// Website order numbers read like ORD-2026-K7QX2: the year plus five easy-to-read characters.
+export const orderNumber = () => { const b = crypto.randomBytes(5); return 'ORD-' + new Date().getFullYear() + '-' + [...b].map(x => ORD_CHARS[x % ORD_CHARS.length]).join('') };
 export const audit = (q, actorId, action, entity, entityId, meta = {}) =>
   q.query('INSERT INTO audit_events (actor_id, action, entity, entity_id, meta) VALUES ($1,$2,$3,$4,$5)', [actorId ?? null, action, entity, String(entityId ?? ''), JSON.stringify(meta)]);
 

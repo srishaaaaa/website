@@ -6,7 +6,7 @@ import { api } from '../lib/api';
 import { inr } from '../lib/format';
 import { waLink } from '../lib/contact';
 import { useApp } from '../context/App';
-import AdminShell, { Icon } from '../components/AdminShell';
+import AdminShell, { Icon, TitleActions } from '../components/AdminShell';
 import Modal from '../components/Modal';
 import CatalogPicker from '../components/CatalogPicker';
 import MeasureModal, { measureSummary } from '../components/MeasureModal';
@@ -560,8 +560,7 @@ function Analytics({ channel, openInvoice, tick, goExpenses }) {
           <Stat cls="nong" icon="trend" label="Non-GST sales" value={v(r => `+ ${inr(r.nonGstSales)}`)} sub={v(r => `${r.nonGstBills} ${ws ? 'wholesale' : 'retail'} bills`, ' ')} />
           {!ws && <Stat cls="exp" icon="wallet" label="Total expenses" value={v(r => `− ${inr(r.expenses)}`)} sub={v(r => r.expenseByCategory?.length ? `${r.expenseByCategory.length} categor${r.expenseByCategory.length === 1 ? 'y' : 'ies'} · top: ${r.expenseByCategory[0].category}` : 'No expenses yet', ' ')} onOpen={rep ? () => setDetail('expenses') : undefined} />}
         </div>
-        {!ws && rep && <div className="dpos-formula"><span><b className="tag">Calculation formula</b> &nbsp;Sales ({inr(rep.revenue)}){rep.costs?.enabled ? ` − Cost of goods (${inr(rep.cogs)})` : ''} − Expenses ({inr(rep.expenses)})</span><span>= Net profit: <span className="np">{netOf(rep) < 0 ? `− ${inr(-netOf(rep))}` : inr(netOf(rep))}</span></span></div>}
-        {!ws && rep && <label className="an-reduce"><input type="checkbox" checked={reduce} onChange={e => toggleReduce(e.target.checked)} /> Reduce refunds from Net Profit <small>({inr(rep.returned?.total || 0)} refunded in this period)</small></label>}
+        {!ws && rep && <div className="dpos-formula"><span><b className="tag">Calculation formula</b> &nbsp;Sales ({inr(rep.revenue)}){rep.costs?.enabled ? ` − Cost of goods (${inr(rep.cogs)})` : ''} − Expenses ({inr(rep.expenses)})</span><label className="an-reduce"><input type="checkbox" checked={reduce} onChange={e => toggleReduce(e.target.checked)} /> Reduce refunds from Net Profit <small>({inr(rep.returned?.total || 0)} refunded in this period)</small></label><span>= Net profit: <span className="np">{netOf(rep) < 0 ? `− ${inr(-netOf(rep))}` : inr(netOf(rep))}</span></span></div>}
         {!ws && rep && (
           <div className="cost-row">
             <div className="cost-card teal"><div className="cc-t"><span>TOTAL COST PRICE (STOCK IN HAND)</span><i><Icon n="box" size={22} /></i></div>
@@ -672,8 +671,9 @@ function Customers({ manager }) {
   const del = async c => { if (!confirm(`Delete ${c.name || c.phone}? Their past bills are kept.`)) return; try { await api('/admin/pos/customers/' + c.id, { method: 'DELETE' }); toast('Customer deleted.'); load() } catch (e) { setErr(e.message) } };
   return (
     <>
+      <TitleActions><div className="advh"><ExportCsv name="customers" header={['Name', 'Mobile', 'Date of birth', 'Bills', 'Spent (₹)']} rows={shown.map(c => [c.name || '', c.phone, c.dob || '', c.bills, (c.spent / 100).toFixed(2)])} /><button className="dpos-btn" onClick={() => setModal({})}><Icon n="plus" size={16} />Add customer</button></div></TitleActions>
       <div className="dpos-bar-tools"><input type="search" style={{ maxWidth: 320 }} value={q} onChange={e => setQ(e.target.value)} placeholder="Search name or mobile…" aria-label="Search customers" />
-        {manager && <PeriodFilter value={per} onChange={setPer} />}<ExportCsv name="customers" header={['Name', 'Mobile', 'Date of birth', 'Bills', 'Spent (₹)']} rows={shown.map(c => [c.name || '', c.phone, c.dob || '', c.bills, (c.spent / 100).toFixed(2)])} /><button className="dpos-btn" onClick={() => setModal({})}><Icon n="plus" size={16} />Add customer</button></div>
+        {manager && <PeriodFilter value={per} onChange={setPer} />}</div>
       <Err>{err}</Err>
       <section className="dpos-card">
         {!rows ? <Empty>Loading…</Empty> : !shown.length ? <Empty>No customers yet. They are added automatically when you bill with a mobile number.</Empty> : (

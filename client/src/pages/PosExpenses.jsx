@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { api } from '../lib/api';
 import { inr } from '../lib/format';
 import { useApp } from '../context/App';
-import { Icon } from '../components/AdminShell';
+import { Icon, TitleActions } from '../components/AdminShell';
 import { PeriodFilter, periodRange, todayStr, usePeriod } from '../components/PeriodFilter';
 import { downloadCsv } from '../components/StockMovements';
 
@@ -70,13 +70,12 @@ export default function PosExpenses() {
 
   return (
     <div className="xp">
+      <TitleActions><div className="advh">{tab === 'tracker' ? <><button type="button" className="dpos-btn outline" onClick={() => setManage(true)}><Icon n="tag" size={15} />Categories</button><button type="button" className="dpos-btn" onClick={() => open()}><Icon n="plus" size={15} />Add expense</button></>
+            : <><button type="button" className="dpos-btn outline" onClick={csv} disabled={!list.length}><Icon n="download" size={15} />Download CSV (Excel)</button><button type="button" className="dpos-btn outline" onClick={() => window.print()}><Icon n="doc" size={15} />Print / Save PDF</button></>}</div></TitleActions>
       <div className="xp-top">
         <div className="xp-tabs" role="tablist">{[['tracker', 'Tracker'], ['report', 'Report']].map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}</div>
         <PeriodFilter value={per} onChange={setPer} />
-        <div className="xp-acts">
-          {tab === 'tracker' ? <><button type="button" className="dpos-btn outline" onClick={() => setManage(true)}><Icon n="tag" size={15} />Categories</button><button type="button" className="dpos-btn" onClick={() => open()}><Icon n="plus" size={15} />Add expense</button></>
-            : <><button type="button" className="dpos-btn outline" onClick={csv} disabled={!list.length}><Icon n="download" size={15} />Download CSV (Excel)</button><button type="button" className="dpos-btn outline" onClick={() => window.print()}><Icon n="doc" size={15} />Print / Save PDF</button></>}
-        </div>
+
       </div>
       {err && !form && <p className="dpos-err" role="alert">{err}</p>}
 

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { api } from '../lib/api';
-import { Icon } from '../components/AdminShell';
+import { Icon, TitleActions } from '../components/AdminShell';
 import { downloadCsv } from '../components/StockMovements';
 import { wrapMessage } from '../lib/waMessage';
 
@@ -62,8 +62,7 @@ export default function PosBirthdays({ shop, CustomerModal }) {
 
   return (
     <div className="bd">
-      <div className="bd-top"><p className="sub" style={{ margin: 0 }}>Customer birthdays &amp; one-tap offer sender</p>
-        <button type="button" className="bd-add" onClick={() => setAdding(true)}><Icon n="plus" size={15} /> ADD CUSTOMER</button></div>
+      <TitleActions><button type="button" className="bd-add" onClick={() => setAdding(true)}><Icon n="plus" size={15} /> ADD CUSTOMER</button></TitleActions>
       <div className="bd-tabs" role="tablist">{[['calendar', 'Calendar'], ['customers', 'Customers'], ['nodob', `No DOB${noDob ? ` (${noDob.length})` : ''}`]].map(([v, l]) => <button key={v} role="tab" aria-selected={tab === v} className={tab === v ? 'on' : ''} onClick={() => setTab(v)}>{l}</button>)}</div>
       {err && <p className="dpos-err" role="alert">{err}</p>}
 

@@ -51,7 +51,7 @@ export function AdminOrders() {
           </>;
         })()}
       </div>
-      <TitleActions><div className="advh"><PeriodFilter value={per} onChange={setPer} /><ExportCsv name="online-orders" header={['Order', 'Email', 'Total (₹)', 'Payment', 'Status', 'Date']} rows={shownO.map(x => [x.order_number, x.email, (x.total / 100).toFixed(2), x.payment_status, x.status, x.created_at ? String(x.created_at).slice(0, 10) : ''])} /></div></TitleActions>
+      <div className="dpos-bar-tools"><PeriodFilter value={per} onChange={setPer} /><ExportCsv name="online-orders" header={['Order', 'Email', 'Total (₹)', 'Payment', 'Status', 'Date']} rows={shownO.map(x => [x.order_number, x.email, (x.total / 100).toFixed(2), x.payment_status, x.status, x.created_at ? String(x.created_at).slice(0, 10) : ''])} /></div>
       <section className="dpos-card ol-filters"><div className="ol-fgrid">
         <label className="f">Search order ID<input value={qo} onChange={ev => setQo(ev.target.value)} placeholder="e.g. DP-2026-…" /></label>
         <label className="f">Customer email<input value={qe} onChange={ev => setQe(ev.target.value)} placeholder="Search email…" /></label>
@@ -113,7 +113,8 @@ export function AdminUsers() {
   return (
     <AdminShell title="Users & Roles" sub="Staff with access to this admin. Everyone who signs in appears here automatically: set them to Staff or Admin to give access.">
       {e && <p role="alert" className="dpos-err">{e}</p>}
-      <div className="dpos-bar-tools usr-bar"><div className="usr-left"><input type="search" style={{ width: 260 }} value={q} onChange={ev => setQ(ev.target.value)} placeholder="Search users…" aria-label="Search users" /><Chips label="Show" value={role} onChange={setRole_} options={[['all', 'Everyone'], ['admins', 'Admins'], ['staff', 'Staff'], ['customer', 'Customers']]} /></div><ExportCsv name="users" header={['Name', 'Email', 'Role', 'Joined', 'Last sign-in']} rows={shown.map(u => [u.name || '', u.email, ROLE_L[u.role] || u.role, u.created_at ? String(u.created_at).slice(0, 10) : '', u.lastLogin ? new Date(u.lastLogin).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : ''])} /></div>
+      <TitleActions><ExportCsv name="users" header={['Name', 'Email', 'Role', 'Joined', 'Last sign-in']} rows={shown.map(u => [u.name || '', u.email, ROLE_L[u.role] || u.role, u.created_at ? String(u.created_at).slice(0, 10) : '', u.lastLogin ? new Date(u.lastLogin).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : ''])} /></TitleActions>
+      <div className="dpos-bar-tools usr-bar"><div className="usr-left"><input type="search" style={{ width: 260 }} value={q} onChange={ev => setQ(ev.target.value)} placeholder="Search users…" aria-label="Search users" /><Chips label="Show" value={role} onChange={setRole_} options={[['all', 'Everyone'], ['admins', 'Admins'], ['staff', 'Staff'], ['customer', 'Customers']]} /></div></div>
       <Card>
         {!list ? <p className="dpos-empty">Loading…</p> : !shown.length ? <p className="dpos-empty">No users found.</p> : (
           <div className="dpos-tw"><table><thead><tr><th>Name</th><th>Email</th><th>Last sign-in</th><th>Role</th><th>Status</th></tr></thead>

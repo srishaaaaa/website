@@ -1881,3 +1881,21 @@ html body div.dpos > .dpos-side .dpos-grp { color: #aaa59d !important }
   html body div.dpos .an-all .an-grp > button.on, html body div.dpos .an-all .an-pay > button.on, html body div.dpos .an-all .an-gst .dpos-pg > button.on, html body div.dpos .an-tabrow .dpos-tabs button.on { background: #330533 !important; color: #fff !important }
 }
 @media (min-width: 900px) { html body div.dpos .an-all .an-pay { margin-left: 0 !important } }
+
+/* Analytics: formula, "reduce refunds" tick and net profit on a single line */
+div.dpos .dpos-formula { flex-wrap: nowrap !important; white-space: nowrap; gap: 14px !important }
+div.dpos .dpos-formula > span:first-child { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; flex-wrap: nowrap !important }
+div.dpos .dpos-formula .an-reduce { margin: 0 !important; padding: 0 12px; border-left: 1px solid #e6e1e9; border-right: 1px solid #e6e1e9; font-size: 12px !important; font-weight: 700 !important; flex: none }
+div.dpos .dpos-formula .an-reduce small { font-size: 11px }
+div.dpos .dpos-formula > :last-child { flex: none }
+/* tighter gap between sidebar and page */
+@media (min-width: 900px) { html body div.dpos > .dpos-main { padding-left: clamp(14px, 1.8vw, 26px) !important; padding-right: clamp(14px, 2vw, 30px) !important } }
+/* Billing summary: breathing room between its blocks */
+div.dpos .bp-sum label, div.dpos .dpos-sticky label.f { margin-top: 2px }
+div.dpos .bp-sum > *, div.dpos .dpos-sticky .bp-sum > * { margin-bottom: 10px }
+div.dpos .bp-sum .dpos-two { margin: 12px 0 }
+div.dpos .bp-sum .dpos-paybox { margin-top: 12px }
+/* Inventory top bar and filters in two neat lines */
+div.dpos .inv-top, div.dpos .inv-head { flex-wrap: nowrap !important; gap: 10px !important }
+/* Taxonomy / Reels: compact intro blocks */
+div.dpos .dpos-tx { margin-top: 10px }
