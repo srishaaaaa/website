@@ -2178,3 +2178,8 @@ html body div.dpos input[type=radio] { border-radius: 50% }
 html body div.dpos input[type=checkbox]:focus, html body div.dpos input[type=radio]:focus, html body div.dpos input[type=checkbox]:focus-visible { box-shadow: none !important; outline: 2px solid rgba(90, 21, 96, .35) !important; outline-offset: 2px }
 html body div.dpos input[type=checkbox]:not(:focus-visible), html body div.dpos input[type=radio]:not(:focus-visible) { outline: 0 !important }
 html body div.dpos .gst-box .dpos-incl { display: flex !important; align-items: center; gap: 8px }
+/* search fields that are ordinary form boxes (filter cards) keep their own visible border */
+html body div.dpos label.f > input[type=search], html body div.dpos .f > input[type=search] { border: 1px solid #cdc4d4 !important; background: #fff !important; border-radius: 10px !important }
+html body div.dpos label.f > input[type=search]:focus { border-color: #5a1560 !important; box-shadow: 0 0 0 3px rgba(90, 21, 96, .12) !important }
+html body div.dpos label.f:has(> input[type=search]) input[type=search] { border: 1px solid #cdc4d4 !important; border-color: #cdc4d4 !important; background: #fff !important; border-radius: 10px !important }
+html body div.dpos label.f:has(> input[type=search]) input[type=search]:focus { border-color: #5a1560 !important }
