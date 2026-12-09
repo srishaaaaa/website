@@ -1739,3 +1739,26 @@ div.dpos .dpos-export, .dpos-export { display: inline-flex; align-items: center;
 .dpos-export:hover:not(:disabled) { filter: brightness(1.15); transform: translateY(-1px) }
 .dpos-export:disabled { opacity: .45; cursor: not-allowed; box-shadow: none }
 div.dpos .dpos-pg.dates input { width: 108px !important }
+
+/* ===== Admin & staff panel — the reference POS layout: solid brand sidebar, white active pill, bold uppercase nav, clean white cards ===== */
+div.dpos .dpos-titlebar h1 { font-size: 28px !important; font-weight: 900 !important; letter-spacing: -.01em; color: #111 }
+div.dpos .dpos-titlebar .sub { font-size: 13px; font-weight: 500; color: #6b6b73 }
+div.dpos .dpos-card, div.dpos .dpos-tw { border: 1px solid rgba(0, 0, 0, .1); box-shadow: 0 1px 2px rgba(0, 0, 0, .04) }
+div.dpos table th { font-size: 11px !important; font-weight: 800 !important; letter-spacing: .08em !important; text-transform: uppercase !important; color: #000 !important }
+div.dpos table td { font-size: 12.5px; font-weight: 600 }
+div.dpos input:focus, div.dpos select:focus, div.dpos textarea:focus { outline: 0; border-color: #C6A052 !important; box-shadow: 0 0 0 3px rgba(198, 160, 82, .18) }
+div.dpos .dpos-btn { text-transform: uppercase; letter-spacing: .08em; font-weight: 800 }
+
+.dpos-sfoot { display: grid; gap: 8px; position: sticky; bottom: 0; background: #fff; margin: 12px -14px 0; padding: 12px 14px 14px; border-top: 1px solid #ece6ee }
+.dpos-logout { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 14px; border-radius: 0; border: 1px solid #e3dde6; background: #fff; color: #17131a; font-family: inherit; font-weight: 800; font-size: 12px; line-height: 1; letter-spacing: .08em; text-transform: uppercase; cursor: pointer }
+.dpos-logout:hover { background: #f6f1f7 }
+.dpos-access { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid #e3dde6; background: #faf8fb; color: #17131a }
+.dpos-access span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #330533; color: #fff; font-weight: 800; font-size: 12px }
+.dpos-access b { font-size: 11px; letter-spacing: .08em; text-transform: uppercase }
+/* Reference layout (desktop): flat full-height sidebar on the left, white page, header line under the title row */
+@media (min-width: 900px) {
+  html body div.dpos { padding: 0 !important; gap: 0 !important; background: #fff !important; --d-bg: #fff; align-items: stretch !important }
+  html body div.dpos > .dpos-side { position: sticky !important; top: 0 !important; align-self: start; height: calc(100vh / var(--z, 1)) !important; max-height: none !important; border-radius: 0 !important; border: 0 !important; margin: 0 !important; box-shadow: 1px 0 0 #e6e1e9 !important; background: #fff !important; padding: 16px 14px 0 !important }
+  html body div.dpos > .dpos-side .dpos-sfoot { margin: 12px -14px 0; bottom: 0 }
+  html body div.dpos > .dpos-main { padding: 14px clamp(16px, 3vw, 48px) 60px !important }
+}
