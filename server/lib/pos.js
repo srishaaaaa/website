@@ -408,6 +408,7 @@ export const listCustomers = (db, q = '') => {
   const like = `%${q.replace(/[\\%_]/g, m => '\\' + m)}%`;
   return rows(db, `
     SELECT c.id, c.name, c.phone, c.dob::text AS dob, c.notes, c.created_at AS "createdAt",
+           (SELECT s2.customer_address FROM pos_sales s2 WHERE ${PHONE_SQL('s2.customer_phone')} = c.phone AND COALESCE(s2.customer_address, '') <> '' ORDER BY s2.id DESC LIMIT 1) AS address,
            COALESCE(st.bills, 0)::int AS bills, COALESCE(st.spent, 0)::int AS spent
     FROM pos_customers c
     LEFT JOIN LATERAL (SELECT COUNT(*) AS bills, SUM(s.total_amount) AS spent FROM pos_sales s WHERE s.status = 'completed' AND ${PHONE_SQL('s.customer_phone')} = c.phone) st ON true

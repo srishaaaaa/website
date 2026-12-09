@@ -192,3 +192,13 @@ test('editing a bill can change discount, delivery and GST like the billing pane
   const g = await o('PATCH', `/admin/pos/sales/${s.invoiceNo}`, { billing: { isGst: false } });
   assert.equal(g.body.isGst, false); assert.equal(g.body.tax, 0); assert.equal(g.body.total, base);
 });
+
+test('customer suggestions: typing part of a name or mobile finds the customer with their last address', async () => {
+  const o = await login();
+  const v = (await o('GET', '/admin/pos/catalog')).body.find(x => x.stock >= 3);
+  await o('POST', '/admin/pos/sales', { idempotencyKey: 'sg-' + Math.random().toString(36).slice(2), channel: 'retail', items: [{ variantId: v.variantId, qty: 1 }], customerName: 'Meena Suggest', customerPhone: '9876501234', customerAddress: '12 Temple Street, Kumbakonam', isGst: false, paymentMode: 'cash' });
+  const byName = (await o('GET', '/admin/pos/customers?q=Meena')).body;
+  assert.ok(byName.some(c => c.phone === '9876501234' && c.address === '12 Temple Street, Kumbakonam'));
+  const byPhone = (await o('GET', '/admin/pos/customers?q=98765')).body;
+  assert.ok(byPhone.some(c => c.name === 'Meena Suggest'));
+});

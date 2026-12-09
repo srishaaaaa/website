@@ -182,6 +182,16 @@ function Billing({ channel, shop, onSale, onAdvance }) {
   // A new idempotency key is used whenever the bill changes; an unchanged retry (e.g. after a network drop) reuses it, so it can never double-bill.
   useEffect(() => { key.current = null }, [body]);
 
+  // customer suggestions: type a name or a mobile number, pick a match and the other details fill in
+  const [sugg, setSugg] = useState({ field: null, list: [] }); const suggTimer = useRef();
+  const suggest = (field, value) => {
+    clearTimeout(suggTimer.current);
+    const q = field === 'phone' ? value.replace(/\D/g, '') : value.trim();
+    if ((field === 'phone' && q.length < 3) || (field === 'name' && q.length < 2)) { setSugg({ field: null, list: [] }); return }
+    suggTimer.current = setTimeout(() => api('/admin/pos/customers?q=' + encodeURIComponent(q)).then(r => setSugg({ field, list: (r || []).slice(0, 6) })).catch(() => setSugg({ field: null, list: [] })), 180);
+  };
+  const pickCust = c => { setCust(x => ({ ...x, name: c.name || x.name, phone: c.phone || x.phone, dob: c.dob || x.dob || '', address: c.address || x.address })); setSugg({ field: null, list: [] }) };
+  const suggBox = field => sugg.field === field && sugg.list.length > 0 && <ul className="cust-sugg" role="listbox" aria-label="Matching customers">{sugg.list.map(c => <li key={c.id}><button type="button" role="option" onMouseDown={e => e.preventDefault()} onClick={() => pickCust(c)}><b>{c.name || 'Customer'}</b><span>{c.phone}{c.bills ? ` · ${c.bills} bill${c.bills === 1 ? '' : 's'}` : ''}</span></button></li>)}</ul>;
   const lookup = async () => {
     if (cust.phone.replace(/\D/g, '').length < 10) return;
     try { const c = await api('/admin/pos/customers/lookup?phone=' + encodeURIComponent(cust.phone)); if (c) setCust(x => ({ ...x, name: x.name || c.name, dob: x.dob || c.dob || '' })) } catch { /* optional convenience */ }
@@ -285,8 +295,8 @@ function Billing({ channel, shop, onSale, onAdvance }) {
       <div className="dpos-col">
         <section className="dpos-card bp-cust"><h2><Icon n="user" size={20} />Customer details</h2>
           <div className="dpos-grid">
-            <label className="f">Customer name<input value={cust.name} onChange={e => setCust({ ...cust, name: e.target.value })} placeholder="Walk-in customer" autoComplete="off" /></label>
-            <label className="f">Mobile number (WhatsApp)<input value={cust.phone} inputMode="tel" onChange={e => setCust({ ...cust, phone: e.target.value })} onBlur={lookup} placeholder="Enter 10-digit number" autoComplete="off" /></label>
+            <label className="f cust-f">Customer name<input name="dhanya-cust-name" value={cust.name} onChange={e => { setCust({ ...cust, name: e.target.value }); suggest('name', e.target.value) }} onBlur={() => setTimeout(() => setSugg({ field: null, list: [] }), 120)} onKeyDown={e => e.key === 'Escape' && setSugg({ field: null, list: [] })} placeholder="Walk-in customer" autoComplete="off" />{suggBox('name')}</label>
+            <label className="f cust-f">Mobile number (WhatsApp)<input name="dhanya-cust-phone" value={cust.phone} inputMode="tel" onChange={e => { setCust({ ...cust, phone: e.target.value }); suggest('phone', e.target.value) }} onBlur={() => { setTimeout(() => setSugg({ field: null, list: [] }), 120); lookup() }} onKeyDown={e => e.key === 'Escape' && setSugg({ field: null, list: [] })} placeholder="Enter 10-digit number" autoComplete="off" />{suggBox('phone')}</label>
             <label className="f bp-date"><span className="bp-dl"><Icon n="calendar" size={13} />Bill date<em>Custom / past</em></span><input type="date" max={todayStr()} value={billDate} onChange={e => setBillDate(e.target.value || todayStr())} /></label>
             {!ws && <label className="f">Date of birth (for birthday offers)<input type="date" max={todayStr()} value={cust.dob} onChange={e => setCust({ ...cust, dob: e.target.value })} />{cust.dob && cust.phone.replace(/\D/g, '').length < 10 && <small className="dpos-warn">Add the 10-digit mobile number too, so the birthday is saved to the Date of Birth panel.</small>}</label>}
             <label className="f bp-addr" style={{ gridColumn: ws ? '1 / -1' : 'span 2' }}>Customer address (optional)<input value={cust.address} maxLength={300} onChange={e => setCust({ ...cust, address: e.target.value })} placeholder="Enter full address" /></label>

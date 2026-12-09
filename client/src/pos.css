@@ -2056,3 +2056,10 @@ html body div.dpos .dpos-lines .dpos-line .msr-line { grid-column: 1 / -1 !impor
 html body div.dpos .dpos-lines .dpos-line .msr-sum { display: block; font-size: 11px !important; line-height: 1.55 !important; font-weight: 500; color: #4a3d52 !important; letter-spacing: 0; text-align: left; padding: 0 !important; word-spacing: 1px }
 html body div.dpos .dpos-lines .dpos-line { padding-bottom: 12px !important }
 html body div.dpos .dpos-lines .dpos-line .bp-ruler.on { position: relative }
+/* Billing: customer suggestions while typing a name or mobile number */
+div.dpos .cust-f { position: relative }
+div.dpos .cust-sugg { position: absolute; z-index: 60; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none; background: #fff; border: 1px solid #e3dde6; border-radius: 12px; box-shadow: 0 14px 34px rgba(20, 10, 30, .16); text-transform: none; letter-spacing: 0 }
+div.dpos .cust-sugg button { width: 100%; display: grid; gap: 2px; text-align: left; padding: 9px 12px; border: 0; border-radius: 9px; background: none; cursor: pointer; font-family: inherit }
+div.dpos .cust-sugg button:hover, div.dpos .cust-sugg button:focus { background: #f6f1f7 }
+div.dpos .cust-sugg b { font-size: 13px; font-weight: 700; color: #17131a; text-transform: none; letter-spacing: 0 }
+div.dpos .cust-sugg span { font-size: 12px; font-weight: 500; color: #6b6b73; text-transform: none; letter-spacing: 0 }
