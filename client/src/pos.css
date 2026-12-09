@@ -1815,3 +1815,14 @@ html body div.dpos .dpos-bill { align-items: start !important }
 html body div.dpos .dpos-bill > .dpos-col { align-self: start !important; align-content: start !important; grid-auto-rows: max-content !important; height: auto !important }
 html body div.dpos .dpos-bill > .dpos-col > section { height: auto !important; min-height: 0 !important; align-self: start }
 html body div.dpos .bp-hb { white-space: nowrap !important; flex: none }
+/* whole sidebar panel in soft peach; active item = white pill with dark purple text and icon */
+html body div.dpos > .dpos-side { background: #fff6e6 !important; box-shadow: 1px 0 0 #f3dfae !important }
+html body div.dpos > .dpos-side .dpos-brand { border-bottom-color: #f3dfae !important }
+html body div.dpos > .dpos-side .dpos-nav.on { background: #fff !important; color: #330533 !important; box-shadow: inset 0 0 0 1px #f3dfae, 0 2px 8px rgba(120, 80, 0, .08) !important }
+html body div.dpos > .dpos-side .dpos-nav.on svg { color: #330533 !important }
+html body div.dpos > .dpos-side .dpos-nav:hover:not(.on) { background: #ffefd0 !important }
+html body div.dpos > .dpos-side .dpos-side-x { background: #ffefd0 !important }
+html body div.dpos > .dpos-side .dpos-sfoot { background: #fff6e6 !important; border-top-color: #f3dfae !important }
+html body div.dpos > .dpos-side .dpos-logout, html body div.dpos > .dpos-side .dpos-access { background: #fff !important; border-color: #f3dfae !important }
+/* no green flash outline on a newly added line */
+html body div.dpos .dpos-flash, html body div.dpos .dpos-line.dpos-flash { animation: none !important; box-shadow: none !important; background: transparent !important; outline: 0 !important }
