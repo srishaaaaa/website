@@ -85,8 +85,6 @@ export function OrderHistory({ tick, manager, openInvoice, onChanged }) {
               <span className="ol-btns"><FulfilControl r={r} />
                 <button type="button" className="ol-b inv" onClick={() => setPreview(r)}>INVOICE</button></span></div>))}
         </section>)}
-      <div className="ol-head"><span className="muted">{rows ? `${rows.length} order${rows.length === 1 ? '' : 's'}` : '…'}</span>
-        <label className="ol-sort"><small>SORT</small><select aria-label="Sort orders" value={sort} onChange={e => setSort(e.target.value)}><option value="new">Newest first</option><option value="old">Oldest first</option><option value="high">Total: High → Low</option><option value="low">Total: Low → High</option></select></label></div>
     </>
   );
   return (
@@ -105,7 +103,7 @@ export function OrderHistory({ tick, manager, openInvoice, onChanged }) {
         <span className="of-l">TYPE</span><Chips value={tab} onChange={t => { setTab(t); setRows(null) }} options={[['all', 'All bills'], ['online', 'Online (website)'], ['offline', 'In-store (billing)']]} />
         <Chips value={f.gst} onChange={v => setF({ ...f, gst: v })} options={[['all', 'All bills'], ['gst', 'GST invoices'], ['nongst', 'Non-GST bills']]} />
         {tab !== 'online' && <><span className="of-l">PAYMENT</span><Chips value={f.payment} onChange={v => setF({ ...f, payment: v })} options={[['all', 'All methods'], ['cash', 'Cash'], ['upi', 'GPay / UPI'], ['card', 'Card'], ['split', 'Split']]} /></>}
-      </div>
+      <div className="of-end"><label className="ol-sort ol-inline"><small>SORT</small><select aria-label="Sort orders" value={sort} onChange={e => setSort(e.target.value)}><option value="new">Newest first</option><option value="old">Oldest first</option><option value="high">Total: High → Low</option><option value="low">Total: Low → High</option></select></label><span className="of-count">{rows ? `${rows.length} order${rows.length === 1 ? '' : 's'}` : '…'}</span></div></div>
       <Err>{err}</Err>
       {onlineList}
       <section className="dpos-card dpos-ordcard">

@@ -1826,3 +1826,11 @@ html body div.dpos > .dpos-side .dpos-sfoot { background: #fff6e6 !important; bo
 html body div.dpos > .dpos-side .dpos-logout, html body div.dpos > .dpos-side .dpos-access { background: #fff !important; border-color: #f3dfae !important }
 /* no green flash outline on a newly added line */
 html body div.dpos .dpos-flash, html body div.dpos .dpos-line.dpos-flash { animation: none !important; box-shadow: none !important; background: transparent !important; outline: 0 !important }
+/* Order History: sort sits beside the payment chips; the order count rides at the end of the same row */
+div.dpos .dpos-filterbar .of-end { display: inline-flex; align-items: center; gap: 12px; margin-left: auto }
+div.dpos .dpos-filterbar .ol-inline { display: inline-flex !important; flex-direction: row !important; align-items: center; gap: 8px; margin: 0 !important }
+div.dpos .dpos-filterbar .ol-inline small { font-size: 9.5px; font-weight: 800; letter-spacing: .14em; color: #111 }
+div.dpos .dpos-filterbar .ol-inline select { height: 34px !important; min-height: 0 !important; padding: 0 28px 0 12px !important; font-size: 12px !important; font-weight: 700; border-radius: 999px !important; width: auto !important }
+div.dpos .dpos-filterbar .of-count { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #6b6b73; background: #f4f0f6; border-radius: 999px; padding: 6px 12px; white-space: nowrap }
+div.dpos .dpos-filterbar { flex-wrap: wrap !important; overflow: visible !important; row-gap: 8px }
+div.dpos .dpos-filterbar > .dpos-pg { max-width: 100% !important }
