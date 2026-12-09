@@ -2103,3 +2103,26 @@ html body div.dpos .adm-covers .adm-act > * { flex: 1 1 auto; padding: 6px 10px 
 html body div.dpos .adm-covers .small { font-size: 11px }
 html body div.dpos .adm-covers { grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)) !important; margin-top: 12px !important }
 html body div.dpos .adm-covers .adm-cover { max-height: 170px !important }
+
+/* Coupons: both cards share one padding, heading line and control height */
+html body div.dpos .cp2-two { align-items: start !important; gap: 14px !important }
+html body div.dpos .cp2-card { padding: 20px 22px !important; border-radius: 16px !important }
+html body div.dpos .cp2-h { display: flex; align-items: center; gap: 10px; height: 28px; margin: 0 0 14px !important; font-size: 16px !important; font-weight: 800 !important }
+html body div.dpos .cp2-l, html body div.dpos .cp2-g { gap: 12px 14px !important }
+html body div.dpos .cp2-card input:not([type=checkbox]), html body div.dpos .cp2-card select { height: 42px !important; border-radius: 10px !important }
+html body div.dpos .cp2-code { height: 42px; border-radius: 10px !important }
+html body div.dpos .cp2-code input { height: 40px !important; border: 0 !important }
+html body div.dpos .cp2-go { height: 46px !important; border-radius: 12px !important }
+html body div.dpos .cp2-filt { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px !important }
+html body div.dpos .cp2-filt button { height: 34px; padding: 0 14px; border-radius: 999px }
+html body div.dpos .cp2-filt button.on, html body div.dpos .cp2-filt button.on * { color: #fff !important }
+html body div.dpos .cp2-search { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 14px; margin: 0 0 14px !important; border: 1px solid #e3dde6; border-radius: 10px; background: #fff }
+html body div.dpos .cp2-search input { flex: 1; border: 0 !important; height: 38px !important; background: transparent; box-shadow: none !important }
+html body div.dpos .cp2-c { padding: 16px 18px !important; border-radius: 14px !important }
+html body div.dpos .cp2-act { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px }
+html body div.dpos .cp2-act .cp2-bt { height: 38px; padding: 0 16px; border-radius: 10px; display: inline-flex; align-items: center; gap: 6px }
+html body div.dpos .cp2-act .cp2-ic { width: 38px; height: 38px; border-radius: 10px }
+html body div.dpos .cp2-note { margin: 0 !important }
+html body div.dpos .cp2-code { display: flex !important; align-items: center; gap: 8px; border: 1px solid #e3dde6 !important; background: #fff; padding: 0 6px 0 14px !important }
+html body div.dpos .cp2-code input { flex: 1; padding: 0 !important }
+html body div.dpos .cp2-c .cp2-row, html body div.dpos .cp2-c .cp2-meta, html body div.dpos .cp2-c .cp2-d { padding-left: 0 !important; margin-left: 0 !important; text-indent: 0 !important }
