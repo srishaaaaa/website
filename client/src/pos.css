@@ -1855,3 +1855,16 @@ html body div.dpos > .dpos-side .dpos-grp { color: #6f5a7c !important }
 /* Online orders filter card */
 div.dpos .ol-filters .ol-fgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px }
 @media (max-width: 900px) { div.dpos .ol-filters .ol-fgrid { grid-template-columns: 1fr 1fr } }
+/* page background back to the warm grey-beige */
+html body div.dpos { background: #f1efea !important; --d-bg: #f1efea }
+/* sidebar colours back to the original: white panel, dark plum active pill */
+html body div.dpos > .dpos-side { background: #fff !important; box-shadow: 1px 0 0 #e6e1e9 !important }
+html body div.dpos > .dpos-side .dpos-brand { border-bottom-color: #e6e1e9 !important }
+html body div.dpos > .dpos-side .dpos-nav { color: #55524d !important }
+html body div.dpos > .dpos-side .dpos-nav.on { background: #330533 !important; color: #fff !important; box-shadow: none !important }
+html body div.dpos > .dpos-side .dpos-nav.on svg { color: #fff !important }
+html body div.dpos > .dpos-side .dpos-nav:hover:not(.on) { background: #f4f2ee !important }
+html body div.dpos > .dpos-side .dpos-side-x { background: #f1ebf3 !important; color: #17131a !important }
+html body div.dpos > .dpos-side .dpos-sfoot { background: #fff !important; border-top-color: #e6e1e9 !important }
+html body div.dpos > .dpos-side .dpos-logout, html body div.dpos > .dpos-side .dpos-access { background: #fff !important; border-color: #e3dde6 !important }
+html body div.dpos > .dpos-side .dpos-grp { color: #aaa59d !important }
