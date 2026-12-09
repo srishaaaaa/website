@@ -2091,3 +2091,15 @@ html body div.dpos .pset > .pset-left > .pset-grid { grid-template-columns: minm
   html body div.dpos .pset > .pset-flow > .pset-span { flex: 1; display: flex }
   html body div.dpos .pset > .pset-flow > .pset-span > * { flex: 1; width: 100% }
 }
+/* Taxonomy: Category covers use the full width with compact tiles */
+html body div.dpos .dpos-main > .adm { display: block !important; width: 100% !important; max-width: none !important; margin-top: 4px !important }
+html body div.dpos .adm .adm-block { width: 100% !important; max-width: none !important; padding: 16px 20px !important }
+html body div.dpos .adm-covers { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important; gap: 14px !important }
+html body div.dpos .adm-covers li { gap: 6px !important }
+html body div.dpos .adm-covers .adm-cover { max-height: 200px !important; border-radius: 14px !important; width: 100% }
+html body div.dpos .adm-covers li > b { font-size: 13px }
+html body div.dpos .adm-covers .adm-act { display: flex !important; gap: 6px !important; flex-wrap: nowrap !important }
+html body div.dpos .adm-covers .adm-act > * { flex: 1 1 auto; padding: 6px 10px !important; font-size: 10.5px !important; text-align: center; white-space: nowrap }
+html body div.dpos .adm-covers .small { font-size: 11px }
+html body div.dpos .adm-covers { grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)) !important; margin-top: 12px !important }
+html body div.dpos .adm-covers .adm-cover { max-height: 170px !important }
