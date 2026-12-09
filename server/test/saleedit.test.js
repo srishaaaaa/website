@@ -173,3 +173,22 @@ test('an edited bill can be re-paid as a split: one method typed, the other take
   assert.equal(e.status, 200);
   assert.equal(e.body.paymentMode, 'split'); assert.equal(e.body.payCash, 100); assert.equal(e.body.payUpi, e.body.total - 100);
 });
+
+test('editing a bill can change discount, delivery and GST like the billing panel', async () => {
+  const o = await login();
+  const v = (await o('GET', '/admin/pos/catalog')).body.find(x => x.stock >= 5);
+  const s = (await o('POST', '/admin/pos/sales', { idempotencyKey: 'bl-' + Math.random().toString(36).slice(2), channel: 'retail', items: [{ variantId: v.variantId, qty: 1 }], customerName: 'Bl', customerPhone: '9000000012', isGst: false, paymentMode: 'cash' })).body;
+  // Non-GST -> GST (added on top, flat 10%), 10% discount, delivery 50.00
+  const e = await o('PATCH', `/admin/pos/sales/${s.invoiceNo}`, { billing: { isGst: true, gstRate: 10, gstInclusive: false, discountType: 'percent', discountValue: 10, deliveryFee: 5000 } });
+  assert.equal(e.status, 200);
+  const base = s.subtotal, disc = Math.round(base * 0.1), tax = Math.round((base - disc) * 0.1);
+  assert.equal(e.body.isGst, true); assert.equal(e.body.discount, disc); assert.equal(e.body.tax, tax); assert.equal(e.body.deliveryFee, 5000);
+  assert.equal(e.body.total, base - disc + tax + 5000);
+  assert.equal(e.body.payCash, e.body.total);
+  // GST inclusive: total = prices - discount + delivery, tax sits inside
+  const f = await o('PATCH', `/admin/pos/sales/${s.invoiceNo}`, { billing: { isGst: true, gstRate: 10, gstInclusive: true, discountType: 'fixed', discountValue: 0, deliveryFee: 0 } });
+  assert.equal(f.status, 200); assert.equal(f.body.taxInclusive, true); assert.equal(f.body.total, base);
+  // and back to Non-GST
+  const g = await o('PATCH', `/admin/pos/sales/${s.invoiceNo}`, { billing: { isGst: false } });
+  assert.equal(g.body.isGst, false); assert.equal(g.body.tax, 0); assert.equal(g.body.total, base);
+});

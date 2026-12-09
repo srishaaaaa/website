@@ -18,7 +18,7 @@ export function FocusImage({ src, alt, x, y, onPick, box = 0.75, children }) {
 }
 
 // A small drop zone + file picker. Calls onFiles(File[]).
-export function Drop({ onFiles, multiple = true, accept = 'image/jpeg,image/png,image/webp', label = 'Drop photos here or click to choose', busy }) {
+export function Drop({ onFiles, multiple = true, accept = 'image/*', label = 'Drop photos here or click to choose', busy }) {
   const [over, setOver] = useState(false); const input = useRef();
   return (
     <div className={`adm-drop ${over ? 'over' : ''}`} onDragOver={e => { e.preventDefault(); setOver(true) }} onDragLeave={() => setOver(false)}

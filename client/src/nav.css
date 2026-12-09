@@ -845,3 +845,22 @@ html:has(.auth2) { background: #f3e9dd }
 .overlay-root > .review-modal { position: absolute; z-index: 2; -webkit-overflow-scrolling: touch; overscroll-behavior: contain }
 .overlay-root > .review-modal select, .overlay-root > .review-modal textarea, .overlay-root > .review-modal button { touch-action: manipulation }
 @media (max-width: 640px) { .overlay-root > .review-modal select, .overlay-root > .review-modal textarea { font-size: 16px } .overlay-root > .review-modal { padding: 26px 20px } .review-modal h2 { font-size: 28px } }
+
+/* Account > Profile: full-width, premium plum & gold layout (desktop) */
+@media (min-width: 760px) {
+  .account .acc-panel form.acc-form:not(.acc-card) { max-width: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 22px; align-items: end }
+  .account .acc-panel form.acc-form:not(.acc-card) > .acc-id, .account .acc-panel form.acc-form:not(.acc-card) > .err, .account .acc-panel form.acc-form:not(.acc-card) > .btn { grid-column: 1 / -1 }
+  .account .acc-panel form.acc-form:not(.acc-card) > .acc-two { grid-column: span 2; gap: 22px }
+  .account .acc-panel form.acc-form:not(.acc-card) > .acc-form-note { grid-column: 1 / -1 }
+  .acc-form .acc-id { position: relative; margin: 0 0 6px; padding: 24px 28px; gap: 20px; border: 1px solid rgba(198, 160, 82, .7); border-radius: 20px; background: linear-gradient(135deg, #4a1550 0%, #330533 58%, #1d031d 100%); box-shadow: 0 14px 34px rgba(51, 5, 51, .22), inset 0 0 0 1px rgba(255, 255, 255, .06); overflow: hidden }
+  .acc-form .acc-id::after { content: ''; position: absolute; right: -40px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(198, 160, 82, .28), transparent 68%); pointer-events: none }
+  .acc-form .acc-id strong { font: 600 24px var(--serif, Georgia, serif); color: #fff; letter-spacing: .02em }
+  .acc-form .acc-id p, .acc-form .acc-id .muted { color: rgba(243, 227, 200, .82) !important; margin: 3px 0 0 }
+  .acc-form .acc-avatar { width: 66px; height: 66px; font: 600 28px var(--serif, Georgia, serif); background: linear-gradient(145deg, #e3c37c, #b8923f); color: #2a1a05; box-shadow: 0 0 0 3px rgba(255, 255, 255, .14), 0 6px 16px rgba(0, 0, 0, .3) }
+  .account .acc-panel .acc-form .field span, .account .acc-panel .acc-form label > span { color: #7a5a1c; letter-spacing: .22em; font-weight: 700; font-size: 10.5px }
+  .account .acc-panel .acc-form input, .account .acc-panel .acc-form select { height: 50px; border-radius: 12px; border: 1px solid rgba(198, 160, 82, .55); background: #fffdf9; color: #2a1a2e; font-size: 15px; transition: border-color .15s, box-shadow .15s }
+  .account .acc-panel .acc-form input:focus, .account .acc-panel .acc-form select:focus { outline: 0; border-color: #c6a052; box-shadow: 0 0 0 4px rgba(198, 160, 82, .22) }
+  .account .acc-panel .acc-form input.ro { background: #f7f1e6; color: #6b5a70 }
+  .account .acc-panel .acc-form .btn.dark { justify-self: start; margin-top: 6px; min-width: 220px; height: 50px; border-radius: 999px; border: 1px solid #c6a052; background: linear-gradient(135deg, #4a1550, #330533); color: #f3e3c8; letter-spacing: .24em; font-weight: 700; box-shadow: 0 8px 20px rgba(51, 5, 51, .25) }
+  .account .acc-panel .acc-form .btn.dark:hover { background: linear-gradient(135deg, #5a1560, #3d0a3d); box-shadow: 0 10px 24px rgba(51, 5, 51, .32) }
+}

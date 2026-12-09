@@ -6,6 +6,7 @@ import { isEmbed, parseVideo } from '../lib/media';
 import AdminShell, { Icon } from '../components/AdminShell';
 import Modal from '../components/Modal';
 import StaffOnly from '../components/StaffOnly';
+import { CategoryCovers } from './AdminMedia';
 
 // Categories ("Taxonomy") and Instagram Reels panels, in the shared admin layout. Authorization is enforced by the API.
 function useGate() {
@@ -119,6 +120,7 @@ export function AdminCategories() {
             </div>))}
         </div>
       </div>
+      <div className="adm" style={{ marginTop: 18 }}><CategoryCovers /></div>
       {edit && <PiecesModal kind={edit.kind} item={edit.item} onClose={() => setEdit(null)} onDone={() => { toast('Saved.'); load(); loadCatalog?.() }} />}
       {modal && <AddModal kind={modal} onClose={() => setModal(null)} onDone={() => { toast(modal === 'category' ? 'Category added.' : 'Category added.'); load(); loadCatalog?.() }} />}
     </AdminShell>

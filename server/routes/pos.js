@@ -247,7 +247,8 @@ export default function pos({ db, auth }) {
   }));
   r.patch('/pos/sales/:invoice', manager, wrap(async (req, res) => {
     const d = z.object({ customerName: text(120).optional(), customerPhone: text(20).optional(), customerAddress: text(300).optional(), billDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(), notes: text(300).optional(),
-      items: z.array(z.object({ id: z.number().int(), quantity: z.number().int().min(0).max(9999), unitPrice: z.number().int().min(0).optional() })).max(100).optional(),
+      items: z.array(z.object({ id: z.number().int(), quantity: z.number().int().min(0).max(9999), unitPrice: z.number().int().min(0).optional(), taxRate: z.number().int().min(0).max(28).optional() })).max(100).optional(),
+      billing: z.object({ isGst: z.boolean().optional(), gstRate: z.number().int().min(0).max(28).nullable().optional(), gstInclusive: z.boolean().optional(), discountType: z.enum(['percent', 'fixed']).optional(), discountValue: z.number().int().min(0).optional(), deliveryFee: z.number().int().min(0).optional() }).optional(),
       addItems: z.array(z.object({ variantId: z.number().int().positive(), qty: z.number().int().min(1).max(999) })).max(50).optional(), // new lines from inventory
       payment: z.object({ mode: z.enum(['cash', 'upi', 'card', 'split']), split: z.object({ cash: z.number().int().min(0).nullable().optional(), upi: z.number().int().min(0).nullable().optional(), card: z.number().int().min(0).nullable().optional() }).optional() }).optional() }).parse(req.body);
     res.json(await editSale(db, req.user, req.params.invoice, d));

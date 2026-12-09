@@ -394,7 +394,7 @@ function ProductEditor({ product: start, categories, onClose, onDone, onPhotos }
       toast(editing ? 'Product saved.' : 'Product added to the catalog.'); onDone(); onClose();
     } catch (x) { setErr(x.issues?.[0] ? `${x.issues[0].path}: ${x.issues[0].message}` : x.message) } finally { setBusy(false) }
   };
-  const pickFiles = list => setFiles(fs => [...fs, ...[...list].filter(x => /^image\//.test(x.type)).map(file => ({ file, url: URL.createObjectURL(file) }))].slice(0, 8));
+  const pickFiles = list => { const all = [...list]; const good = all.filter(x => /^image\//.test(x.type) || /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(x.name)); if (all.length && !good.length) setErr('Please choose photos (JPG, PNG or WebP).'); else setErr(); setFiles(fs => [...fs, ...good.map(file => ({ file, url: URL.createObjectURL(file) }))].slice(0, 8)) };
   return (
     <div className="dpos-modal" role="dialog" aria-modal="true" aria-label={editing ? 'Edit product' : 'Add product'} onMouseDown={e => e.target === e.currentTarget && onClose()}>
       <form className="dpos-sheet pe2" onSubmit={submit}>
@@ -410,7 +410,7 @@ function ProductEditor({ product: start, categories, onClose, onDone, onPhotos }
               {editing ? <ProductPhotos product={product} onChanged={() => { reload() }} /> : (
                 <div className="pe2-ph">{files.map((x, i) => <span key={i} className="pe2-th"><img src={x.url} alt="" /><button type="button" aria-label="Remove photo" onClick={() => setFiles(fs => fs.filter((_, n) => n !== i))}>✕</button></span>)}
                   <button type="button" className="pe2-plus" aria-label="Add photos" onClick={() => fileIn.current.click()}>+</button>
-                  <input ref={fileIn} type="file" hidden multiple accept="image/jpeg,image/png,image/webp" onChange={e => { pickFiles(e.target.files); e.target.value = '' }} /></div>)}
+                  <input ref={fileIn} type="file" hidden multiple accept="image/*" onChange={e => { pickFiles(e.target.files); e.target.value = '' }} /></div>)}
           </section>
           </div>
           <div className="pe2-r">

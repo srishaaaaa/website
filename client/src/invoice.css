@@ -178,3 +178,11 @@ html:has(.inv-page), html:has(.inv-page) body { background: #f6f6f7 }
 .inv-th, .inv-th *, .inv-th small, .inv-th .muted, .inv-th .paysub, .inv-th [class*="muted"] { color: #000 !important; opacity: 1 !important }
 .inv-th .inv-k-muted, .inv-th .bsum-muted, .inv-th .bsum-paysub, .inv-th .bsum-pay { color: #000 !important }
 .inv-btn.dark { background: #330533 !important; border-color: #330533 !important }
+
+/* Thermal bill: neat columns — long labels wrap on their own, amounts stay top-right on one line, sub-rows indent under their parent */
+.inv-th .inv-tr { align-items: flex-start !important; gap: 10px !important; margin: 2px 0 }
+.inv-th .inv-tr > span:first-child { text-wrap: balance; max-width: 68% }
+.inv-th .inv-tr .nm { max-width: none; text-wrap: auto }
+.inv-th .inv-tr.sub { padding-left: 10px !important; opacity: 1 !important; font-size: .9em }
+.inv-th .inv-tr.sub > span:first-child { max-width: 75% }
+.inv-th .inv-tr.b { margin-top: 5px }

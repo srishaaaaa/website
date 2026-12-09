@@ -267,7 +267,7 @@ div.dpos .dpos-pg { display: inline-flex !important; align-items: center !import
 div.dpos .dpos-pg .lab { font-size: 10.5px !important; font-weight: 800 !important; letter-spacing: .1em !important; text-transform: uppercase; color: #17131a !important; margin: 0 6px 0 0 !important; white-space: nowrap }
 div.dpos .dpos-pg > button { height: 30px !important; padding: 0 12px !important; border-radius: 999px !important; font-size: 11px !important; font-weight: 800 !important; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; line-height: 1 }
 div.dpos .dpos-pg > button.on { background: #330533 !important; color: #fff !important }
-div.dpos .dpos-pg:not(:has(button)) { display: none !important }
+div.dpos .dpos-pg:not(.dates):not(:has(button)) { display: none !important }
 .msr-charge { display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
 .msr-charge .msr-amt { width: 140px; display: inline-flex; align-items: center; gap: 6px } .msr-charge .msr-amt em { font-style: normal; font-weight: 700; color: #5a1560 }
 .msr-charge .msr-amt input { height: 34px; width: 100%; padding: 0 10px }
@@ -1687,3 +1687,8 @@ html body div.dpos .advt .advt-date { width: 128px; padding: 0 8px }
 html body div.dpos .advt .dpos-rowact { gap: 4px !important }
 html body div.dpos .advt .dpos-rowact .ra { width: 30px !important; height: 30px !important; min-width: 30px !important }
 html body div.dpos .dpos-titlebar .advh-dates input { width: 134px !important }
+/* custom dates (From / To) shown next to the period pills */
+div.dpos .dpos-pg.dates { display: inline-flex !important; height: 40px !important; padding: 0 14px !important; gap: 12px !important }
+div.dpos .dpos-pg.dates label { display: inline-flex; align-items: center; gap: 6px }
+div.dpos .dpos-pg.dates .lab { margin: 0 !important }
+div.dpos .dpos-pg.dates input { border: 0 !important; background: transparent !important; height: 28px; font-size: 12px; font-weight: 800; color: #17131a; padding: 0 2px; width: auto }

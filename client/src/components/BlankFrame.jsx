@@ -4,7 +4,7 @@ import { Emblem } from './Wordmark';
 
 // A deliberately blank, tasteful frame that holds the place of a photograph or video the boutique will add.
 // Visitors see a soft empty frame; staff also see where to add it.
-export default function BlankFrame({ label = 'Photo', hint, className = '', kind = 'photo', to = '/admin/storefront', where = 'Storefront images' }) {
+export default function BlankFrame({ label = 'Photo', hint, className = '', kind = 'photo', to = '/admin/categories', where = 'Categories' }) {
   const { user } = useApp();
   const staff = ['owner', 'admin'].includes(user?.role);
   return (

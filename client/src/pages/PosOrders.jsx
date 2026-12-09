@@ -150,66 +150,124 @@ export function QuickDetails({ row, sale, onClose }) {
     items={(sale?.items || []).map(i => ({ name: i.name, note: varText(i), qty: i.quantity, unit: i.unitPrice, total: i.lineTotal }))} />;
 }
 
-// Correct an invoice after billing: customer details, date and note (amounts, items and stock stay as billed).
+// Edit a bill after billing: everything the Billing panel has (customer, items, GST, discount, delivery, payment, notes) with a live bill total.
+const dType0 = s => s.discountType === 'percent' ? s.discountValue : s.discountValue / 100;
 function EditInvoice({ sale, onClose, onSaved }) {
   const [f, setF] = useState({ customerName: sale.customerName || '', customerPhone: sale.customerPhone || '', customerAddress: sale.customerAddress || '', billDate: sale.billDate || todayStr(), notes: sale.notes || '' });
   const canItems = !sale.isWeb && !sale.returns?.length && !sale.web_order_id;
-  const [rows, setRows] = useState((sale.items || []).map(i => ({ id: i.id, name: i.name, variant: i.variant, qty: String(i.quantity), price: String(i.unitPrice / 100), q0: i.quantity, p0: i.unitPrice, stocked: i.stocked })));
+  const incl0 = !!sale.taxInclusive;
+  // prices are shown as the customer sees them: GST-inclusive bills keep gross prices
+  const gross = i => incl0 ? Math.round((i.lineTotal + (i.tax || 0)) / i.quantity) : i.unitPrice;
+  const [rows, setRows] = useState((sale.items || []).map(i => ({ id: i.id, name: i.name, variant: i.variant, qty: String(i.quantity), price: String(gross(i) / 100), rate: String(i.taxRate ?? 0), q0: i.quantity, p0: gross(i), r0: Number(i.taxRate ?? 0) })));
+  const [isGst, setIsGst] = useState(!!sale.isGst); const [incl, setIncl] = useState(incl0);
+  const [flat, setFlat] = useState(sale.gstRate != null ? String(sale.gstRate) : '');
+  const [dType, setDType] = useState(sale.discountType || 'fixed'); const [dVal, setDVal] = useState(sale.discountValue ? String(dType0(sale)) : '');
+  const [ship, setShip] = useState(sale.deliveryFee ? String(sale.deliveryFee / 100) : '');
   const [mode, setMode] = useState(sale.paymentMode); const [sOn, setSOn] = useState(['cash', 'upi']); const [sAmt, setSAmt] = useState('');
   const [busy, setBusy] = useState(false); const [err, setErr] = useState();
-  // new lines from inventory: search, tap to add, set the quantity
   const [adds, setAdds] = useState([]); const [q, setQ] = useState(''); const [found, setFound] = useState([]);
   useEffect(() => {
     if (!q.trim()) { setFound([]); return }
     const t = setTimeout(() => api('/admin/pos/catalog?q=' + encodeURIComponent(q.trim())).then(r => setFound((r || []).slice(0, 8))).catch(() => setFound([])), 200);
     return () => clearTimeout(t);
   }, [q]);
-  const addLine = v => { setAdds(a => a.some(x => x.variantId === v.variantId) ? a.map(x => x.variantId === v.variantId ? { ...x, qty: String(Math.min(v.stock, (parseInt(x.qty, 10) || 0) + 1)) } : x) : [...a, { ...v, qty: '1' }]); setQ(''); setFound([]) };
-  const toQ = v => Math.max(0, parseInt(v, 10) || 0), toP = v => { const n = Math.round(parseFloat(String(v).replace(/,/g, '')) * 100); return Number.isFinite(n) && n >= 0 ? n : 0 };
+  const addLine = v => { setAdds(a => a.some(x => x.variantId === v.variantId) ? a.map(x => x.variantId === v.variantId ? { ...x, qty: String(Math.min(v.stock, (parseInt(x.qty, 10) || 0) + 1)) } : x) : [...a, { ...v, qty: '1', rate: String(v.taxRate ?? 0) }]); setQ(''); setFound([]) };
+  const toQ = v => Math.max(0, parseInt(v, 10) || 0), toP = v => { const n = Math.round(parseFloat(String(v).replace(/,/g, '')) * 100); return Number.isFinite(n) && n >= 0 ? n : 0 }, toR = v => Math.min(28, toQ(v));
   const addsOk = adds.filter(a => toQ(a.qty) > 0);
-  const changed = canItems && (rows.some(r => toQ(r.qty) !== r.q0 || toP(r.price) !== r.p0) || addsOk.length > 0);
-  const sub = rows.reduce((t, r) => t + toQ(r.qty) * toP(r.price), 0) + addsOk.reduce((t, a) => t + toQ(a.qty) * a.price, 0), sub0 = rows.reduce((t, r) => t + r.q0 * r.p0, 0);
+  const flatN = flat === '' ? null : toR(flat);
+  const dv = dType === 'percent' ? Math.min(100, toQ(dVal)) : toP(dVal), fee = toP(ship);
+  const lines = [...rows.map(r => ({ price: toP(r.price), qty: toQ(r.qty), rate: toR(r.rate) })), ...addsOk.map(a => ({ price: a.price, qty: toQ(a.qty), rate: toR(a.rate) }))].filter(l => l.qty > 0);
+  // live bill total: the same maths as the Billing panel and the server
+  const bill = (() => {
+    const subtotal = lines.reduce((s, l) => s + l.price * l.qty, 0);
+    const discount = Math.min(subtotal, dType === 'percent' ? Math.round(subtotal * dv / 100) : dv);
+    let tax = 0, net = subtotal;
+    if (isGst) for (const l of lines) {
+      const g = l.price * l.qty, share = subtotal ? Math.floor(discount * g / subtotal) : 0, r = flatN ?? l.rate;
+      const t = incl ? Math.round((g - share) * r / (100 + r)) : Math.round((g - share) * r / 100);
+      tax += t; if (incl) net -= t;
+    }
+    return { subtotal: net, discount, tax, total: net - discount + tax + fee };
+  })();
+  const total0 = sale.total;
+  const itemsChanged = canItems && (rows.some(r => toQ(r.qty) !== r.q0 || toP(r.price) !== r.p0 || (isGst && toR(r.rate) !== r.r0)) || addsOk.length > 0);
+  const billChanged = canItems && (isGst !== !!sale.isGst || (isGst && (incl !== incl0 || flatN !== (sale.gstRate ?? null))) || dType !== (sale.discountType || 'fixed') || dv !== (sale.discountValue || 0) || fee !== (sale.deliveryFee || 0));
+  const changed = itemsChanged || billChanged;
+  const split = ({ cash: 'Cash', upi: 'GPay / UPI', card: 'Card' });
   const save = async e => {
     e.preventDefault(); setBusy(true); setErr();
     try {
       const body = { ...f, customerName: f.customerName.trim(), customerPhone: f.customerPhone.trim(), customerAddress: f.customerAddress.trim(), notes: f.notes.trim() };
-      if (changed) { body.items = rows.map(r => ({ id: r.id, quantity: toQ(r.qty), unitPrice: toP(r.price) })); body.payment = mode === 'split' ? { mode, split: { cash: 0, upi: 0, card: 0, ...Object.fromEntries(sOn.map((k, n) => [k, n === 0 ? toP(sAmt) : null])) } } : { mode }; if (addsOk.length) body.addItems = addsOk.map(a => ({ variantId: a.variantId, qty: toQ(a.qty) })) }
+      if (changed) {
+        body.items = rows.map(r => ({ id: r.id, quantity: toQ(r.qty), unitPrice: toP(r.price), ...(isGst ? { taxRate: toR(r.rate) } : {}) }));
+        body.billing = { isGst, gstRate: isGst ? flatN : null, gstInclusive: isGst && incl, discountType: dType, discountValue: dv, deliveryFee: fee };
+        body.payment = mode === 'split' ? { mode, split: { cash: 0, upi: 0, card: 0, ...Object.fromEntries(sOn.map((k, n) => [k, n === 0 ? toP(sAmt) : null])) } } : { mode };
+        if (addsOk.length) body.addItems = addsOk.map(a => ({ variantId: a.variantId, qty: toQ(a.qty) }));
+      }
       onSaved(await api('/admin/pos/sales/' + encodeURIComponent(sale.invoiceNo), { method: 'PATCH', body }));
     } catch (x) { setErr(x.issues?.[0]?.message || x.message); setBusy(false) }
   };
+  const sec = (t, kids, cls = '') => <section className={'ei-card ' + cls}><h4>{t}</h4>{kids}</section>;
+  const g = isGst ? ' g' : '';
   return (
-    <Modal title={`Edit invoice ${sale.invoiceNo}`} sub={canItems ? 'Change details, quantities or prices. Stock updates by itself.' : 'Details only: this bill has returns or is a website order (use Return for its items).'} onClose={onClose}>
-      <form onSubmit={save} className="ei-form">
-        <div className="ei-grid">
-          <label className="f">Customer name<input value={f.customerName} onChange={e => setF({ ...f, customerName: e.target.value })} /></label>
-          <label className="f">Mobile number<input inputMode="tel" value={f.customerPhone} onChange={e => setF({ ...f, customerPhone: e.target.value })} /></label>
-          <label className="f">Bill date<input type="date" max={todayStr()} value={f.billDate} onChange={e => setF({ ...f, billDate: e.target.value || todayStr() })} /></label>
-          <label className="f">Address<input value={f.customerAddress} onChange={e => setF({ ...f, customerAddress: e.target.value })} /></label>
-        </div>
-        {canItems && <div className="ei-items"><b className="ei-h">Items</b>
-          {rows.map((r, n) => <div className="ei-row" key={r.id}>
-            <span className="ei-n">{r.name}{r.variant?.size ? <small> · {r.variant.size}{r.variant.color && r.variant.color !== 'Default' ? ', ' + r.variant.color : ''}</small> : null}</span>
-            <label>Qty<input type="number" min="0" inputMode="numeric" value={r.qty} onChange={e => setRows(x => x.map((y, k) => k === n ? { ...y, qty: e.target.value } : y))} aria-label={`Quantity of ${r.name}`} /></label>
-            <label>Price ₹<input inputMode="decimal" value={r.price} onChange={e => setRows(x => x.map((y, k) => k === n ? { ...y, price: e.target.value } : y))} aria-label={`Price of ${r.name}`} /></label>
-            <span className="ei-t">{inr(toQ(r.qty) * toP(r.price))}<button type="button" className="ei-del" title="Remove this line" aria-label={`Remove ${r.name}`} onClick={() => setRows(x => x.map((y, k) => k === n ? { ...y, qty: '0' } : y))}>✕</button></span></div>)}
-          {adds.map((a, n) => <div className="ei-row ei-new" key={a.variantId}>
-            <span className="ei-n">{a.name}<small> · {a.size}{a.color && a.color !== 'Default' ? ', ' + a.color : ''} · <em>new</em></small></span>
-            <label>Qty<input type="number" min="0" max={a.stock} inputMode="numeric" value={a.qty} onChange={e => setAdds(x => x.map((y, k) => k === n ? { ...y, qty: e.target.value } : y))} aria-label={`Quantity of ${a.name}`} /></label>
-            <span className="ei-price">{inr(a.price)}</span>
-            <span className="ei-t">{inr(toQ(a.qty) * a.price)}<button type="button" className="ei-del" aria-label={`Remove ${a.name}`} onClick={() => setAdds(x => x.filter((_, k) => k !== n))}>✕</button></span></div>)}
-          <div className="ei-add">
-            <label className="ei-search"><span>+ Add from inventory</span><input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search product, colour or code…" aria-label="Search inventory to add an item" /></label>
+    <Modal title={`Edit bill · ${sale.invoiceNo}`} sub={canItems ? 'Change anything on the bill. Stock, GST and totals update by themselves.' : 'Details only: this bill has returns or is a website order (use Return for its items).'} onClose={onClose}>
+      <form onSubmit={save} className="ei-form ei-two">
+        <div className="ei-colL">
+          {sec('Customer', <div className="ei-grid">
+            <label className="f">Name<input value={f.customerName} onChange={e => setF({ ...f, customerName: e.target.value })} /></label>
+            <label className="f">Mobile<input inputMode="tel" value={f.customerPhone} onChange={e => setF({ ...f, customerPhone: e.target.value })} /></label>
+            <label className="f">Bill date<input type="date" max={todayStr()} value={f.billDate} onChange={e => setF({ ...f, billDate: e.target.value || todayStr() })} /></label>
+            <label className="f">Address<input value={f.customerAddress} onChange={e => setF({ ...f, customerAddress: e.target.value })} /></label>
+          </div>)}
+          {canItems && sec('Add product', <div className="ei-add">
+            <label className="ei-search"><input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search name, colour or barcode…" aria-label="Search inventory to add an item" /></label>
             {found.length > 0 && <ul className="ei-found">{found.map(v => <li key={v.variantId}><button type="button" disabled={v.stock < 1} onClick={() => addLine(v)}>
               <span><b>{v.name}</b><small>{v.size}{v.color && v.color !== 'Default' ? ` · ${v.color}` : ''} · {v.stock < 1 ? 'Out of stock' : `${v.stock} in stock`}</small></span><em>{inr(v.price)}</em></button></li>)}</ul>}
             {q.trim() && !found.length && <p className="ei-none">No matching products in stock.</p>}
-          </div>
-          <p className="ei-note">Set quantity to 0 to remove a line. {changed ? <b>Items total {inr(sub0)} → {inr(sub)}; GST and discount are recalculated and stock is adjusted.</b> : 'Stock follows any change you make.'}</p>
-          {changed && <div className="ei-pay"><span>Bill is now paid by</span>{[['cash', 'Cash'], ['upi', 'GPay / UPI'], ['card', 'Card'], ['split', 'Split']].map(([k, l]) => <button type="button" key={k} className={mode === k ? 'on' : ''} onClick={() => setMode(k)}>{l}</button>)}</div>}
-          {changed && mode === 'split' && <div className="ei-split"><span>Split between</span>{[['cash', 'Cash'], ['upi', 'GPay / UPI'], ['card', 'Card']].map(([k, l]) => <button type="button" key={k} className={sOn.includes(k) ? 'on' : ''} onClick={() => setSOn(o => o.includes(k) ? (o.length > 2 ? o.filter(x => x !== k) : o) : [...o.slice(-1), k])}>{sOn.includes(k) ? '✓ ' : ''}{l}</button>)}<label>{({ cash: 'Cash', upi: 'GPay / UPI', card: 'Card' })[sOn[0]]} ₹<input inputMode="decimal" value={sAmt} onChange={e => setSAmt(e.target.value)} placeholder="0.00" /></label><small>{({ cash: 'Cash', upi: 'GPay / UPI', card: 'Card' })[sOn[1]]} takes the rest of the new total.</small></div>}
-        </div>}
-        <label className="f">Note shown on the bill<textarea rows={2} maxLength={300} value={f.notes} onChange={e => setF({ ...f, notes: e.target.value })} /></label>
+          </div>)}
+          {canItems && sec('Products on this bill', <div className="ei-items">
+            <div className={'ei-row ei-head' + g}><span>Item</span>{isGst && <span>GST %</span>}<span>Qty</span><span>Price ₹</span><span>Total</span></div>
+            {rows.map((r, n) => <div className={'ei-row' + g} key={r.id}>
+              <span className="ei-n">{r.name}{r.variant?.size ? <small> · {r.variant.size}{r.variant.color && r.variant.color !== 'Default' ? ', ' + r.variant.color : ''}</small> : null}</span>
+              {isGst && <input type="number" min="0" max="28" value={flatN != null ? flatN : r.rate} disabled={flatN != null} onChange={e => setRows(x => x.map((y, k) => k === n ? { ...y, rate: e.target.value } : y))} aria-label={`GST % of ${r.name}`} />}
+              <input type="number" min="0" inputMode="numeric" value={r.qty} onChange={e => setRows(x => x.map((y, k) => k === n ? { ...y, qty: e.target.value } : y))} aria-label={`Quantity of ${r.name}`} />
+              <input inputMode="decimal" value={r.price} onChange={e => setRows(x => x.map((y, k) => k === n ? { ...y, price: e.target.value } : y))} aria-label={`Price of ${r.name}`} />
+              <span className="ei-t">{inr(toQ(r.qty) * toP(r.price))}<button type="button" className="ei-del" title="Remove this line" aria-label={`Remove ${r.name}`} onClick={() => setRows(x => x.map((y, k) => k === n ? { ...y, qty: '0' } : y))}>✕</button></span></div>)}
+            {adds.map((a, n) => <div className={'ei-row ei-new' + g} key={a.variantId}>
+              <span className="ei-n">{a.name}<small> · {a.size}{a.color && a.color !== 'Default' ? ', ' + a.color : ''} · <em>new</em></small></span>
+              {isGst && <input type="number" min="0" max="28" value={flatN != null ? flatN : a.rate} disabled={flatN != null} onChange={e => setAdds(x => x.map((y, k) => k === n ? { ...y, rate: e.target.value } : y))} aria-label={`GST % of ${a.name}`} />}
+              <input type="number" min="0" max={a.stock} inputMode="numeric" value={a.qty} onChange={e => setAdds(x => x.map((y, k) => k === n ? { ...y, qty: e.target.value } : y))} aria-label={`Quantity of ${a.name}`} />
+              <span className="ei-price">{inr(a.price)}</span>
+              <span className="ei-t">{inr(toQ(a.qty) * a.price)}<button type="button" className="ei-del" aria-label={`Remove ${a.name}`} onClick={() => setAdds(x => x.filter((_, k) => k !== n))}>✕</button></span></div>)}
+            <p className="ei-note">Quantity 0 removes a line.</p>
+          </div>)}
+        </div>
+        <div className="ei-colR">
+          {canItems && sec('Charges', <div className="ei-grid">
+            <label className="f">Delivery charge ₹<input inputMode="decimal" value={ship} onChange={e => setShip(e.target.value)} placeholder="0" /></label>
+            <label className="f">Manual discount<span className="ei-dd"><select value={dType} onChange={e => setDType(e.target.value)} aria-label="Discount type"><option value="fixed">₹</option><option value="percent">%</option></select><input inputMode="decimal" value={dVal} onChange={e => setDVal(e.target.value)} placeholder="0" /></span></label>
+          </div>)}
+          {canItems && sec('Invoice type', <div className="ei-gst">
+            <div className="ei-seg"><button type="button" className={!isGst ? 'on' : ''} onClick={() => setIsGst(false)}>Non-GST</button><button type="button" className={isGst ? 'on' : ''} onClick={() => setIsGst(true)}>GST invoice</button></div>
+            {isGst && <><label className="ei-chk"><input type="checkbox" checked={incl} onChange={e => setIncl(e.target.checked)} /> Prices include GST</label>
+              <label className="f">GST % for whole bill<input type="number" min="0" max="28" value={flat} onChange={e => setFlat(e.target.value)} placeholder="Per product" /></label></>}
+          </div>)}
+          {canItems && changed && sec('Payment', <>
+            <div className="ei-pay">{[['cash', 'Cash'], ['upi', 'UPI'], ['card', 'Card'], ['split', 'Split']].map(([k, l]) => <button type="button" key={k} className={mode === k ? 'on' : ''} onClick={() => setMode(k)}>{l}</button>)}</div>
+            {mode === 'split' && <div className="ei-split"><span>Split between</span>{Object.keys(split).map(k => <button type="button" key={k} className={sOn.includes(k) ? 'on' : ''} onClick={() => setSOn(o => o.includes(k) ? (o.length > 2 ? o.filter(x => x !== k) : o) : [...o.slice(-1), k])}>{sOn.includes(k) ? '✓ ' : ''}{split[k]}</button>)}<label>{split[sOn[0]]} ₹<input inputMode="decimal" value={sAmt} onChange={e => setSAmt(e.target.value)} placeholder="0.00" /></label><small>{split[sOn[1]]} takes the rest.</small></div>}
+          </>)}
+          {sec('Notes', <textarea rows={2} maxLength={300} value={f.notes} onChange={e => setF({ ...f, notes: e.target.value })} placeholder="Shown on the bill" />)}
+          {canItems && sec('Bill total', <div className="ei-sum">
+            <p><span>Subtotal</span><b>{inr(bill.subtotal)}</b></p>
+            {bill.discount > 0 && <p><span>Discount</span><b>− {inr(bill.discount)}</b></p>}
+            {isGst && <p><span>GST</span><b>{inr(bill.tax)}</b></p>}
+            {fee > 0 && <p><span>Delivery</span><b>{inr(fee)}</b></p>}
+            <p className="tot"><span>Total</span><b>{inr(bill.total)}</b></p>
+            {changed && bill.total !== total0 && <small>Was {inr(total0)}</small>}
+          </div>, 'ei-totalc')}
+        </div>
         {err && <p className="dpos-err" role="alert">{err}</p>}
-        <div className="ei-foot"><span className="ei-hint">Exchange? Use <b>Return</b> and tick “This is an exchange”: the return invoice is made and a new bill opens.</span><button type="button" className="dpos-btn ghost" onClick={onClose}>Cancel</button><button className="dpos-btn" disabled={busy}>{busy ? 'Saving…' : 'Save changes'}</button></div>
+        <div className="ei-foot"><span className="ei-hint">Exchange? Use <b>Return</b> and tick “This is an exchange”.</span><button type="button" className="dpos-btn ghost" onClick={onClose}>Cancel</button><button className="dpos-btn" disabled={busy}>{busy ? 'Saving…' : 'Save changes'}</button></div>
       </form>
     </Modal>
   );
@@ -404,13 +462,13 @@ function AdvanceDetail({ code, manager, onClose, onChanged, onBilled }) {
 }
 
 // Period pills with the From / To dates always shown (the header row of Advance Orders).
-const ADV_PERIODS = [['all', 'All time'], ['today', 'Today'], ['week', 'This week'], ['month', 'This month'], ['year', 'This year']];
+const ADV_PERIODS = [['all', 'All time'], ['today', 'Today'], ['week', 'This week'], ['month', 'This month'], ['year', 'This year'], ['custom', 'Custom']];
 function PeriodDates({ value, onChange }) {
   return (
     <div className="advh-per">
       <div className="advh-pills" role="radiogroup" aria-label="Period"><span>PERIOD:</span>{ADV_PERIODS.map(([p, l]) => <button key={p} type="button" role="radio" aria-checked={value.p === p} className={value.p === p ? 'on' : ''} onClick={() => onChange(chipValue(p))}>{l}</button>)}</div>
-      <div className="advh-dates"><label>FROM:<input type="date" max={todayStr()} value={value.from || ''} onChange={e => onChange({ ...value, p: 'custom', from: e.target.value })} aria-label="From date" /></label>
-        <label>TO:<input type="date" max={todayStr()} value={value.to || ''} onChange={e => onChange({ ...value, p: 'custom', to: e.target.value })} aria-label="To date" /></label></div>
+      {value.p === 'custom' && <div className="advh-dates"><label>FROM:<input type="date" max={todayStr()} value={value.from || ''} onChange={e => onChange({ ...value, p: 'custom', from: e.target.value })} aria-label="From date" /></label>
+        <label>TO:<input type="date" max={todayStr()} value={value.to || ''} onChange={e => onChange({ ...value, p: 'custom', to: e.target.value })} aria-label="To date" /></label></div>}
     </div>
   );
 }

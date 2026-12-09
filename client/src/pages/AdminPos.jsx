@@ -267,11 +267,11 @@ function Billing({ channel, shop, onSale, onAdvance }) {
         <div className="dpos-catline ln-cols"><div className="ln-name"><b>{l.name}</b><div className="ln-meta">{l.detail && <span className="ln-chip">{l.detail}</span>}<span className={`ln-chip ${l.stock < 3 ? 'low' : 'ok'}`}>{l.stock} in stock</span></div>{l.sku && <div className="ln-sku" title={l.sku}>{l.sku}</div>}</div><span className="ln-price">{inr(l.price)}</span>{isGst && <select className="dpos-ln-gst" aria-label={`GST rate for ${l.name}`} value={l.taxRate ?? 0} onChange={e => patch(l.key, { taxRate: +e.target.value })}>{GST_RATES.map(r => <option key={r} value={r}>{r}% GST</option>)}</select>}</div>
       )}
       {l.measure && <div className="msr-line"><span className="msr-sum">{measureSummary(l.measure)}</span></div>}
-      <div style={{ display: 'flex', gap: 8, alignItems: 'center', justifySelf: 'end' }}>
+      <div className="ln-end">
         <div className="dpos-qty"><button aria-label="Decrease quantity" onClick={() => setQty(l, l.qty - 1)}>−</button>
           <input aria-label="Quantity" inputMode="numeric" value={l.qty} onChange={e => setQty(l, +e.target.value)} /><button aria-label="Increase quantity" onClick={() => setQty(l, l.qty + 1)}>+</button></div>
-        {!ws && <button type="button" className={`bp-ruler ${l.measure ? 'on' : ''}`} title={l.measure ? 'Measurements added: click to edit' : 'Add measurements (stitching)'} aria-label={l.measure ? 'Edit measurements' : 'Add measurements'} onClick={() => setMeasureFor(l.key)}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21z" /><path d="M7 13l2 2M10 10l2 2M13 7l2 2" /></svg>{l.measure && <i aria-hidden="true">✓</i>}</button>}
-        <button className="bp-trash" aria-label="Remove item" onClick={() => lines.length === 1 ? setLines([blankCustom()]) : drop(l.key)}><Icon n="trash" size={20} /></button>
+        <div className="ln-acts">{!ws && <button type="button" className={`bp-ruler ${l.measure ? 'on' : ''}`} title={l.measure ? 'Measurements added: click to edit' : 'Add measurements (stitching)'} aria-label={l.measure ? 'Edit measurements' : 'Add measurements'} onClick={() => setMeasureFor(l.key)}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21z" /><path d="M7 13l2 2M10 10l2 2M13 7l2 2" /></svg>{l.measure && <i aria-hidden="true">✓</i>}</button>}
+        <button className="bp-trash" aria-label="Remove item" onClick={() => lines.length === 1 ? setLines([blankCustom()]) : drop(l.key)}><Icon n="trash" size={20} /></button></div>
       </div>
     </div>));
 
@@ -300,7 +300,7 @@ function Billing({ channel, shop, onSale, onAdvance }) {
               {!ws && <button className="bp-hb" onClick={() => setCatOpen(true)}><Icon n="box" size={15} />FROM CATALOG</button>}
               <button className="bp-hb tint" onClick={() => setLines(ls => [...ls, blankCustom()])}><Icon n="plus" size={15} />ADD {ws ? 'ITEM' : 'CUSTOM ITEM'}</button></div></div>
           {ws && <datalist id="dpos-ws-list">{wsItems.map(i => <option key={i.id} value={[i.code, i.company, i.colour].filter(Boolean).join(' · ')} />)}</datalist>}
-          {lines.length ? <div className={`dpos-lines bp-lines ${isGst ? 'gst' : ''}`}><div className="dpos-lh"><span>ITEM NAME / DESCRIPTION</span><span>PRICE (₹)</span>{isGst && <span>GST</span>}<span>QTY</span></div>{lineEls}</div> : <Empty>{ws ? 'No items yet.' : 'No items yet. Press Catalog to pick products, or add a service or custom item.'}</Empty>}
+          {lines.length ? <div className={`dpos-lines bp-lines ${isGst ? 'gst' : ''}`}><div className="dpos-lh"><span>ITEM NAME / DESCRIPTION</span><span>PRICE (₹)</span>{isGst && <span>GST</span>}<span>QTY</span><span /></div>{lineEls}</div> : <Empty>{ws ? 'No items yet.' : 'No items yet. Press Catalog to pick products, or add a service or custom item.'}</Empty>}
           {catOpen && <CatalogPicker onClose={() => setCatOpen(false)} onPick={addMany} />}
           {measureLine && <MeasureModal value={measureLine.measure} charge={lines.find(x => x.chargeFor === measureLine.key)?.priceStr || ''} onClose={() => setMeasureFor(null)} onSave={(m, charge) => {
             // the extra stitching charge is its own bill line, linked to the item it is for
@@ -338,20 +338,16 @@ function Billing({ channel, shop, onSale, onAdvance }) {
           </div>
           <label className="f bp-note">Note (optional)<input value={notes} onChange={e => setNotes(e.target.value)} maxLength={500} placeholder="Shown on the bill" /></label>
           <div className="dpos-ledger">
-            <div className="dpos-lrow"><span>Subtotal ({priced.reduce((t, l) => t + l.qty, 0)} items) {isGst && <small className="dpos-excl">EXCL. GST</small>}</span><b>{inr(bill.subtotal)}</b></div>
-            {bill.discount > 0 && <div className="dpos-lrow"><span>Discount</span><span>− {inr(bill.discount)}</span></div>}
             <div className="dpos-lrow"><span>Delivery</span><input aria-label="Delivery charge in rupees" inputMode="decimal" value={delivery} onChange={e => setDelivery(e.target.value)} placeholder="0" /></div>
             {(shop?.deliveryPresets || []).length > 0 && <div className="dpos-lrow"><span className="muted small">Quick pick</span><select aria-label="Delivery quick pick" value="" onChange={e => e.target.value !== '' && setDelivery(rupees(+e.target.value))}><option value="">Choose…</option>{shop.deliveryPresets.map((p, i) => <option key={i} value={p.fee}>{p.name} · {inr(p.fee)}</option>)}</select></div>}
           </div>
           <div className="dpos-two" role="radiogroup" aria-label="Invoice type">
             <button role="radio" aria-checked={!isGst} className={!isGst ? 'on' : ''} onClick={() => { gstTouched.current = true; setIsGst(false) }}>Non-GST bill</button>
             <button role="radio" aria-checked={isGst} className={isGst ? 'on' : ''} onClick={() => { gstTouched.current = true; setIsGst(true) }}>GST invoice</button></div>
-          {isGst && <>
-            <label className="dpos-incl"><input type="checkbox" checked={inclusive} onChange={e => { setInclusive(e.target.checked); try { localStorage.setItem('dhanya.gstIncl', e.target.checked ? '1' : '0') } catch { /* ignore */ } }} /> <span>Prices include GST <small>(as entered on the product)</small></span></label>
-            <div className="dpos-gstrow"><b>GST <small>({inclusive ? 'INCLUDED' : '+ ADDED'})</small></b>
-              <label className="dpos-pct"><input aria-label="GST percentage for the whole bill" inputMode="numeric" value={gstRate === 'item' ? '' : gstRate} placeholder="item" onChange={e => { const v = e.target.value.replace(/\D/g, '').slice(0, 2); setGstRate(v === '' ? 'item' : String(Math.min(28, +v))) }} /> %</label>
-              <b className="acc">{inr(bill.tax)}</b></div>
-            <p className="sub" style={{ margin: '6px 0 0' }}>{gstRate === 'item' ? 'Each item uses its own GST rate. Type a % to charge one rate on the whole bill.' : `${gstRate}% GST on the whole bill. Clear the box to use each item’s own rate.`}{shop?.gstin ? '' : ' Add your GSTIN in Delivery & GST to print it on invoices.'}</p></>}
+          {isGst && <div className="gst-box">
+            <label className="dpos-incl"><input type="checkbox" checked={inclusive} onChange={e => { setInclusive(e.target.checked); try { localStorage.setItem('dhanya.gstIncl', e.target.checked ? '1' : '0') } catch { /* ignore */ } }} /> <span>Prices include GST</span></label>
+            <label className="gst-rate"><span>GST % for whole bill</span><span className="gst-in"><input aria-label="GST percentage for the whole bill" inputMode="numeric" value={gstRate === 'item' ? '' : gstRate} placeholder="Per item" onChange={e => { const v = e.target.value.replace(/\D/g, '').slice(0, 2); setGstRate(v === '' ? 'item' : String(Math.min(28, +v))) }} /><em>%</em></span></label>
+            <p className="gst-hint">{gstRate === 'item' ? 'Each item uses its own GST rate (set beside the item).' : `${gstRate}% on the whole bill. Clear the box to use each item’s rate.`}{shop?.gstin ? '' : ' Add your GSTIN in Delivery & GST to print it on invoices.'}</p></div>}
           {priced.length > 0 && <div className="dpos-bsplit" aria-label="Bill split-up">
             <div><span>Subtotal {isGst ? '(excl. GST)' : ''}</span><b>{inr(bill.subtotal)}</b></div>
             {bill.discount > 0 && <div><span>Discount</span><b>− {inr(bill.discount)}</b></div>}

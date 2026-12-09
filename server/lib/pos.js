@@ -127,7 +127,7 @@ export async function getSale(q, invoice) {
            s.tax_amount AS tax, s.delivery_fee AS "deliveryFee", s.total_amount AS total, s.payment_mode AS "paymentMode",
            s.pay_cash AS "payCash", s.pay_upi AS "payUpi", s.pay_card AS "payCard", s.cash_tendered AS "cashTendered", s.change_given AS change,
            s.payment_ref AS "paymentRef", s.customer_dob::text AS "customerDob", s.coupon_code AS "couponCode", s.notes,
-           s.share_token AS "shareToken", s.bill_date::text AS "billDate", s.customer_address AS "customerAddress", s.source, s.gst_rate AS "gstRate", s.web_order_id IS NOT NULL AS "isWeb", s.created_at AS "createdAt", s.edited_at AS "editedAt", s.tailoring_status AS "tailoringStatus", s.voided_at AS "voidedAt", s.void_reason AS "voidReason", pr.full_name AS cashier
+           s.share_token AS "shareToken", s.bill_date::text AS "billDate", s.customer_address AS "customerAddress", s.source, s.gst_rate AS "gstRate", s.tax_inclusive AS "taxInclusive", s.web_order_id IS NOT NULL AS "isWeb", s.created_at AS "createdAt", s.edited_at AS "editedAt", s.tailoring_status AS "tailoringStatus", s.voided_at AS "voidedAt", s.void_reason AS "voidReason", pr.full_name AS cashier
     FROM pos_sales s LEFT JOIN profiles pr ON pr.id = s.cashier_id WHERE s.invoice_no = $1`, [invoice]);
   if (!sale) return null;
   sale.items = await rows(q, `
@@ -202,10 +202,10 @@ export async function createSale(db, user, d) {
       const sale = await one(t, `
         INSERT INTO pos_sales (invoice_no, idempotency_key, channel, customer_name, customer_phone, customer_dob, is_gst, subtotal, discount_type, discount_value, discount_amount,
           tax_amount, delivery_fee, total_amount, payment_mode, pay_cash, pay_upi, pay_card, cash_tendered, change_given, payment_ref, notes, cashier_id, coupon_code,
-          bill_date, customer_address, source, gst_rate, share_token)
-        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27,$28,$29) RETURNING id`,
+          bill_date, customer_address, source, gst_rate, share_token, tax_inclusive)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$30) RETURNING id`,
         [number, d.idempotencyKey, d.channel, d.customerName, d.customerPhone, d.customerDob ?? null, d.isGst, bill.subtotal, discountType, discountValue, bill.discount,
-          bill.tax, bill.deliveryFee, bill.total, d.paymentMode, pay.cash, pay.upi, pay.card, pay.tendered, pay.change, d.paymentRef ?? null, d.notes ?? null, user.id, couponCode, billDate, d.customerAddress ?? '', d.source ?? 'offline', d.isGst ? (d.gstRate ?? null) : null, crypto.randomBytes(16).toString('base64url')]);
+          bill.tax, bill.deliveryFee, bill.total, d.paymentMode, pay.cash, pay.upi, pay.card, pay.tendered, pay.change, d.paymentRef ?? null, d.notes ?? null, user.id, couponCode, billDate, d.customerAddress ?? '', d.source ?? 'offline', d.isGst ? (d.gstRate ?? null) : null, crypto.randomBytes(16).toString('base64url'), !!(d.isGst && d.gstInclusive)]);
       for (const l of bill.lines) {
         if (l.variantId) {
           const u = await t.query('UPDATE product_variants SET stock_quantity = stock_quantity - $1 WHERE id = $2 AND stock_quantity >= $1 RETURNING stock_quantity', [l.qty, l.variantId]);
@@ -579,10 +579,13 @@ export async function finalizeAdvance(db, user, code, { balanceMode, balanceSpli
 // Correct an invoice after billing: customer details, bill date and the note. Money, items and stock are never changed here (use Return / Void for that).
 export async function editSale(db, user, invoice, d) {
   await db.tx(async t => {
-    const s = await one(t, 'SELECT id, status, web_order_id, is_gst, gst_rate, discount_type, discount_value, delivery_fee, payment_mode, total_amount FROM pos_sales WHERE invoice_no = $1 FOR UPDATE', [invoice]);
+    const s = await one(t, 'SELECT id, status, web_order_id, is_gst, gst_rate, tax_inclusive, discount_type, discount_value, delivery_fee, payment_mode, total_amount FROM pos_sales WHERE invoice_no = $1 FOR UPDATE', [invoice]);
+    const bl = d.billing ?? {}; // invoice type, GST, discount and delivery edited together with the items
+    const flags = { isGst: bl.isGst ?? s.is_gst, gstRate: bl.isGst === false ? null : (bl.gstRate !== undefined ? bl.gstRate : s.gst_rate ?? null), inclusive: bl.gstInclusive ?? s.tax_inclusive, discountType: bl.discountType ?? s.discount_type, discountValue: bl.discountValue ?? s.discount_value, deliveryFee: bl.deliveryFee ?? s.delivery_fee };
     if (!s) throw new HttpError(404, 'Invoice not found');
     if (s.status === 'voided') throw new HttpError(409, 'A voided invoice cannot be edited');
-    if (d.items?.length || d.addItems?.length) {
+    if (d.items?.length || d.addItems?.length || d.billing) {
+      d.items ??= [];
       // Item edit: change quantities / prices (0 removes a line), and add new lines from inventory. Stock follows: fewer pieces go back on the shelf, more pieces are taken off it.
       if (s.web_order_id) throw new HttpError(409, 'Items of a website order cannot be edited. Use Return for those.', 'web_order');
       if (await one(t, 'SELECT 1 AS x FROM pos_returns WHERE sale_id = $1 LIMIT 1', [s.id])) throw new HttpError(409, 'This bill already has returns, so its items cannot be edited', 'has_returns');
@@ -590,8 +593,8 @@ export async function editSale(db, user, invoice, d) {
       const lines = [];
       for (const o of old) {
         const ch = d.items.find(x => x.id === o.id);
-        const qty = ch ? ch.quantity : o.quantity, price = ch?.unitPrice ?? o.unit_price;
-        if (qty > 0) lines.push({ o, qty, price });
+        const qty = ch ? ch.quantity : o.quantity, grossUnit = s.tax_inclusive ? Math.round((o.line_total + o.tax_amount) / o.quantity) : o.unit_price, price = ch?.unitPrice ?? grossUnit;
+        if (qty > 0) lines.push({ o, qty, price, rate: ch?.taxRate });
         const delta = o.quantity - qty; // + puts stock back, - takes more
         if (o.variant_id && delta !== 0) {
           const u = await t.query('UPDATE product_variants SET stock_quantity = stock_quantity + $1 WHERE id = $2 AND stock_quantity + $1 >= 0 RETURNING stock_quantity', [delta, o.variant_id]);
@@ -611,7 +614,7 @@ export async function editSale(db, user, invoice, d) {
         lines.push({ qty: a.qty, price: v.price, o: { product_id: v.product_id, variant_id: v.variant_id, name_snapshot: v.name, sku_snapshot: v.sku, variant_snapshot: { size: v.size, color: v.color }, tax_rate: v.tax_rate, cost_snapshot: v.cost ?? null } });
       }
       if (!lines.length) throw new HttpError(400, 'A bill needs at least one item. Void the bill instead.', 'no_items');
-      const bill = computeBill(lines.map(l => ({ price: l.price, qty: l.qty, taxRate: Number(l.o.tax_rate) })), { isGst: s.is_gst, gstRate: s.gst_rate ?? null, discountType: s.discount_type, discountValue: s.discount_value, deliveryFee: s.delivery_fee });
+      const bill = computeBill(lines.map(l => ({ price: l.price, qty: l.qty, taxRate: Number(l.rate ?? l.o.tax_rate) })), { isGst: flags.isGst, gstRate: flags.gstRate, discountType: flags.discountType, discountValue: flags.discountValue, deliveryFee: flags.deliveryFee, inclusive: flags.inclusive });
       for (const o of old) await t.query('DELETE FROM pos_sale_items WHERE id = $1', [o.id]);
       for (const [n, l] of lines.entries()) {
         const b = bill.lines[n], o = l.o;
@@ -627,13 +630,13 @@ export async function editSale(db, user, invoice, d) {
         sp = { cash: sp.cash || 0, upi: sp.upi || 0, card: sp.card || 0 };
       }
       const pay = settle(bill.total, { mode, ...sp, tendered: bill.total });
-      await t.query('UPDATE pos_sales SET subtotal = $2, discount_amount = $3, tax_amount = $4, total_amount = $5, payment_mode = $6, pay_cash = $7, pay_upi = $8, pay_card = $9, cash_tendered = $10, change_given = 0 WHERE id = $1',
-        [s.id, bill.subtotal, bill.discount, bill.tax, bill.total, mode, pay.cash, pay.upi, pay.card, pay.tendered]);
+      await t.query('UPDATE pos_sales SET subtotal = $2, discount_amount = $3, tax_amount = $4, total_amount = $5, payment_mode = $6, pay_cash = $7, pay_upi = $8, pay_card = $9, cash_tendered = $10, change_given = 0, is_gst = $11, gst_rate = $12, tax_inclusive = $13, discount_type = $14, discount_value = $15, delivery_fee = $16 WHERE id = $1',
+        [s.id, bill.subtotal, bill.discount, bill.tax, bill.total, mode, pay.cash, pay.upi, pay.card, pay.tendered, flags.isGst, flags.isGst ? flags.gstRate : null, !!(flags.isGst && flags.inclusive), flags.discountType, flags.discountValue, flags.deliveryFee]);
     }
     await t.query(`UPDATE pos_sales SET customer_name = COALESCE($2, customer_name), customer_phone = COALESCE($3, customer_phone), customer_address = COALESCE($4, customer_address),
       bill_date = COALESCE($5::date, bill_date), notes = COALESCE($6, notes), edited_at = now() WHERE id = $1`,
       [s.id, d.customerName ?? null, d.customerPhone ?? null, d.customerAddress ?? null, d.billDate ?? null, d.notes ?? null]);
-    await audit(t, user.id, 'pos.sale_edit', 'pos_sales', invoice, d.items?.length || d.addItems?.length ? { items: true, added: d.addItems?.length || 0 } : {});
+    await audit(t, user.id, 'pos.sale_edit', 'pos_sales', invoice, d.items?.length || d.addItems?.length || d.billing ? { items: true, added: d.addItems?.length || 0, billing: !!d.billing } : {});
   });
   return getSale(db, invoice);
 }
