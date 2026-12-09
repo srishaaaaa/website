@@ -1843,3 +1843,15 @@ html body div.dpos > .dpos-side .dpos-side-x { background: #e8dcee !important }
 html body div.dpos > .dpos-side .dpos-sfoot { background: #f1e9f5 !important; border-top-color: #dccbe3 !important }
 html body div.dpos > .dpos-side .dpos-logout, html body div.dpos > .dpos-side .dpos-access { background: #fff !important; border-color: #dccbe3 !important }
 html body div.dpos > .dpos-side .dpos-grp { color: #8a7a93 !important }
+/* sidebar: a deeper lilac */
+html body div.dpos > .dpos-side { background: #e2d2eb !important; box-shadow: 1px 0 0 #c9b0d8 !important }
+html body div.dpos > .dpos-side .dpos-brand { border-bottom-color: #c9b0d8 !important }
+html body div.dpos > .dpos-side .dpos-nav.on { box-shadow: inset 0 0 0 1px #bfa2d0, 0 2px 8px rgba(51, 5, 51, .12) !important }
+html body div.dpos > .dpos-side .dpos-nav:hover:not(.on) { background: #d6c1e2 !important }
+html body div.dpos > .dpos-side .dpos-side-x { background: #d6c1e2 !important }
+html body div.dpos > .dpos-side .dpos-sfoot { background: #e2d2eb !important; border-top-color: #c9b0d8 !important }
+html body div.dpos > .dpos-side .dpos-logout, html body div.dpos > .dpos-side .dpos-access { border-color: #c9b0d8 !important }
+html body div.dpos > .dpos-side .dpos-grp { color: #6f5a7c !important }
+/* Online orders filter card */
+div.dpos .ol-filters .ol-fgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px }
+@media (max-width: 900px) { div.dpos .ol-filters .ol-fgrid { grid-template-columns: 1fr 1fr } }

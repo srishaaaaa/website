@@ -4,7 +4,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useApp } from '../context/App';
 import { api } from '../lib/api';
 import { inr } from '../lib/format';
-import AdminShell, { Icon } from '../components/AdminShell';
+import AdminShell, { Icon, TitleActions } from '../components/AdminShell';
 import Modal from '../components/Modal';
 import LogoCard from '../components/LogoCard';
 import { Chips, PeriodFilter, inPeriod, usePeriod } from '../components/PeriodFilter';
@@ -27,10 +27,10 @@ function useGate() {
 const Card = ({ children }) => <section className="dpos-card">{children}</section>;
 
 export function AdminOrders() {
-  const gate = useGate(); const nav = useNavigate(); const [s, setS] = useState(); const [o, setO] = useState(null); const [e, setE] = useState(); const [per, setPer] = usePeriod('all'); const [pay, setPay] = useState('all');
+  const gate = useGate(); const nav = useNavigate(); const [s, setS] = useState(); const [o, setO] = useState(null); const [e, setE] = useState(); const [per, setPer] = usePeriod('all'); const [pay, setPay] = useState('all'); const [qo, setQo] = useState(''); const [qe, setQe] = useState(''); const [sf, setSf] = useState('all');
   useEffect(() => { if (!gate) Promise.all([api('/admin/stats'), api('/admin/orders')]).then(([a, b]) => { setS(a); setO(b) }).catch(x => setE(x.message)) }, [gate]);
   if (gate) return gate;
-  const shownO = (o || []).filter(x => inPeriod(x.created_at, per) && (pay === 'all' || (pay === 'paid' ? x.payment_status === 'paid' : x.payment_status !== 'paid')));
+  const shownO = (o || []).filter(x => inPeriod(x.created_at, per) && (pay === 'all' || (pay === 'paid' ? x.payment_status === 'paid' : x.payment_status !== 'paid')) && (sf === 'all' || x.status === sf) && (!qo.trim() || String(x.invoiceNo || '').toLowerCase().includes(qo.trim().toLowerCase()) || String(x.order_number || '').toLowerCase().includes(qo.trim().toLowerCase())) && (!qe.trim() || String(x.email || '').toLowerCase().includes(qe.trim().toLowerCase())));
   return (
     <AdminShell title="Online orders" sub="Orders placed on the website. In-store bills are under Retail billing.">
       {e && <p role="alert" className="dpos-err">{e}</p>}
@@ -51,7 +51,13 @@ export function AdminOrders() {
           </>;
         })()}
       </div>
-      <div className="dpos-bar-tools"><Chips label="Payment" value={pay} onChange={setPay} options={[['all', 'All'], ['paid', 'Paid'], ['unpaid', 'Unpaid']]} /><PeriodFilter value={per} onChange={setPer} /><ExportCsv name="online-orders" header={['Order', 'Email', 'Total (₹)', 'Payment', 'Status', 'Date']} rows={shownO.map(x => [x.order_number, x.email, (x.total / 100).toFixed(2), x.payment_status, x.status, x.created_at ? String(x.created_at).slice(0, 10) : ''])} /></div>
+      <TitleActions><div className="advh"><PeriodFilter value={per} onChange={setPer} /><ExportCsv name="online-orders" header={['Order', 'Email', 'Total (₹)', 'Payment', 'Status', 'Date']} rows={shownO.map(x => [x.order_number, x.email, (x.total / 100).toFixed(2), x.payment_status, x.status, x.created_at ? String(x.created_at).slice(0, 10) : ''])} /></div></TitleActions>
+      <section className="dpos-card ol-filters"><div className="ol-fgrid">
+        <label className="f">Search order ID<input value={qo} onChange={ev => setQo(ev.target.value)} placeholder="e.g. DP-2026-…" /></label>
+        <label className="f">Customer email<input value={qe} onChange={ev => setQe(ev.target.value)} placeholder="Search email…" /></label>
+        <label className="f">Payment<select value={pay} onChange={ev => setPay(ev.target.value)}><option value="all">All payments</option><option value="paid">Paid</option><option value="unpaid">Unpaid</option></select></label>
+        <label className="f">Order status<select value={sf} onChange={ev => setSf(ev.target.value)}><option value="all">All statuses</option>{STATUSES.map(v => <option key={v} value={v}>{v}</option>)}</select></label>
+      </div></section>
       <Card>
         {!o ? <p className="dpos-empty">Loading…</p> : !shownO.length ? <p className="dpos-empty">No online orders here.</p> : (
           <div className="dpos-tw"><table><thead><tr><th>Order</th><th>Email</th><th className="r">Total</th><th>Payment</th><th>Status</th><th className="r">Actions</th></tr></thead>
