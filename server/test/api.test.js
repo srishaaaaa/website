@@ -160,6 +160,29 @@ test('orders and reviews are scoped to the owner and gated by purchase', async (
   assert.equal(pub.count, 1); assert.equal(pub.average, 5); assert.equal(pub.items[0].author, 'Asha R.');
 });
 
+test('a piece from a paid order can still be reviewed after its product was deleted from the shop', async () => {
+  const buyer = client(); await buyer('POST', '/auth/register', { email: 'gone@test.dev', password: 'Password123!', name: 'Meera Rao' });
+  const v = await variantOf('gold-thread-co-ord', 'M');
+  await buyer('POST', '/cart/items', { variantId: v });
+  const co = await buyer('POST', '/checkout', { email: 'gone@test.dev', address });
+  await buyer('POST', '/payments/verify', { razorpay_order_id: co.body.providerOrderId, razorpay_payment_id: 'pay_g', razorpay_signature: crypto.createHmac('sha256', SECRET).update(`${co.body.providerOrderId}|pay_g`).digest('hex') });
+  // the product is deleted from the shop: the order line keeps only its snapshot
+  await db.query("UPDATE order_items SET product_id = NULL, variant_id = NULL WHERE order_id = (SELECT id FROM orders WHERE order_number = $1)", [co.body.orderNumber]);
+  const el = (await buyer('GET', '/reviews/eligible')).body;
+  assert.equal(el.length, 1); assert.match(el[0].slug, /^item:\d+$/);
+  assert.equal((await buyer('POST', '/reviews', { slug: el[0].slug, rating: 5, body: 'Loved it, sad it is gone.' })).status, 201);
+  assert.equal((await buyer('POST', '/reviews', { slug: el[0].slug, rating: 4, body: 'Second review attempt here.' })).status, 409);
+  assert.equal((await buyer('GET', '/reviews/eligible')).body.length, 0);
+  assert.equal((await client()('POST', '/reviews', { slug: 'item:999999', rating: 5, body: 'Not my order at all, really.' })).status, 401);
+  const staff = client(); await staff('POST', '/auth/login', { email: 'owner@test.dev', password: 'OwnerPass123!' });
+  const pending = (await staff('GET', '/admin/reviews')).body.find(r => r.email === 'gone@test.dev');
+  assert.ok(pending && pending.product_name, 'admin sees the review with the product name from the order');
+  await staff('PATCH', `/admin/reviews/${pending.id}`, { status: 'published' });
+  const shown = (await client()('GET', '/reviews')).body.items.find(i => i.body === 'Loved it, sad it is gone.');
+  assert.ok(shown && shown.product_name && shown.product_slug === null);
+  await db.query("DELETE FROM product_reviews WHERE user_id = (SELECT id FROM profiles WHERE email = 'gone@test.dev')");
+});
+
 test('store settings: empty by default, staff-only to edit, map only for a configured address', async () => {
   const c = client();
   let s = (await c('GET', '/store')).body;

@@ -16,7 +16,7 @@ export const Stars = ({ n, size = 14 }) => (
 );
 
 // Submission is gated by the API: only customers with a paid order for the piece (and no prior review) may post.
-function ReviewModal() {
+export function ReviewModal() {
   const { reviewOpen, setReviewOpen, user, toast } = useApp();
   const ref = useRef(); const close = () => setReviewOpen(false);
   useModal(reviewOpen, close, ref);

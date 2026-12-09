@@ -6,6 +6,7 @@ import { inr } from '../lib/format';
 import ProductCard from '../components/ProductCard3D';
 import { BagLines, BagTotals, ShippingNote } from '../components/CartDrawer';
 import GoogleSignIn from '../components/GoogleSignIn';
+import { ReviewModal } from '../components/CustomerReviews';
 
 export function Wishlist() {
   const { wish } = useApp();
@@ -54,6 +55,27 @@ const FIELDS = [['email', 'Email', 'email'], ['name', 'Full name', 'name'], ['ph
 
 // The order is built from the SERVER cart; the browser sends only contact + address.
 // Phase 4 rebuilds this into the full multi-step checkout.
+// Right after a paid order: the pieces just bought can be reviewed straight away (the review window also opens by itself, once).
+function ReviewPrompt() {
+  const { user, setReviewOpen } = useApp();
+  const [list, setList] = useState(null);
+  useEffect(() => {
+    if (!user) return undefined;
+    let t;
+    api('/reviews/eligible').then(l => { setList(l); if (l.length) t = setTimeout(() => setReviewOpen(true), 1100) }).catch(() => setList([]));
+    return () => clearTimeout(t);
+  }, [user]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!list?.length) return null;
+  return (
+    <div className="rv-after">
+      <p className="eyebrow">HOW WAS IT?</p>
+      <h3 className="serif">Review your purchase</h3>
+      <ul>{list.slice(0, 4).map(p => <li key={p.slug}>{p.name}</li>)}</ul>
+      <button type="button" className="btn solid" onClick={() => setReviewOpen(true)}>WRITE A REVIEW</button>
+    </div>
+  );
+}
+
 export function Checkout() {
   const { cart, cartInfo, clearCart, loadCart, bagSubtotal, user } = useApp();
   const [f, setF] = useState({ email: user?.email || '', name: user?.name || '', phone: '', line1: '', city: '', state: '', pin: '' });
@@ -93,7 +115,7 @@ export function Checkout() {
   }
   const total = cartInfo.total ?? bagSubtotal;
   const confirm = e => { e.preventDefault(); if (!cartInfo.hasIssues) setAsk(true) };
-  if (done) return <div className="empty page-pad"><p className="serif big">Thank you.</p><p>Order {done} is confirmed.</p><Link className="btn dark" to="/shop">CONTINUE SHOPPING</Link></div>;
+  if (done) return <div className="empty page-pad"><p className="serif big">Thank you.</p><p>Order {done} is confirmed.</p><ReviewPrompt /><Link className="btn dark" to="/shop">CONTINUE SHOPPING</Link><ReviewModal /></div>;
   if (!cart.length) return <Navigate to="/shop" replace />;
   return (
     <div className="checkout co2">
