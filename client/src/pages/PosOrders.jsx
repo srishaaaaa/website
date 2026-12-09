@@ -93,6 +93,17 @@ export function OrderHistory({ tick, manager, openInvoice, onChanged }) {
         {manager ? <PeriodFilter value={per} onChange={setPer} /> : <span className="sub">Cashiers see today’s bills. Owners and admins can search the full history.</span>}
         <button className="dpos-export" onClick={exportCsv} disabled={!rows?.length}><Ico size={15}><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14" /></Ico>Export</button>
       </div>
+      {(() => {
+        const live = (rows || []).filter(r => r.status !== 'voided');
+        const sales = live.reduce((t, r) => t + (r.total || 0), 0), returned = live.filter(r => r.returnCount > 0).length, voided = (rows || []).length - live.length;
+        const k = (label, value, sub) => <div className="dpos-kpi ol-k"><span>{label}</span><b>{rows ? value : '…'}</b>{rows && <small>{sub}</small>}</div>;
+        return <div className="dpos-kpis">
+          {k('Orders', (rows || []).length, `${live.length} active · ${voided} voided`)}
+          {k('Sales', money(sales), live.length ? `Average bill ${money(Math.round(sales / live.length))}` : 'No bills yet')}
+          {k('With returns', returned, returned ? 'Bills with a return or exchange' : 'No returns')}
+          {k('Online orders', (rows || []).filter(r => r.isWeb).length, 'Placed on the website')}
+        </div>;
+      })()}
       <section className="dpos-card dpos-filters">
         <label className="f">Search order ID<input type="search" value={f.q} onChange={set('q')} placeholder="e.g. DP-2026-…" /></label>
         <label className="f">Customer name<input value={f.name} onChange={set('name')} placeholder="Search name…" /></label>
@@ -490,10 +501,10 @@ export function AdvanceOrders({ manager, tick, onBilled, initialCode }) {
   const when = t => t ? new Date(t) : null;
   return (
     <>
-      <TitleActions><div className="advh">
-        <PeriodDates value={per} onChange={setPer} />
+      <div className="dpos-bar-tools">
+        <PeriodFilter value={per} onChange={setPer} />
         <ExportCsv name="advance-orders" header={['Deposit ID', 'Date', 'Customer', 'Mobile', 'Delivery date', 'Items', 'Total (₹)', 'Paid (₹)', 'Balance (₹)', 'Status']} rows={shown.map(r => [r.code, String(r.createdAt || '').slice(0, 10), r.customerName || '', r.customerPhone || '', r.deliveryDate || '', r.itemsText || r.itemCount, (r.total / 100).toFixed(2), (r.deposit / 100).toFixed(2), (r.balance / 100).toFixed(2), ADV_STATUS[r.status]?.[0] || r.status])} />
-      </div></TitleActions>
+      </div>
       <div className="advk">
         <div className="advk-c"><div><span>OUTSTANDING BALANCE</span><b>{rows ? money(sum(openP, 'balance')) : '…'}</b></div><i className="rose"><Ico size={20}><path d="M7 5h10M7 9h10M9 5c4 0 6 2 6 4s-2 4-6 4H7l7 6" /></Ico></i></div>
         <div className="advk-c"><div><span>READY FOR COLLECTION</span><b>{rows ? inP.filter(r => r.status === 'ready').length : '…'}</b></div><i className="blue"><Ico size={20}><path d="M21 8 12 3 3 8v8l9 5 9-5Z" /><path d="M3 8l9 5 9-5M12 13v8" /></Ico></i></div>

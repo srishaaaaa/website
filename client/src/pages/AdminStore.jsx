@@ -34,6 +34,7 @@ export function AdminOrders() {
   return (
     <AdminShell title="Online orders" sub="Orders placed on the website. In-store bills are under Retail billing.">
       {e && <p role="alert" className="dpos-err">{e}</p>}
+      <div className="dpos-bar-tools"><PeriodFilter value={per} onChange={setPer} /><ExportCsv name="online-orders" header={['Order', 'Email', 'Total (₹)', 'Payment', 'Status', 'Date']} rows={shownO.map(x => [x.order_number, x.email, (x.total / 100).toFixed(2), x.payment_status, x.status, x.created_at ? String(x.created_at).slice(0, 10) : ''])} /></div>
       <div className="dpos-kpis">
         {(() => {
           // the boxes follow the Period filter: what was ordered, what it earned, what still has to go out, what arrived
@@ -51,7 +52,6 @@ export function AdminOrders() {
           </>;
         })()}
       </div>
-      <div className="dpos-bar-tools"><PeriodFilter value={per} onChange={setPer} /><ExportCsv name="online-orders" header={['Order', 'Email', 'Total (₹)', 'Payment', 'Status', 'Date']} rows={shownO.map(x => [x.order_number, x.email, (x.total / 100).toFixed(2), x.payment_status, x.status, x.created_at ? String(x.created_at).slice(0, 10) : ''])} /></div>
       <section className="dpos-card ol-filters"><div className="ol-fgrid">
         <label className="f">Search order ID<input value={qo} onChange={ev => setQo(ev.target.value)} placeholder="e.g. DP-2026-…" /></label>
         <label className="f">Customer email<input value={qe} onChange={ev => setQe(ev.target.value)} placeholder="Search email…" /></label>

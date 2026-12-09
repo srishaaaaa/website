@@ -2183,3 +2183,23 @@ html body div.dpos label.f > input[type=search], html body div.dpos .f > input[t
 html body div.dpos label.f > input[type=search]:focus { border-color: #5a1560 !important; box-shadow: 0 0 0 3px rgba(90, 21, 96, .12) !important }
 html body div.dpos label.f:has(> input[type=search]) input[type=search] { border: 1px solid #cdc4d4 !important; border-color: #cdc4d4 !important; background: #fff !important; border-radius: 10px !important }
 html body div.dpos label.f:has(> input[type=search]) input[type=search]:focus { border-color: #5a1560 !important }
+
+/* ===== Advance Orders, Order History and Online orders share one look: filter bar, stat cards, filter card ===== */
+html body div.dpos .advk-c, html body div.dpos .dpos-kpi.ol-k { display: flex !important; flex-direction: column; justify-content: center; gap: 4px !important; padding: 16px 20px !important; border: 1px solid #ece6ee !important; border-radius: 16px !important; background: #fff !important; box-shadow: 0 1px 4px rgba(20, 10, 30, .05) !important; min-height: 92px }
+html body div.dpos .advk-c { flex-direction: row; align-items: center; justify-content: space-between }
+html body div.dpos .dpos-kpi.ol-k.due { background: #fff !important; border-color: #ece6ee !important }
+html body div.dpos .dpos-kpi.ol-k > span, html body div.dpos .advk-c span { font-size: 10.5px !important; font-weight: 900 !important; letter-spacing: .06em !important; color: #6b1a70 !important; text-transform: uppercase }
+html body div.dpos .dpos-kpi.ol-k > b, html body div.dpos .advk-c b { font-size: 22px !important; font-weight: 900 !important; line-height: 1.15 !important; color: #17131a; margin: 0 !important }
+html body div.dpos .dpos-kpi.ol-k.ok > b { color: #15803d }
+html body div.dpos .dpos-kpi.ol-k.due > b { color: #b4690e }
+html body div.dpos .dpos-kpi.ol-k small { font-size: 12px; color: #6b6670 }
+html body div.dpos .dpos-kpis:has(.ol-k), html body div.dpos .advk { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 12px !important; margin: 0 !important }
+html body div.dpos .advk:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important }
+html body div.dpos .dpos-filters, html body div.dpos .advs, html body div.dpos .ol-filters { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 14px 20px !important; padding: 18px 22px !important; border: 1px solid #ece6ee !important; border-radius: 16px !important; background: #fff !important; box-shadow: 0 1px 4px rgba(20, 10, 30, .05); margin: 0 !important }
+html body div.dpos .dpos-filters > label, html body div.dpos .advs > label, html body div.dpos .ol-filters .ol-fgrid > label { display: grid; gap: 6px; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #111 }
+html body div.dpos .ol-filters .ol-fgrid { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 14px 20px !important }
+html body div.dpos .dpos-filters input, html body div.dpos .dpos-filters select, html body div.dpos .advs input, html body div.dpos .advs select { height: 44px !important; border-radius: 10px !important; text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 13px }
+@media (max-width: 900px) { html body div.dpos .dpos-kpis:has(.ol-k), html body div.dpos .advk, html body div.dpos .dpos-filters, html body div.dpos .advs, html body div.dpos .ol-filters .ol-fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important } }
+/* Online orders table card: full-width table like Order History, no box inside a box */
+html body div.dpos .dpos-card:has(> .dpos-tw) { padding: 0 !important; overflow: hidden }
+html body div.dpos .dpos-card > .dpos-tw { border: 0 !important; border-radius: 0 !important; box-shadow: none !important }
