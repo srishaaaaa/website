@@ -2000,3 +2000,7 @@ html body div.dpos .dpos-filterbar .of-l { font-size: 9px !important; flex: none
 html body div.dpos .dpos-filterbar .of-end { flex: none; gap: 8px }
 html body div.dpos .dpos-filterbar .ol-inline select { height: 30px !important; font-size: 11px !important }
 html body div.dpos .dpos-filterbar .of-count { padding: 5px 10px; font-size: 10px }
+/* search bars: no inner peach/gold ring (the bar's own border is enough) */
+html body div.dpos input[type=search]:focus, html body div.dpos input[type=search]:focus-visible { box-shadow: none !important; outline: 0 !important; border-color: transparent !important; background: transparent }
+html body div.dpos label:has(> input[type=search]) input[type=search], html body div.dpos .ei-search input[type=search] { border-color: transparent !important }
+html body div.dpos label:has(> input[type=search]:focus), html body div.dpos div:has(> input[type=search]:focus):not(.dpos-main):not(.dpos):not(.dpos-card) { border-color: #c9bfd0 !important; box-shadow: none !important }
