@@ -2070,3 +2070,17 @@ html body .dn-head .dn-tag { color: #fff }
 html body div.dpos .cp2-go { background: linear-gradient(135deg, #4a1550, #330533) !important; color: #fff !important; border: 0 }
 html body div.dpos .cp2-go:hover:not(:disabled) { background: linear-gradient(135deg, #5a1560, #3d0a3d) !important }
 html body div.dpos .cp2-go:disabled { opacity: .55 }
+/* active chips / toggles that were black are the brand purple everywhere */
+html body div.dpos .bd-chips button.on, html body div.dpos .bd-chips .on, html body div.dpos .xp-tabs button.on, html body div.dpos .bp-sum .dpos-two button.on, html body div.dpos .dpos-two button.on, html body div.dpos .ei-seg button.on, html body div.dpos .bd-tabs button.on::after { background: #330533 !important; color: #fff !important }
+html body div.dpos .bd-chips button.on { box-shadow: none }
+html body div.dpos .bd-tabs button.on { color: #330533 !important }
+html body div.dpos .bd-tabs button.on::after { background: #330533 !important }
+/* Expense report fills the whole width: no empty strip on the right */
+html body div.dpos .xp-report { width: 100% !important; max-width: none !important; gap: 12px !important }
+html body div.dpos .xp-report > * { max-width: none !important; width: 100% }
+html body div.dpos .xp-report .xk-row { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; margin: 0 !important }
+html body div.dpos .xp-report > .xp-two, html body div.dpos .xp-report .xp-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+html body div.dpos .xp-rh { margin: 0 !important }
+html body div.dpos .xp:has(.xp-report) { grid-template-columns: minmax(0, 1fr) !important } html body div.dpos .xp:has(.xp-report) > * { grid-column: 1 !important }
+html body div.dpos .pset > .pset-left { display: grid; gap: 16px; align-content: start; min-width: 0 }
+html body div.dpos .pset > .pset-left > .pset-grid { grid-template-columns: minmax(0, 1fr) !important }

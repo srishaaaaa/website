@@ -720,6 +720,7 @@ function Settings({ onSaved }) {
   return (
     <div className="pset">
       <section className="dpos-card pset-top"><span className="pset-ico"><Icon n="gear" /></span><div><h2 style={{ margin: 0 }}>Shop settings</h2><p className="sub">Update the shop profile, logo, colour and stock alerts used across the POS and invoices.</p></div></section>
+      <div className="pset-left">
       <form onSubmit={save} className="pset-grid">
         <div className="pset-col">
           <StockAlertsCard />
@@ -752,8 +753,9 @@ function Settings({ onSaved }) {
         <div><button className="dpos-btn" disabled={busy} type="submit">{busy ? 'Saving…' : 'Save settings'}</button></div>
         </div>
       </form>
-      <div className="pset-flow">
         <LoginPasswordCard />
+      </div>
+      <div className="pset-flow">
         <StoreSettingsCard />
         <div className="pset-span"><PageAccessCard /></div>
       </div>
