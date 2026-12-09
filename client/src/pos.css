@@ -1706,3 +1706,36 @@ div.dpos .dpos-bar-tools > :last-child:is(a, button, .dpos-btn) { margin-left: a
 div.dpos .dpos-bar-tools > .dpos-btn.outline:last-child, div.dpos .dpos-bar-tools > :last-child { margin-left: auto }
 div.dpos .dpos-bar-tools > .dpos-pf { display: contents !important }
 div.dpos .dpos-bar-tools > .dpos-pg, div.dpos .dpos-bar-tools .dpos-pf > .dpos-pg { width: auto !important; max-width: 100% !important; flex: 0 0 auto }
+/* Compact filter pills; Export sits right beside the filters */
+div.dpos .dpos-bar-tools { gap: 8px !important }
+div.dpos .dpos-bar-tools .dpos-pg { height: 34px !important; min-height: 0 !important; padding: 0 4px 0 10px !important; gap: 2px !important }
+div.dpos .dpos-bar-tools .dpos-pg .lab { font-size: 9.5px !important; margin-right: 4px !important }
+div.dpos .dpos-bar-tools .dpos-pg > button { height: 26px !important; padding: 0 9px !important; font-size: 9.5px !important }
+div.dpos .dpos-bar-tools .dpos-pg.dates input { height: 24px !important; font-size: 11px !important }
+div.dpos .dpos-bar-tools > :last-child { margin-left: 0 !important }
+div.dpos .dpos-bar-tools .dpos-btn, div.dpos .dpos-bar-tools > a.dpos-btn { height: 34px !important; padding: 0 12px !important; font-size: 10px !important }
+@media (max-width: 760px) {
+  html body div.dpos .dpos-bar-tools { display: flex !important; flex-wrap: wrap !important }
+  html body div.dpos .dpos-bar-tools .dpos-pg { display: inline-flex !important; flex-wrap: nowrap !important; width: auto !important; max-width: 100% !important; overflow-x: auto; grid-template-columns: none !important }
+  html body div.dpos .dpos-bar-tools .dpos-pg > button { width: auto !important; flex: none !important }
+  html body div.dpos .dpos-bar-tools > .dpos-btn, html body div.dpos .dpos-bar-tools > button:last-child { width: auto !important }
+}
+/* Same compact filters on every page (period pills, dates, status chips) */
+div.dpos .dpos-pf .dpos-pg, div.dpos .dpos-bar-tools .dpos-pg { height: 34px !important; padding: 0 4px 0 10px !important; gap: 1px !important }
+div.dpos .dpos-pf .dpos-pg > button, div.dpos .dpos-bar-tools .dpos-pg > button { height: 26px !important; padding: 0 8px !important; font-size: 9.5px !important }
+div.dpos .dpos-pf .dpos-pg .lab, div.dpos .dpos-bar-tools .dpos-pg .lab { font-size: 9.5px !important }
+div.dpos .dpos-pg.dates { padding: 0 10px !important; gap: 8px !important }
+div.dpos .dpos-pg.dates input { width: 112px !important; height: 24px !important; font-size: 11px !important }
+div.dpos .advh-pills, div.dpos .advh-dates { padding: 3px 6px !important }
+div.dpos .advh-pills > button { height: 26px !important; padding: 0 8px !important; font-size: 9.5px !important }
+div.dpos .advh-dates input { width: 112px !important; height: 24px !important; font-size: 11px !important }
+div.dpos .dpos-titlebar .dpos-btn, div.dpos .dpos-titlebar .dpos-exp, div.dpos .dpos-titlebar a.dpos-btn { height: 34px !important; padding: 0 12px !important; font-size: 10px !important }
+div.dpos .dpos-pg.dates input { width: 100px !important } div.dpos .dpos-pg.dates { padding: 0 8px !important; gap: 4px !important }
+div.dpos .dpos-pf .dpos-pg > button, div.dpos .dpos-bar-tools .dpos-pg > button { padding: 0 7px !important }
+div.dpos .dpos-bar-tools { gap: 6px 8px !important }
+/* Export button: solid plum pill with a gold icon */
+div.dpos .dpos-export, .dpos-export { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 16px; border: 1px solid #c6a052; border-radius: 999px; background: linear-gradient(135deg, #4a1550, #330533); color: #f3e3c8; font: 800 10.5px/1 inherit; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; white-space: nowrap; box-shadow: 0 3px 10px rgba(51, 5, 51, .2); transition: filter .15s, transform .15s }
+.dpos-export svg { color: #e3c37c }
+.dpos-export:hover:not(:disabled) { filter: brightness(1.15); transform: translateY(-1px) }
+.dpos-export:disabled { opacity: .45; cursor: not-allowed; box-shadow: none }
+div.dpos .dpos-pg.dates input { width: 108px !important }

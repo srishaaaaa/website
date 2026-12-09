@@ -111,7 +111,7 @@ export default function PosBirthdays({ shop, CustomerModal }) {
         </div>
       ) : (
         <>
-          <section className="bd-card"><div className="bd-fh"><h3 className="bd-h" style={{ margin: 0 }}>Filter by upcoming birthday</h3><button type="button" className="bd-csv" onClick={exportCsv} disabled={!shown.length}><Icon n="download" size={14} /> Export CSV</button></div><Filter /></section>
+          <section className="bd-card"><div className="bd-fh"><h3 className="bd-h" style={{ margin: 0 }}>Filter by upcoming birthday</h3><button type="button" className="dpos-export" onClick={exportCsv} disabled={!shown.length}><Icon n="download" size={14} /> Export</button></div><Filter /></section>
           <section className="bd-card">
             {!rows ? <p className="dpos-empty">Loading…</p> : !shown.length ? <p className="bd-none">No birthdays found for this range.</p> : (
               <ul className="bd-list">{shown.map(r => (
