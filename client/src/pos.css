@@ -1806,3 +1806,7 @@ html body div.dpos > .dpos-side .dpos-nav:hover:not(.on) { background: #f6f1f7 !
 html body div.dpos .dpos-export { height: 34px !important; padding: 0 16px !important; font-size: 10.5px !important; letter-spacing: .12em !important; background: #fff !important; color: #330533 !important; border: 1.5px solid #5a1560 !important; box-shadow: none !important }
 html body div.dpos .dpos-export svg { color: #5a1560 !important; width: 15px !important; height: 15px !important }
 html body div.dpos .dpos-export:hover:not(:disabled) { background: #f6f1f7 !important }
+/* active sidebar item: the soft peach used on the order banners */
+html body div.dpos > .dpos-side .dpos-nav.on { background: #fff8ea !important; color: #330533 !important; box-shadow: inset 0 0 0 1px #f3dfae !important }
+html body div.dpos > .dpos-side .dpos-nav.on svg { color: #b4690e }
+html body div.dpos > .dpos-side .dpos-nav:hover:not(.on) { background: #fffaf0 !important }
