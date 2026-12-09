@@ -2203,3 +2203,11 @@ html body div.dpos .dpos-filters input, html body div.dpos .dpos-filters select,
 /* Online orders table card: full-width table like Order History, no box inside a box */
 html body div.dpos .dpos-card:has(> .dpos-tw) { padding: 0 !important; overflow: hidden }
 html body div.dpos .dpos-card > .dpos-tw { border: 0 !important; border-radius: 0 !important; box-shadow: none !important }
+
+/* Same table typography on Advance Orders, Order History and Online orders (Poppins, one size and weight per role) */
+html body div.dpos .dpos-tw table th { font-family: inherit !important; font-size: 11px !important; font-weight: 800 !important; letter-spacing: .08em !important; text-transform: uppercase !important; color: #000 !important }
+html body div.dpos .dpos-tw table td { font-family: inherit !important; font-size: 13px !important; font-weight: 600 !important; color: #17131a !important; letter-spacing: 0 !important }
+html body div.dpos .dpos-tw table td.oid, html body div.dpos .dpos-tw table td b, html body div.dpos .dpos-tw table td .oid { font-size: 13px !important; font-weight: 800 !important }
+html body div.dpos .dpos-tw table td .muted, html body div.dpos .dpos-tw table td small, html body div.dpos .dpos-tw table td .small { font-size: 12px !important; font-weight: 500 !important; color: #5f5a66 !important }
+html body div.dpos .dpos-tw table td.due, html body div.dpos .dpos-tw table td.r b { font-weight: 800 !important }
+html body div.dpos .dpos-tw table td select { font-family: inherit !important; font-size: 13px !important; font-weight: 600 !important }
