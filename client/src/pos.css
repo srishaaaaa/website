@@ -1980,3 +1980,5 @@ html body div.dpos .inv-tabs { height: 38px }
 /* Inventory search bar: longer */
 html body div.dpos .inv-filters input[type=search], html body div.dpos .inv-filters .inv-search, html body div.dpos .inv-filters label:has(input[type=search]) { flex: 1 1 420px !important; min-width: 320px; max-width: 640px; width: auto !important }
 html body div.dpos .inv-filters label:has(input[type=search]) input { width: 100% !important }
+/* one accent bar only */
+html body div.dpos .dpos-titlebar > div:first-child { border-left: 0 !important; padding-left: 0 !important }
