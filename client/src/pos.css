@@ -1899,3 +1899,17 @@ div.dpos .bp-sum .dpos-paybox { margin-top: 12px }
 div.dpos .inv-top, div.dpos .inv-head { flex-wrap: nowrap !important; gap: 10px !important }
 /* Taxonomy / Reels: compact intro blocks */
 div.dpos .dpos-tx { margin-top: 10px }
+
+/* Reels & Photo gallery: compact tiles that fill the width (no big blank areas) */
+html body div.dpos .dpos-reels.six { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important; gap: 14px !important }
+html body div.dpos .dpos-reels.six .dpos-reel .media { aspect-ratio: 4 / 5 !important; max-height: 240px !important; font-size: 12px }
+html body div.dpos .dpos-reels.six .dpos-reel header { padding: 8px 12px !important }
+html body div.dpos .dpos-reels.six .dpos-reel footer { padding: 8px 12px !important; flex-wrap: wrap }
+div.dpos .dpos-main form:has(> input[placeholder^="Paste a reel link"]), div.dpos .dpos-main div:has(> input[placeholder^="Paste a reel link"]) { display: flex; gap: 10px; width: 100% }
+div.dpos input[placeholder^="Paste a reel link"] { flex: 1 1 auto; max-width: none !important; width: auto !important }
+/* Billing: both left cards always span the full column; the order line fills the card */
+html body div.dpos .dpos-bill > .dpos-col { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; justify-items: stretch !important }
+html body div.dpos .dpos-bill > .dpos-col > section { width: 100% !important; max-width: none !important; min-width: 0 !important; justify-self: stretch !important; box-sizing: border-box }
+html body div.dpos .bp-items .dpos-lines, html body div.dpos .bp-items .dpos-lh, html body div.dpos .bp-items .dpos-line { width: 100% !important }
+html body div.dpos .bp-items .dpos-head { flex-wrap: wrap !important; gap: 10px !important }
+html body div.dpos .dpos-lines .dpos-line .ln-cols > input { min-width: 0 }
