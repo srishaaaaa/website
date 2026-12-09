@@ -2135,3 +2135,13 @@ html body div.dpos .cp2-list > li > .cp2-act { grid-area: act; margin: 0 !import
 html body div.dpos .cp2-list .cp2-act .cp2-bt { height: 34px !important; padding: 0 12px !important; font-size: 10.5px !important }
 html body div.dpos .cp2-list .cp2-act .cp2-ic { width: 34px !important; height: 34px !important }
 @media (max-width: 900px) { html body div.dpos .cp2-list > li { grid-template-columns: 1fr; grid-template-areas: "row" "d" "meta" "act" } html body div.dpos .cp2-list > li > .cp2-act { justify-content: flex-start; margin-top: 8px !important } }
+
+/* Coupons: boxes with clearly visible borders and darker placeholder text */
+html body div.dpos .cp2-card input:not([type=checkbox]), html body div.dpos .cp2-card select, html body div.dpos .cp2-search, html body div.dpos .cp2-code, html body div.dpos .cp2-sw, html body div.dpos .cp2-list > li, html body div.dpos .cp2-filt button:not(.on) { border: 1.5px solid #a99fb3 !important; background: #fff }
+html body div.dpos .cp2-search input, html body div.dpos .cp2-code input { border: 0 !important }
+html body div.dpos .cp2-card input::placeholder { color: #5b5463; opacity: 1 }
+html body div.dpos .cp2-card input:focus, html body div.dpos .cp2-card select:focus { border-color: #5a1560 !important }
+html body div.dpos .cp2-code { box-shadow: none; overflow: visible }
+html body div.dpos .cp2-card .cp2-search input:not([type=checkbox]), html body div.dpos .cp2-card .cp2-code input:not([type=checkbox]) { border: 0 !important; box-shadow: none !important; background: transparent !important; height: 36px !important; padding: 0 !important }
+html body div.dpos .cp2-card .cp2-code { padding: 0 6px 0 14px !important }
+html body div.dpos .cp2-card .cp2-search input:not([type=checkbox]) { padding-left: 30px !important }
