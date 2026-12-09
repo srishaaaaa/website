@@ -2157,3 +2157,18 @@ html body div.dpos input.cp-toggle, html body div.dpos input.cp-toggle:focus, ht
 html body div.dpos input.cp-toggle:not(:checked) { background-color: #d6d1dc !important }
 html body div.dpos input.cp-toggle:checked { background-color: #5a1560 !important }
 html body div.dpos input.cp-toggle:focus-visible { box-shadow: 0 0 0 3px rgba(90, 21, 96, .2) !important }
+
+/* ===== Coupons page in the reference layout: roomy cards, 20px headings, 46px soft-bordered fields, solid button ===== */
+html body div.dpos .cp2-card { padding: 22px 26px 24px !important; border-radius: 18px !important; border: 1px solid #ece6ee !important; box-shadow: 0 1px 4px rgba(20, 10, 30, .05) }
+html body div.dpos .cp2-card .cp2-h { height: auto; margin: 0 0 16px !important; font-size: 20px !important; font-weight: 800 !important; gap: 12px }
+html body div.dpos .cp2-card .cp2-l { font-size: 11px !important; letter-spacing: .06em; text-transform: uppercase }
+html body div.dpos .cp2-card input:not([type=checkbox]), html body div.dpos .cp2-card select, html body div.dpos .cp2-search, html body div.dpos .cp2-code, html body div.dpos .cp2-sw, html body div.dpos .cp2-filt button:not(.on) { border: 1px solid #e3dde6 !important; border-radius: 12px !important }
+html body div.dpos .cp2-card input:not([type=checkbox]), html body div.dpos .cp2-card select, html body div.dpos .cp2-code, html body div.dpos .cp2-search { height: 46px !important; min-height: 46px !important }
+html body div.dpos .cp2-card input::placeholder { color: #8b8392 }
+html body div.dpos .cp2-g, html body div.dpos .cp2-l, html body div.dpos .cp2-card form { row-gap: 16px !important; column-gap: 20px !important }
+html body div.dpos .cp2-sw { padding: 14px 18px !important; background: #fff }
+html body div.dpos .cp2-go { background: #330533 !important; background-image: none !important; height: 50px !important; border-radius: 12px !important; font-size: 13px; letter-spacing: .08em; box-shadow: none }
+html body div.dpos .cp2-go:hover:not(:disabled) { background: #4a1550 !important }
+html body div.dpos .cp2-list > li { border: 1px solid #ece6ee !important; border-radius: 14px !important }
+html body div.dpos .cp2-k > span, html body div.dpos .cp2-k label, html body div.dpos .cp2-kpis span:first-child { color: #5a1560 }
+html body div.dpos .cp-empty { text-align: center; padding: 56px 16px; font-weight: 700; color: #4b4552; font-size: 14px }
