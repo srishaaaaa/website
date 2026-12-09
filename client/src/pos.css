@@ -2084,3 +2084,10 @@ html body div.dpos .xp-rh { margin: 0 !important }
 html body div.dpos .xp:has(.xp-report) { grid-template-columns: minmax(0, 1fr) !important } html body div.dpos .xp:has(.xp-report) > * { grid-column: 1 !important }
 html body div.dpos .pset > .pset-left { display: grid; gap: 16px; align-content: start; min-width: 0 }
 html body div.dpos .pset > .pset-left > .pset-grid { grid-template-columns: minmax(0, 1fr) !important }
+/* Settings: both columns end on the same line (the last card of the shorter column stretches) */
+@media (min-width: 1001px) {
+  html body div.dpos .pset { align-items: stretch !important }
+  html body div.dpos .pset > .pset-flow { display: flex !important; flex-direction: column; gap: 16px !important }
+  html body div.dpos .pset > .pset-flow > .pset-span { flex: 1; display: flex }
+  html body div.dpos .pset > .pset-flow > .pset-span > * { flex: 1; width: 100% }
+}
