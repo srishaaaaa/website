@@ -1,0 +1,109 @@
+/* ===== About / Our story — live 3D, premium & luxurious (plum, gold and champagne) ===== */
+.lux { --plum0: #0e0414; --plum1: #1c0a26; --plum2: #2d0f3a; --gold: #E4C98F; --gold2: #C6A052; --cream: #F6EFE3; position: relative; color: var(--cream); background: radial-gradient(1200px 700px at 78% -10%, #3a1348 0%, transparent 60%), linear-gradient(180deg, var(--plum0) 0%, var(--plum1) 38%, var(--plum0) 100%); overflow: hidden; font-family: var(--sans, 'Archivo', system-ui, sans-serif) }
+.lux h1, .lux h2, .lux h3 { font-family: var(--serif, 'Playfair Display', Georgia, serif); font-weight: 800; letter-spacing: -.02em; margin: 0 }
+.lux-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .34em; color: var(--gold); margin: 0 0 18px }
+.lux em { font-style: italic; background: linear-gradient(100deg, #f7e7c1, #c6a052 45%, #f4dba0 70%, #b9893a); -webkit-background-clip: text; background-clip: text; color: transparent }
+
+/* hero */
+.lux-hero { position: relative; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: clamp(20px, 4vw, 70px); padding: clamp(120px, 16vh, 170px) clamp(20px, 6vw, 110px) 90px; perspective: 1400px }
+.lux-scene { position: absolute; inset: 0; z-index: 0 } .lux-scene canvas { width: 100% !important; height: 100% !important }
+.lux-still { background: radial-gradient(60% 50% at 70% 40%, rgba(198, 160, 82, .22), transparent 70%), radial-gradient(50% 60% at 20% 80%, rgba(154, 111, 176, .25), transparent 70%) }
+.lux-veil { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(14, 4, 20, .78) 0%, rgba(14, 4, 20, .25) 55%, transparent 80%), linear-gradient(180deg, transparent 70%, var(--plum0) 100%) }
+.lux-copy { position: relative; z-index: 3 }
+.lux-copy h1 { font-size: clamp(40px, 6vw, 98px); line-height: .98; color: #fff; text-shadow: 0 10px 50px rgba(0, 0, 0, .45); perspective: 900px }
+.lux-line { display: inline-block; transform-origin: 50% 100% }
+.lux-copy h1 .lux-line:last-child { background: linear-gradient(100deg, #fbeccb, #e4c98f 40%, #c6a052 70%, #f4dba0); -webkit-background-clip: text; background-clip: text; color: transparent }
+.lux-lead { font-size: clamp(17px, 1.5vw, 22px); line-height: 1.5; font-weight: 500; color: #fff; max-width: 34ch; margin: 28px 0 10px }
+.lux-sub { color: rgba(246, 239, 227, .72); max-width: 46ch; margin: 0 0 34px; line-height: 1.6 }
+.lux-cta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap }
+.lux-btn { display: inline-flex; align-items: center; justify-content: center; height: 54px; padding: 0 34px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: .22em; text-decoration: none; transition: transform .25s, box-shadow .25s, background .25s, border-color .25s }
+.lux-btn.gold { color: #1b0a24; background: linear-gradient(120deg, #f7e7c1 0%, #e4c98f 40%, #c6a052 100%); box-shadow: 0 12px 38px rgba(198, 160, 82, .38), inset 0 1px 0 rgba(255, 255, 255, .6) }
+.lux-btn.gold:hover { transform: translateY(-3px); box-shadow: 0 18px 50px rgba(198, 160, 82, .55), inset 0 1px 0 rgba(255, 255, 255, .7) }
+.lux-btn.ghost { color: var(--cream); border: 1px solid rgba(228, 201, 143, .55); background: rgba(255, 255, 255, .04); backdrop-filter: blur(8px) }
+.lux-btn.ghost:hover { border-color: var(--gold); background: rgba(228, 201, 143, .12); transform: translateY(-3px) }
+.lux-stage3d { position: relative; z-index: 2; transform-style: preserve-3d; justify-self: center; width: min(560px, 100%) }
+.lux-photo { position: relative; transform-style: preserve-3d; border-radius: 40px; padding: clamp(14px, 2vw, 28px); background: linear-gradient(160deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .03)); border: 1px solid rgba(228, 201, 143, .35); box-shadow: 0 50px 120px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .25); backdrop-filter: blur(10px) }
+.lux-photo img { position: relative; display: block; width: 100%; height: auto; transform: translateZ(70px); filter: drop-shadow(0 40px 50px rgba(0, 0, 0, .5)) }
+.lux-halo { position: absolute; inset: 8% 10%; border-radius: 50%; background: radial-gradient(closest-side, rgba(228, 201, 143, .5), transparent 72%); filter: blur(20px); transform: translateZ(10px); animation: luxpulse 6s ease-in-out infinite }
+@keyframes luxpulse { 50% { opacity: .6; transform: translateZ(10px) scale(1.08) } }
+.lux-chip { position: absolute; z-index: 4; padding: 12px 22px; border-radius: 999px; font-size: 14px; font-weight: 600; color: #1b0a24; background: rgba(255, 250, 240, .92); box-shadow: 0 18px 50px rgba(0, 0, 0, .35); backdrop-filter: blur(10px); transform: translateZ(120px); animation: luxbob 5s ease-in-out infinite }
+.lux-chip b { font-family: var(--serif, Georgia, serif); font-size: 20px; margin-right: 4px }
+.lux-chip.c1 { left: -4%; bottom: 16% } .lux-chip.c2 { right: -3%; top: 14%; animation-delay: -2.4s }
+@keyframes luxbob { 50% { transform: translateZ(120px) translateY(-12px) } }
+.lux-scrollcue { position: absolute; left: 50%; bottom: 26px; z-index: 3; width: 22px; height: 38px; border: 1px solid rgba(228, 201, 143, .6); border-radius: 14px; transform: translateX(-50%) }
+.lux-scrollcue i { position: absolute; left: 50%; top: 7px; width: 3px; height: 8px; margin-left: -1.5px; border-radius: 2px; background: var(--gold); animation: luxcue 1.8s ease-in-out infinite }
+@keyframes luxcue { 0% { opacity: 0; transform: translateY(0) } 40% { opacity: 1 } 100% { opacity: 0; transform: translateY(14px) } }
+
+/* tilt cards */
+.lux-tilt { position: relative; transform-style: preserve-3d; will-change: transform }
+.lux-glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 244, 214, .28), transparent 55%); mix-blend-mode: soft-light }
+.lux-tilt:hover > .lux-glare { opacity: 1 }
+
+/* marquee */
+.lux-marquee { position: relative; z-index: 2; overflow: hidden; border-block: 1px solid rgba(228, 201, 143, .25); background: rgba(255, 255, 255, .02); padding: 18px 0 }
+.lux-marquee > div { display: flex; gap: 0; width: max-content; animation: luxmarq 38s linear infinite }
+.lux-marquee span { display: inline-flex; align-items: center; gap: 34px; padding-right: 34px; font-family: var(--serif, Georgia, serif); font-size: clamp(22px, 3vw, 40px); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(246, 239, 227, .9) }
+.lux-marquee em { font-size: 16px; -webkit-text-fill-color: var(--gold2) }
+@keyframes luxmarq { to { transform: translateX(-50%) } }
+
+/* stats */
+.lux-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; padding: clamp(60px, 9vw, 120px) clamp(20px, 6vw, 110px) 30px; perspective: 1200px }
+.lux-stat { min-height: 210px; display: flex; flex-direction: column; justify-content: space-between; padding: 30px 28px; border-radius: 26px; background: linear-gradient(160deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .02)); border: 1px solid rgba(228, 201, 143, .28); box-shadow: 0 30px 80px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .15); backdrop-filter: blur(12px) }
+.lux-stat > strong { font-family: var(--serif, Georgia, serif); font-size: clamp(54px, 6vw, 92px); line-height: 1; font-weight: 800; background: linear-gradient(120deg, #fbeccb, #e4c98f 50%, #c6a052); -webkit-background-clip: text; background-clip: text; color: transparent; transform: translateZ(40px) }
+.lux-stat > span { font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: rgba(246, 239, 227, .72); line-height: 1.7 }
+
+/* section heads */
+.lux-head { padding: clamp(80px, 10vw, 140px) clamp(20px, 6vw, 110px) 34px }
+.lux-head h2 { font-size: clamp(34px, 4.8vw, 78px); line-height: 1.02; color: #fff; max-width: 15ch }
+
+/* categories */
+.lux-offer { perspective: 1400px }
+.lux-cats { list-style: none; margin: 0; padding: 0 clamp(20px, 6vw, 110px); display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 22px }
+.lux-cat { border-radius: 26px; overflow: hidden; background: linear-gradient(170deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .02)); border: 1px solid rgba(228, 201, 143, .25); box-shadow: 0 28px 70px rgba(0, 0, 0, .45) }
+.lux-cat a { display: block; color: inherit; text-decoration: none }
+.lux-cat-img { display: block; aspect-ratio: 4 / 5; overflow: hidden; transform: translateZ(0) } .lux-cat-img img, .lux-cat-img > * { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.22, 1, .36, 1) }
+.lux-cat:hover .lux-cat-img img { transform: scale(1.08) }
+.lux-cat-t { display: grid; gap: 4px; padding: 18px 22px 22px; transform: translateZ(30px) }
+.lux-cat-t strong { font-family: var(--serif, Georgia, serif); font-size: 22px; color: #fff }
+.lux-cat-t span { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold) }
+
+/* steps */
+.lux-steps { perspective: 1400px }
+.lux-steps ol { list-style: none; margin: 0; padding: 0 clamp(20px, 6vw, 110px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px }
+.lux-step { min-height: 340px; padding: 34px 30px; border-radius: 28px; background: linear-gradient(160deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .02)); border: 1px solid rgba(228, 201, 143, .28); box-shadow: 0 34px 90px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .15) }
+.lux-num { display: block; font-family: var(--serif, Georgia, serif); font-size: 84px; line-height: 1; font-weight: 800; color: transparent; -webkit-text-stroke: 1.5px var(--gold2); transform: translateZ(50px); margin-bottom: 38px }
+.lux-step h3 { font-size: 26px; color: #fff; margin-bottom: 12px; transform: translateZ(30px) }
+.lux-step p { margin: 0; color: rgba(246, 239, 227, .74); line-height: 1.7; font-size: 15px; transform: translateZ(18px) }
+
+/* rotating word ring (CSS 3D cylinder) */
+.lux-ring { padding-bottom: 60px; overflow: hidden }
+.lux-carousel { height: clamp(220px, 32vw, 340px); display: grid; place-items: center; perspective: 1300px; margin-top: 10px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent) }
+.lux-cylinder { --r: clamp(280px, 34vw, 520px); position: relative; width: 0; height: 80px; transform-style: preserve-3d; animation: luxspin 30s linear infinite }
+.lux-carousel:hover .lux-cylinder { animation-play-state: paused }
+.lux-cylinder span { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) rotateY(calc(var(--i) * (360deg / var(--n)))) translateZ(var(--r)); display: grid; place-items: center; height: 74px; padding: 0 34px; border-radius: 999px; font-size: clamp(14px, 1.6vw, 20px); font-weight: 800; letter-spacing: .3em; text-transform: uppercase; color: var(--cream); background: linear-gradient(160deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .03)); border: 1px solid rgba(228, 201, 143, .45); box-shadow: 0 20px 50px rgba(0, 0, 0, .4); backface-visibility: hidden; -webkit-backface-visibility: hidden; white-space: nowrap }
+@keyframes luxspin { to { transform: rotateY(-360deg) } }
+
+/* light block with the shared service highlights and map */
+.lux-light { position: relative; background: #faf5ec; color: #17101c; border-radius: 48px 48px 0 0; padding-top: 30px; margin-top: 40px; box-shadow: 0 -30px 90px rgba(0, 0, 0, .35) }
+
+/* closing call to action */
+.lux-end { position: relative; text-align: center; padding: clamp(110px, 16vw, 220px) 20px; overflow: hidden; background: linear-gradient(180deg, #faf5ec 0, #1c0a26 18%, #0e0414 100%); margin-top: -2px }
+.lux-end-glow { position: absolute; left: 50%; top: 58%; width: min(900px, 90vw); aspect-ratio: 1; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(198, 160, 82, .32), transparent 70%); filter: blur(10px); animation: luxpulse 7s ease-in-out infinite }
+.lux-end h2 { position: relative; font-size: clamp(38px, 7vw, 112px); line-height: 1; color: #fff; margin-bottom: 44px }
+.lux-end .mag { position: relative }
+
+@media (max-width: 1000px) {
+  .lux-hero { grid-template-columns: 1fr; padding-top: 120px; text-align: left }
+  .lux-stage3d { width: min(440px, 88%) }
+  .lux-stats, .lux-steps ol { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 560px) {
+  .lux-stats, .lux-steps ol { grid-template-columns: 1fr }
+  .lux-stat, .lux-step { min-height: 0 }
+  .lux-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+  .lux-cylinder { --r: 210px }
+  .lux-light { border-radius: 30px 30px 0 0 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lux-marquee > div, .lux-cylinder, .lux-chip, .lux-halo, .lux-end-glow, .lux-scrollcue i { animation: none }
+}
