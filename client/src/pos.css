@@ -1983,3 +1983,12 @@ html body div.dpos .inv-filters label:has(input[type=search]) input { width: 100
 /* one accent bar only */
 html body div.dpos .dpos-titlebar > div:first-child { border-left: 0 !important; padding-left: 0 !important }
 html body div.dpos .dpos-lines .dpos-line select:disabled { opacity: .5; background: #f6f4f1; cursor: not-allowed }
+/* Analytics filters in exactly two lines: (period · dates · export) and (tabs · channel · GST · payment) */
+@media (min-width: 900px) {
+  html body div.dpos .an-line2 { display: flex !important; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 !important }
+  html body div.dpos .an-line2 .an-tabrow, html body div.dpos .an-line2 .an-all { margin: 0 !important; display: contents !important }
+  html body div.dpos .an-line2 .an-tabrow .dpos-tabs { margin: 0 !important }
+  html body div.dpos .an-line2 .an-all > * { margin: 0 !important }
+  html body div.dpos .an-line2 .an-all .an-pay { margin-left: 0 !important }
+}
+@media (min-width: 900px) { html body div.dpos .an-line2 .an-tabrow .dpos-tabs { flex: none !important; width: auto !important } }
