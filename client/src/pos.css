@@ -2051,3 +2051,8 @@ html body div.dpos .usr-left .dpos-pg { height: 38px !important; margin: 0 !impo
 html body div.dpos .xk-row > div { padding: 14px 16px !important }
 html body div.dpos .xp-side > section:first-child { border-top: 3px solid #b3261e }
 @media (min-width: 1100px) { html body div.dpos .xp { grid-template-rows: auto auto 1fr !important } }
+/* Measurements note under an order line: compact, aligned with the item name, full line width */
+html body div.dpos .dpos-lines .dpos-line .msr-line { grid-column: 1 / -1 !important; grid-row: 2 !important; margin: 4px 0 2px !important; padding: 7px 12px !important; border-radius: 8px !important; background: #f6f0f8 !important; border-left: 3px solid #5a1560 !important; display: block !important }
+html body div.dpos .dpos-lines .dpos-line .msr-sum { display: block; font-size: 11px !important; line-height: 1.55 !important; font-weight: 500; color: #4a3d52 !important; letter-spacing: 0; text-align: left; padding: 0 !important; word-spacing: 1px }
+html body div.dpos .dpos-lines .dpos-line { padding-bottom: 12px !important }
+html body div.dpos .dpos-lines .dpos-line .bp-ruler.on { position: relative }
