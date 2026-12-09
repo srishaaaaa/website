@@ -2066,3 +2066,7 @@ div.dpos .cust-sugg span { font-size: 12px; font-weight: 500; color: #6b6b73; te
 /* titles on dark headers are always white */
 html body div.dpos-modal .dn-head h2, html body .dn-head h2, html body div.dpos .dn-head h2, html body .dpos-mhead b, html body .dpos-mhead h2, html body .dpos-mhead small { color: #fff !important }
 html body .dn-head .dn-tag { color: #fff }
+/* Coupons: Create coupon in the brand purple */
+html body div.dpos .cp2-go { background: linear-gradient(135deg, #4a1550, #330533) !important; color: #fff !important; border: 0 }
+html body div.dpos .cp2-go:hover:not(:disabled) { background: linear-gradient(135deg, #5a1560, #3d0a3d) !important }
+html body div.dpos .cp2-go:disabled { opacity: .55 }
