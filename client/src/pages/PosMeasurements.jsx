@@ -74,7 +74,6 @@ function sheetHtml(list, paper, shop) {
       <div class="h">Measurements</div>
       ${filled.length ? `<div class="grid" style="grid-template-columns:repeat(${filled.length > 9 ? 4 : 3},1fr)">${filled.map(([k, l]) => `<div class="m"><span>${esc(l)}</span><b>${esc(m.cm[k])}<i> cm</i></b></div>`).join('')}</div>` : '<div class="none">No measurements recorded</div>'}
       <div class="h">Remarks</div><div class="remarks">${m.remarks?.length ? `<ol>${m.remarks.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}</div>
-      <div class="h">Tailor Notes</div><div class="notes"></div>
       <div class="signrow"><div class="sign"><div class="sigline"></div><div class="siglabel">Authorized Signature</div><div class="sigshop">For ${esc(shopName)}</div></div></div>
       <div class="foot">Powered by Cenexa Systems © ${new Date().getFullYear()}</div></section>`);
   }));
@@ -220,7 +219,6 @@ export default function PosMeasurements() {
         <PeriodFilter value={per} onChange={setPer} />
         <div className="mse-acts">
           <ExportCsv name="measurements" header={header} rows={rows} />
-          <button type="button" className="dpos-btn outline" disabled={!visible.length} onClick={() => setPreview(visible)}><EyeI /> Preview</button>
         </div>
       </div>
 

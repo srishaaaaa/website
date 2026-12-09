@@ -249,7 +249,7 @@ export default function pos({ db, auth }) {
     const d = z.object({ customerName: text(120).optional(), customerPhone: text(20).optional(), customerAddress: text(300).optional(), billDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(), notes: text(300).optional(),
       items: z.array(z.object({ id: z.number().int(), quantity: z.number().int().min(0).max(9999), unitPrice: z.number().int().min(0).optional() })).max(100).optional(),
       addItems: z.array(z.object({ variantId: z.number().int().positive(), qty: z.number().int().min(1).max(999) })).max(50).optional(), // new lines from inventory
-      payment: z.object({ mode: z.enum(['cash', 'upi', 'card', 'split']), split: z.object({ cash: z.number().int().min(0).optional(), upi: z.number().int().min(0).optional(), card: z.number().int().min(0).optional() }).optional() }).optional() }).parse(req.body);
+      payment: z.object({ mode: z.enum(['cash', 'upi', 'card', 'split']), split: z.object({ cash: z.number().int().min(0).nullable().optional(), upi: z.number().int().min(0).nullable().optional(), card: z.number().int().min(0).nullable().optional() }).optional() }).optional() }).parse(req.body);
     res.json(await editSale(db, req.user, req.params.invoice, d));
   }));
   r.patch('/pos/sales/:invoice/tailoring', biller, wrap(async (req, res) => {

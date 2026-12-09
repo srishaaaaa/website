@@ -1468,3 +1468,31 @@ div.dpos .ra.pay { background: #e4f5ea; color: #1c7a4b } div.dpos .ra.pay:hover 
 div.dpos .dpos-card:has(.inv-chips) { padding: 12px 16px !important; display: flex !important; flex-wrap: wrap; align-items: center; gap: 10px 12px }
 div.dpos .dpos-card:has(.inv-chips) select { height: 34px !important; min-width: 150px; font-size: 12px !important }
 div.dpos .dpos-card:has(.inv-chips) input[type=search] { margin-left: auto; width: 240px; height: 34px !important }
+
+/* Darker text across the admin forms and measurement window */
+div.dpos input, div.dpos select, div.dpos textarea, .dpos-modal input, .dpos-modal select, .dpos-modal textarea { color: #14101a !important }
+div.dpos ::placeholder, .dpos-modal ::placeholder { color: #6b6272 !important; opacity: 1 }
+div.dpos .muted, div.dpos small, .dpos-modal .muted, .dpos-modal small { color: #4a4350 !important }
+.msr .msr-l, .msr label, .msr-f > span, .msr em { color: #2a2530 !important } .msr input { color: #14101a !important } .msr .cm, .msr-cm span { color: #4a4350 !important }
+.dpos-modal .dpos-sheet:has(.msr) { width: min(720px, 96vw) !important; max-height: 94vh } .msr { max-height: calc(94vh - 190px); overflow-y: auto; padding-right: 6px }
+.msr input { height: 36px !important }
+
+/* Invoice preview window: theme purple instead of black */
+.invprev-bar { background: #330533 !important } .invprev-bar button { background: rgba(255, 255, 255, .16) !important }
+.invprev-bar button:hover { background: rgba(255, 255, 255, .28) !important }
+.invprev-tabs button.on { background: #330533 !important; border-color: #330533 !important }
+/* Edit invoice: added lines align with the price column */
+.ei-row.ei-new { grid-template-columns: minmax(0, 1fr) 70px 104px 84px !important } .ei-price { font-size: 13px; font-weight: 600; text-align: left; align-self: end; padding-bottom: 9px; color: #14101a }
+.ei-add .ei-search input { height: 36px }
+.ei-split { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 12px }
+.ei-split button { padding: 5px 12px; border-radius: 999px; border: 1px solid #d8d2da; background: #fff; font-weight: 600; font-size: 11.5px } .ei-split button.on { background: #f3e8f4; border-color: #5a1560; color: #330533 }
+.ei-split label { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; margin-left: 4px } .ei-split input { width: 110px; height: 32px !important } .ei-split small { flex: 1 1 100%; color: #4a4350 }
+.ei-del { margin-left: 8px; width: 22px; height: 22px; border-radius: 50%; background: #fdeaea; color: #c1121f; font-size: 11px; line-height: 1 }
+
+/* Analytics: calculation formula bar and the refunds tick, compact and aligned */
+div.dpos .dpos-formula { display: flex !important; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; padding: 9px 14px !important; border-radius: 12px !important; font-size: 12.5px !important; margin: 0 !important; min-height: 0 }
+div.dpos .dpos-formula > span:first-child { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; color: #14101a }
+div.dpos .dpos-formula b.tag { padding: 3px 9px !important; font-size: 10px !important; border-radius: 7px !important; letter-spacing: .08em }
+div.dpos .dpos-formula > :last-child { font-weight: 600; color: #14101a } div.dpos .dpos-formula > :last-child b { color: #1c7a4b }
+div.dpos .an-reduce { display: inline-flex !important; align-items: center; gap: 8px; margin: 6px 0 12px !important; padding: 7px 14px; border-radius: 10px; background: #fff; border: 1px solid #ece6ee; font-size: 12.5px !important; font-weight: 600; width: fit-content; color: #14101a }
+div.dpos .an-reduce input { width: 16px; height: 16px; accent-color: #330533 } div.dpos .an-reduce small { font-weight: 500; color: #4a4350 !important; font-size: 11.5px }

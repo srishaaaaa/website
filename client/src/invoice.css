@@ -164,3 +164,17 @@ html:has(.inv-page), html:has(.inv-page) body { background: #f6f6f7 }
 .inv-th .inv-tr > span:last-child { flex: none; white-space: nowrap; text-align: right; word-break: keep-all; overflow-wrap: normal }
 .inv-th .inv-tr > span.q { flex: none; width: 3ch; text-align: center }
 @media print { .inv-th .inv-tr > span:last-child, .inv-th .inv-tr > span:last-child * { white-space: nowrap !important; word-break: keep-all !important; overflow-wrap: normal !important } }
+
+/* Darker, clearer text on every invoice (A4 and thermal) and a tidy right-aligned meta block */
+.inv-doc, .inv-doc p, .inv-doc td, .inv-doc li { color: #14101a }
+.inv-l, .inv-items th, .inv-gst th, .inv-end, .inv-meta dt, .inv-addr, .inv-muted, .inv-items .muted, .inv-doc small, .inv-doc .muted { color: #3d3644 !important }
+.inv-items td, .inv-gst td, .inv-sum div, .bsum div, .bsum span, .bsum b { color: #14101a }
+.inv-items .rate, .inv-items td:nth-child(n+4) { color: #14101a }
+.inv-meta { text-align: right !important } .inv-meta dl div { justify-content: flex-end !important } .inv-meta h2, .inv-meta p, .inv-meta dd { text-align: right !important; color: #14101a }
+.inv-meta dd { font-weight: 700 }
+.inv-thermal, .inv-thermal * { color: #000 !important }
+.thermal, .thermal * { color: #000 !important }
+.inv-brand p, .inv-brand .inv-addr { color: #2a2530 }
+.inv-th, .inv-th *, .inv-th small, .inv-th .muted, .inv-th .paysub, .inv-th [class*="muted"] { color: #000 !important; opacity: 1 !important }
+.inv-th .inv-k-muted, .inv-th .bsum-muted, .inv-th .bsum-paysub, .inv-th .bsum-pay { color: #000 !important }
+.inv-btn.dark { background: #330533 !important; border-color: #330533 !important }

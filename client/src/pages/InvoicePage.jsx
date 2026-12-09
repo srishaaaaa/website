@@ -228,12 +228,7 @@ export default function InvoicePage() {
   if (d.kind === 'return') return (
     <div className="inv-page">
       {window.self === window.top && !!user && ['owner', 'admin', 'cashier'].includes(user.role) && <div className="inv-bar"><Link className="inv-btn" to={`/invoice/${d.ret.invoiceNo ? '' : ''}`} onClick={e => { e.preventDefault(); history.back() }}>← Back</Link><span className="inv-grow" />{d.ret.customerPhone && <a className="inv-btn" href={`https://api.whatsapp.com/send?phone=${String(d.ret.customerPhone).replace(/\D/g, '').slice(-10).replace(/^(\d{10})$/, '91$1')}&text=${encodeURIComponent(returnMessage(d.ret, { shop, link: `${location.origin}/invoice/${token}` }))}`} target="_blank" rel="noopener noreferrer">Share WhatsApp</a>}<button className="inv-btn dark" onClick={() => setPs(true)}><PrintIcon size={15} /> Print</button></div>}
-      <p className="inv-copy-l">RETURN INVOICE · CUSTOMER COPY</p>
       {fmt === 'thermal' ? <ReturnThermal ret={d.ret} shop={shop} paper={paper} /> : <ReturnDoc ret={d.ret} shop={shop} />}
-      {d.original && <>
-        <p className="inv-copy-l orig">COPY OF THE ORIGINAL INVOICE #{d.original.invoiceNo}</p>
-        <div className="inv-copy">{fmt === 'thermal' ? <Thermal sale={d.original} shop={shop} paper={paper} /> : <A4Doc sale={d.original} shop={shop} />}</div>
-      </>}
       {ps && <PrintSettings onClose={() => setPs(false)} onPrint={({ type, paper: p }) => { setFmt(type === 'thermal' ? 'thermal' : 'a4'); setPaper(p); setPs(false); setTimeout(() => window.print(), 350) }} />}
     </div>
   );

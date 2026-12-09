@@ -164,3 +164,12 @@ test('editing an invoice can add a product from inventory: priced from the datab
   const tooMany = await o('PATCH', `/admin/pos/sales/${s.invoiceNo}`, { items: e.body.items.map(i => ({ id: i.id, quantity: i.quantity })), addItems: [{ variantId: w.variantId, qty: 999 }], payment: { mode: 'cash' } });
   assert.equal(tooMany.status, 409, 'cannot add more than is in stock');
 });
+
+test('an edited bill can be re-paid as a split: one method typed, the other takes the rest', async () => {
+  const o = await login();
+  const v = (await o('GET', '/admin/pos/catalog')).body.find(x => x.stock >= 5);
+  const s = (await o('POST', '/admin/pos/sales', { idempotencyKey: 'sp-' + Math.random().toString(36).slice(2), channel: 'retail', items: [{ variantId: v.variantId, qty: 2 }], customerName: 'Sp', customerPhone: '9000000011', isGst: false, paymentMode: 'cash' })).body;
+  const e = await o('PATCH', `/admin/pos/sales/${s.invoiceNo}`, { items: [{ id: s.items[0].id, quantity: 1 }], payment: { mode: 'split', split: { cash: 100, upi: null, card: 0 } } });
+  assert.equal(e.status, 200);
+  assert.equal(e.body.paymentMode, 'split'); assert.equal(e.body.payCash, 100); assert.equal(e.body.payUpi, e.body.total - 100);
+});

@@ -37,8 +37,7 @@ export function gstRows(b) {
 
 // sale = a bill from the API (may carry .advance); adv = an advance order (not yet billed, or billed with its sale passed as `sale`).
 export function billRows(b, { sale } = {}) {
-  const rows = [{ label: b.isGst ? 'GST bill' : 'Non-GST bill', note: b.isGst ? 'CGST + SGST' : 'NO GST CHARGED', value: null, kind: 'muted' },
-    { label: 'Subtotal', note: b.isGst ? 'EXCL. GST' : '', value: b.subtotal, kind: 'row' }];
+  const rows = [{ label: 'Subtotal', note: b.isGst ? 'EXCL. GST' : '', value: b.subtotal, kind: 'row' }];
   if (b.discount > 0) {
     const pct = b.discountType === 'percent' && b.discountValue ? ` · ${b.discountValue}%` : '';
     rows.push({ label: b.couponCode ? `Coupon discount (${b.couponCode}${pct})` : `Manual discount${pct ? ` (${pct.slice(3)})` : ''}`, value: -b.discount, kind: 'row' });
@@ -86,8 +85,7 @@ export const modeName = s => s.advance ? 'Advance order · deposit + balance' : 
 // The complete split-up of a return invoice (credit note): bill type, what came back, the discount and GST taken back (with rates),
 // the refund total, how the original bill was paid, how the refund was paid (split amounts) and the delivery charge that is not refunded.
 export function returnRows(ret) {
-  const rows = [{ label: ret.isGst ? 'GST bill' : 'Non-GST bill', note: ret.isGst ? 'CGST + SGST REVERSED' : 'NO GST CHARGED', value: null, kind: 'muted' },
-    { label: 'Returned items value', note: ret.isGst ? 'EXCL. GST' : '', value: ret.subtotal, kind: 'row' }];
+  const rows = [{ label: 'Returned items value', note: ret.isGst ? 'EXCL. GST' : '', value: ret.subtotal, kind: 'row' }];
   if (ret.discount > 0) {
     const pct = ret.discountType === 'percent' && ret.discountValue ? ` · ${ret.discountValue}%` : '';
     rows.push({ label: ret.couponCode ? `Coupon discount reversed (${ret.couponCode}${pct})` : `Manual discount reversed${pct ? ` (${pct.slice(3)})` : ''}`, value: -ret.discount, kind: 'row' });

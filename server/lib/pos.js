@@ -620,7 +620,13 @@ export async function editSale(db, user, invoice, d) {
       }
       const mode = d.payment?.mode ?? s.payment_mode;
       if (bill.total !== s.total_amount && mode === 'split' && !d.payment) throw new HttpError(400, 'The total changed. Say how the bill is paid now (cash, GPay / UPI, card or a split).', 'need_payment');
-      const pay = settle(bill.total, { mode, ...(d.payment?.split ?? {}), tendered: bill.total });
+      let sp = d.payment?.split ?? {};
+      if (mode === 'split') { // one method may be left null: it takes whatever the others do not cover
+        const keys = ['cash', 'upi', 'card'], rest = keys.filter(k => sp[k] === null);
+        if (rest.length === 1) { const others = keys.filter(k => k !== rest[0]).reduce((t, k) => t + (sp[k] || 0), 0); if (others > bill.total) throw new HttpError(400, 'The split is more than the new bill total', 'bad_split'); sp = { ...sp, [rest[0]]: bill.total - others } }
+        sp = { cash: sp.cash || 0, upi: sp.upi || 0, card: sp.card || 0 };
+      }
+      const pay = settle(bill.total, { mode, ...sp, tendered: bill.total });
       await t.query('UPDATE pos_sales SET subtotal = $2, discount_amount = $3, tax_amount = $4, total_amount = $5, payment_mode = $6, pay_cash = $7, pay_upi = $8, pay_card = $9, cash_tendered = $10, change_given = 0 WHERE id = $1',
         [s.id, bill.subtotal, bill.discount, bill.tax, bill.total, mode, pay.cash, pay.upi, pay.card, pay.tendered]);
     }

@@ -104,7 +104,7 @@ export function OrderHistory({ tick, manager, openInvoice, onChanged }) {
       <div className="dpos-filterbar">
         <span className="of-l">TYPE</span><Chips value={tab} onChange={t => { setTab(t); setRows(null) }} options={[['all', 'All bills'], ['online', 'Online (website)'], ['offline', 'In-store (billing)']]} />
         <Chips value={f.gst} onChange={v => setF({ ...f, gst: v })} options={[['all', 'All bills'], ['gst', 'GST invoices'], ['nongst', 'Non-GST bills']]} />
-        {tab !== 'online' && <><span className="of-l">PAYMENT</span><Chips value={f.payment} onChange={v => setF({ ...f, payment: v })} options={[['all', 'All methods'], ['cash', 'Cash'], ['upi', 'GPay / UPI'], ['card', 'Card']]} /></>}
+        {tab !== 'online' && <><span className="of-l">PAYMENT</span><Chips value={f.payment} onChange={v => setF({ ...f, payment: v })} options={[['all', 'All methods'], ['cash', 'Cash'], ['upi', 'GPay / UPI'], ['card', 'Card'], ['split', 'Split']]} /></>}
       </div>
       <Err>{err}</Err>
       {onlineList}
@@ -155,7 +155,7 @@ function EditInvoice({ sale, onClose, onSaved }) {
   const [f, setF] = useState({ customerName: sale.customerName || '', customerPhone: sale.customerPhone || '', customerAddress: sale.customerAddress || '', billDate: sale.billDate || todayStr(), notes: sale.notes || '' });
   const canItems = !sale.isWeb && !sale.returns?.length && !sale.web_order_id;
   const [rows, setRows] = useState((sale.items || []).map(i => ({ id: i.id, name: i.name, variant: i.variant, qty: String(i.quantity), price: String(i.unitPrice / 100), q0: i.quantity, p0: i.unitPrice, stocked: i.stocked })));
-  const [mode, setMode] = useState(sale.paymentMode === 'split' ? 'cash' : sale.paymentMode);
+  const [mode, setMode] = useState(sale.paymentMode); const [sOn, setSOn] = useState(['cash', 'upi']); const [sAmt, setSAmt] = useState('');
   const [busy, setBusy] = useState(false); const [err, setErr] = useState();
   // new lines from inventory: search, tap to add, set the quantity
   const [adds, setAdds] = useState([]); const [q, setQ] = useState(''); const [found, setFound] = useState([]);
@@ -173,7 +173,7 @@ function EditInvoice({ sale, onClose, onSaved }) {
     e.preventDefault(); setBusy(true); setErr();
     try {
       const body = { ...f, customerName: f.customerName.trim(), customerPhone: f.customerPhone.trim(), customerAddress: f.customerAddress.trim(), notes: f.notes.trim() };
-      if (changed) { body.items = rows.map(r => ({ id: r.id, quantity: toQ(r.qty), unitPrice: toP(r.price) })); body.payment = { mode }; if (addsOk.length) body.addItems = addsOk.map(a => ({ variantId: a.variantId, qty: toQ(a.qty) })) }
+      if (changed) { body.items = rows.map(r => ({ id: r.id, quantity: toQ(r.qty), unitPrice: toP(r.price) })); body.payment = mode === 'split' ? { mode, split: { cash: 0, upi: 0, card: 0, ...Object.fromEntries(sOn.map((k, n) => [k, n === 0 ? toP(sAmt) : null])) } } : { mode }; if (addsOk.length) body.addItems = addsOk.map(a => ({ variantId: a.variantId, qty: toQ(a.qty) })) }
       onSaved(await api('/admin/pos/sales/' + encodeURIComponent(sale.invoiceNo), { method: 'PATCH', body }));
     } catch (x) { setErr(x.issues?.[0]?.message || x.message); setBusy(false) }
   };
@@ -191,7 +191,7 @@ function EditInvoice({ sale, onClose, onSaved }) {
             <span className="ei-n">{r.name}{r.variant?.size ? <small> · {r.variant.size}{r.variant.color && r.variant.color !== 'Default' ? ', ' + r.variant.color : ''}</small> : null}</span>
             <label>Qty<input type="number" min="0" inputMode="numeric" value={r.qty} onChange={e => setRows(x => x.map((y, k) => k === n ? { ...y, qty: e.target.value } : y))} aria-label={`Quantity of ${r.name}`} /></label>
             <label>Price ₹<input inputMode="decimal" value={r.price} onChange={e => setRows(x => x.map((y, k) => k === n ? { ...y, price: e.target.value } : y))} aria-label={`Price of ${r.name}`} /></label>
-            <span className="ei-t">{inr(toQ(r.qty) * toP(r.price))}</span></div>)}
+            <span className="ei-t">{inr(toQ(r.qty) * toP(r.price))}<button type="button" className="ei-del" title="Remove this line" aria-label={`Remove ${r.name}`} onClick={() => setRows(x => x.map((y, k) => k === n ? { ...y, qty: '0' } : y))}>✕</button></span></div>)}
           {adds.map((a, n) => <div className="ei-row ei-new" key={a.variantId}>
             <span className="ei-n">{a.name}<small> · {a.size}{a.color && a.color !== 'Default' ? ', ' + a.color : ''} · <em>new</em></small></span>
             <label>Qty<input type="number" min="0" max={a.stock} inputMode="numeric" value={a.qty} onChange={e => setAdds(x => x.map((y, k) => k === n ? { ...y, qty: e.target.value } : y))} aria-label={`Quantity of ${a.name}`} /></label>
@@ -204,7 +204,8 @@ function EditInvoice({ sale, onClose, onSaved }) {
             {q.trim() && !found.length && <p className="ei-none">No matching products in stock.</p>}
           </div>
           <p className="ei-note">Set quantity to 0 to remove a line. {changed ? <b>Items total {inr(sub0)} → {inr(sub)}; GST and discount are recalculated and stock is adjusted.</b> : 'Stock follows any change you make.'}</p>
-          {changed && <div className="ei-pay"><span>Bill is now paid by</span>{[['cash', 'Cash'], ['upi', 'GPay / UPI'], ['card', 'Card']].map(([k, l]) => <button type="button" key={k} className={mode === k ? 'on' : ''} onClick={() => setMode(k)}>{l}</button>)}</div>}
+          {changed && <div className="ei-pay"><span>Bill is now paid by</span>{[['cash', 'Cash'], ['upi', 'GPay / UPI'], ['card', 'Card'], ['split', 'Split']].map(([k, l]) => <button type="button" key={k} className={mode === k ? 'on' : ''} onClick={() => setMode(k)}>{l}</button>)}</div>}
+          {changed && mode === 'split' && <div className="ei-split"><span>Split between</span>{[['cash', 'Cash'], ['upi', 'GPay / UPI'], ['card', 'Card']].map(([k, l]) => <button type="button" key={k} className={sOn.includes(k) ? 'on' : ''} onClick={() => setSOn(o => o.includes(k) ? (o.length > 2 ? o.filter(x => x !== k) : o) : [...o.slice(-1), k])}>{sOn.includes(k) ? '✓ ' : ''}{l}</button>)}<label>{({ cash: 'Cash', upi: 'GPay / UPI', card: 'Card' })[sOn[0]]} ₹<input inputMode="decimal" value={sAmt} onChange={e => setSAmt(e.target.value)} placeholder="0.00" /></label><small>{({ cash: 'Cash', upi: 'GPay / UPI', card: 'Card' })[sOn[1]]} takes the rest of the new total.</small></div>}
         </div>}
         <label className="f">Note shown on the bill<textarea rows={2} maxLength={300} value={f.notes} onChange={e => setF({ ...f, notes: e.target.value })} /></label>
         {err && <p className="dpos-err" role="alert">{err}</p>}
