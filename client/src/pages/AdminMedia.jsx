@@ -160,9 +160,8 @@ export function AdminEnquiries() {
   const setStatus = async (id, status) => { try { await api('/admin/enquiries/' + id, { method: 'PATCH', body: { status } }); setRows(r => r.map(x => x.id === id ? { ...x, status } : x)) } catch (e) { setErr(e.message) } };
   return (
     <Gate state={state}>
-      <AdminShell title="Enquiries">
+      <AdminShell title="Enquiries" sub="Enquiries sent from the website. Call or WhatsApp the customer, then mark the enquiry as contacted or closed.">
       <div className="adm">
-        <p className="muted adm-help">Enquiries sent from the website. Call or WhatsApp the customer, then mark the enquiry as contacted or closed.</p>
         {err && <p role="alert" className="err">{err}</p>}
         {!rows && !err && <p className="muted">Loading…</p>}
         <TitleActions><ExportCsv name="enquiries" header={['Name', 'Type', 'Phone', 'Email', 'Business', 'Interested in', 'Quantity', 'Message', 'Status', 'Date']} rows={(rows || []).filter(e => inPeriod(e.created_at, per) && (st === 'all' || e.status === st)).map(e => [e.name, e.kind, e.phone || '', e.email || '', e.business || '', e.interest || '', e.quantity || '', e.message || '', e.status, e.created_at ? String(e.created_at).slice(0, 10) : ''])} /></TitleActions>

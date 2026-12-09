@@ -37,6 +37,8 @@ export default function TrendingBoard() {
   useEffect(() => { api('/admin/pos/products').then(r => setProducts(r.items || r)).catch(e => setErr(e.message)) }, []);
   useEffect(() => { if (hp.trending?.length) setTrend(hp.trending.slice(0, TREND_MAX)) }, [site.homepage]); // eslint-disable-line
   const bySlug = useMemo(() => new Map((products || []).map(p => [p.slug, p])), [products]);
+  // a piece that was deleted from the shop disappears from the Trending list too
+  useEffect(() => { if (products) setTrend(t => t.filter(s => bySlug.has(s))) }, [products, bySlug]); // eslint-disable-line
   const cats = useMemo(() => { const m = new Map(); (products || []).forEach(p => p.categorySlug && m.set(p.categorySlug, p.category)); return [...m.entries()] }, [products]);
   const best = (products || []).filter(p => p.bestSeller);
   const move = (i, d) => { const j = i + d; if (j < 0 || j >= trend.length) return; const n = [...trend];[n[i], n[j]] = [n[j], n[i]]; setTrend(n) };

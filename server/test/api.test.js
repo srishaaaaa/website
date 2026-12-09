@@ -183,6 +183,13 @@ test('a piece from a paid order can still be reviewed after its product was dele
   await db.query("DELETE FROM product_reviews WHERE user_id = (SELECT id FROM profiles WHERE email = 'gone@test.dev')");
 });
 
+test('trending only lists pieces that still exist in the shop', async () => {
+  const staff = client(); await staff('POST', '/auth/login', { email: 'owner@test.dev', password: 'OwnerPass123!' });
+  assert.equal((await staff('PUT', '/admin/settings/homepage', { trending: ['gold-thread-co-ord', 'a-piece-that-was-deleted'], collections: [], categories: [] })).status, 200);
+  assert.deepEqual((await client()('GET', '/store')).body.homepage.trending, ['gold-thread-co-ord']);
+  await staff('PUT', '/admin/settings/homepage', { trending: [], collections: [], categories: [] });
+});
+
 test('store settings: empty by default, staff-only to edit, map only for a configured address', async () => {
   const c = client();
   let s = (await c('GET', '/store')).body;

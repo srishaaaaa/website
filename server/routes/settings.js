@@ -1,7 +1,7 @@
 import { pageGuard } from '../lib/staffAccess.js';
 import { Router } from 'express';
 import { z } from 'zod';
-import { one } from '../db/index.js';
+import { one, rows } from '../db/index.js';
 import { HttpError, wrap } from '../lib/http.js';
 import { audit } from '../lib/orders.js';
 import { sweepMedia } from './sample.js';
@@ -56,6 +56,19 @@ export const pageSchema = z.object({ title: text(120).min(1), body: text(20000) 
 const DEFAULTS = { store: storeSchema.parse({}), social: socialSchema.parse({}), flags: flagsSchema.parse({}), branding: brandingSchema.parse({}), homepage: homepageSchema.parse({}), content: {} };
 const PAGE_SLUGS = ['privacy', 'terms', 'shipping-returns'];
 
+// Homepage picks that point at a product which no longer exists are dropped (Trending collections only lists real pieces).
+const liveProductSlugs = async (db, slugs) => {
+  if (!slugs?.length) return [];
+  const have = new Set((await rows(db, 'SELECT slug FROM products WHERE slug = ANY($1::text[])', [slugs])).map(x => x.slug));
+  return slugs.filter(s => have.has(s));
+};
+// Keeps the saved homepage picks clean after products are deleted.
+export async function pruneHomepage(db) {
+  const hp = await readSetting(db, 'homepage');
+  const trending = await liveProductSlugs(db, hp?.trending);
+  if (hp?.trending && trending.length !== hp.trending.length) await db.query(`INSERT INTO store_settings (key, value) VALUES ('homepage', $1) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()`, [JSON.stringify({ ...hp, trending })]);
+}
+
 export async function readSetting(db, key) {
   const r = await one(db, 'SELECT value FROM store_settings WHERE key = $1', [key]);
   return r ? r.value : DEFAULTS[key] ?? null;
@@ -91,6 +104,7 @@ export default function settingsRoutes({ db, cfg, auth }) {
     const flags = await readSetting(db, 'flags');
     const branding = await readSetting(db, 'branding');
     const homepage = homepageSchema.parse(await readSetting(db, 'homepage'));
+    homepage.trending = await liveProductSlugs(db, homepage.trending);
     const content = contentSchema.parse(await readSetting(db, 'content') ?? {});
     res.json({ store, social, map, flags, branding, homepage, content, shipping: ship ? { amount: ship.base_amount, freeOver: ship.free_over } : null, checkout: { reservationMinutes: cfg.RESERVATION_MINUTES } });
   }));

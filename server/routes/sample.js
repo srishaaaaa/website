@@ -1,3 +1,4 @@
+import { pruneHomepage } from './settings.js';
 import { Router } from 'express';
 import { z } from 'zod';
 import { one } from '../db/index.js';
@@ -37,6 +38,7 @@ export default function sampleAdmin({ db, auth }) {
       return { products: p.rows.length, reviews: v.rows.length, enquiries: e.rows.length };
     });
     await sweepMedia(db);
+    await pruneHomepage(db);
     res.json({ ok: true, removed });
   }));
 
@@ -47,6 +49,7 @@ export default function sampleAdmin({ db, auth }) {
     const d = await db.query('DELETE FROM products WHERE id = $1 RETURNING slug, name', [id]);
     if (!d.rows.length) throw new HttpError(404, 'Product not found');
     await audit(db, req.user.id, 'product.delete', 'product', d.rows[0].slug, { name: d.rows[0].name });
+    await pruneHomepage(db);
     await sweepMedia(db);
     res.json({ ok: true });
   }));
