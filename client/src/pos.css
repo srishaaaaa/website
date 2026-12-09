@@ -1699,3 +1699,10 @@ div.dpos .an-tabrow .dpos-tabs button { height: 34px !important; padding: 0 18px
 div.dpos .an-tabrow .dpos-tabs button.on { background: #330533 !important; color: #fff !important; box-shadow: none !important }
 div.dpos .an-tabrow .dpos-tabs button::after { display: none !important }
 div.dpos .an-tabrow { display: block !important; width: fit-content !important; max-width: 100% !important; background: none !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important }
+/* Filter bars: status + period + dates wrap neatly, Export always sits at the right corner of the last row */
+div.dpos .dpos-bar-tools { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 10px 12px !important; justify-content: flex-start !important }
+div.dpos .dpos-bar-tools > .dpos-pf { flex: 0 1 auto; flex-wrap: wrap; gap: 10px 12px }
+div.dpos .dpos-bar-tools > :last-child:is(a, button, .dpos-btn) { margin-left: auto }
+div.dpos .dpos-bar-tools > .dpos-btn.outline:last-child, div.dpos .dpos-bar-tools > :last-child { margin-left: auto }
+div.dpos .dpos-bar-tools > .dpos-pf { display: contents !important }
+div.dpos .dpos-bar-tools > .dpos-pg, div.dpos .dpos-bar-tools .dpos-pf > .dpos-pg { width: auto !important; max-width: 100% !important; flex: 0 0 auto }
