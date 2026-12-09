@@ -2172,3 +2172,9 @@ html body div.dpos .cp2-go:hover:not(:disabled) { background: #4a1550 !important
 html body div.dpos .cp2-list > li { border: 1px solid #ece6ee !important; border-radius: 14px !important }
 html body div.dpos .cp2-k > span, html body div.dpos .cp2-k label, html body div.dpos .cp2-kpis span:first-child { color: #5a1560 }
 html body div.dpos .cp-empty { text-align: center; padding: 56px 16px; font-weight: 700; color: #4b4552; font-size: 14px }
+/* checkboxes and radios: normal size, purple tick, no peach box or glow */
+html body div.dpos input[type=checkbox], html body div.dpos input[type=radio] { width: 18px !important; height: 18px !important; min-width: 18px !important; min-height: 18px !important; padding: 0 !important; margin: 0 8px 0 0; border-radius: 4px; accent-color: #330533; box-shadow: none !important; outline: 0 !important; flex: none }
+html body div.dpos input[type=radio] { border-radius: 50% }
+html body div.dpos input[type=checkbox]:focus, html body div.dpos input[type=radio]:focus, html body div.dpos input[type=checkbox]:focus-visible { box-shadow: none !important; outline: 2px solid rgba(90, 21, 96, .35) !important; outline-offset: 2px }
+html body div.dpos input[type=checkbox]:not(:focus-visible), html body div.dpos input[type=radio]:not(:focus-visible) { outline: 0 !important }
+html body div.dpos .gst-box .dpos-incl { display: flex !important; align-items: center; gap: 8px }
