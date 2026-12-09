@@ -2004,3 +2004,51 @@ html body div.dpos .dpos-filterbar .of-count { padding: 5px 10px; font-size: 10p
 html body div.dpos input[type=search]:focus, html body div.dpos input[type=search]:focus-visible { box-shadow: none !important; outline: 0 !important; border-color: transparent !important; background: transparent }
 html body div.dpos label:has(> input[type=search]) input[type=search], html body div.dpos .ei-search input[type=search] { border-color: transparent !important }
 html body div.dpos label:has(> input[type=search]:focus), html body div.dpos div:has(> input[type=search]:focus):not(.dpos-main):not(.dpos):not(.dpos-card) { border-color: #c9bfd0 !important; box-shadow: none !important }
+
+/* Title-row actions: same height, aligned on one centre line */
+html body div.dpos .dpos-titlebar .dpos-head-r { align-items: center !important; gap: 10px !important }
+html body div.dpos .dpos-titlebar .dpos-head-r .dpos-btn, html body div.dpos .dpos-titlebar .dpos-head-r .dpos-export, html body div.dpos .dpos-titlebar .dpos-head-r .tx-search, html body div.dpos .dpos-titlebar .dpos-head-r button { height: 38px !important; min-height: 38px !important; box-sizing: border-box; padding-top: 0 !important; padding-bottom: 0 !important; display: inline-flex; align-items: center }
+html body div.dpos .dpos-titlebar .tx-search { padding: 0 16px !important; width: 340px !important; border: 1px solid #e3dde6 !important; background: #fff !important }
+html body div.dpos .dpos-titlebar .dpos-top-r { gap: 12px; height: 38px; align-items: center }
+
+/* Expense tracker: one rhythm — equal control heights, aligned columns, calm cards */
+div.dpos .xp-top { gap: 8px !important; align-items: center !important }
+div.dpos .xp-top .xp-tabs, div.dpos .xp-top .dpos-pg { height: 38px !important; box-sizing: border-box; align-items: center; margin: 0 !important }
+div.dpos .xp-tabs button { height: 28px !important; padding: 0 16px !important; font-size: 12px !important }
+div.dpos .xp-filters { grid-template-columns: minmax(0, 1fr) 180px 170px !important; gap: 10px !important; align-items: center }
+div.dpos .xp-search input, div.dpos .xp-filters select { height: 40px !important; border-radius: 10px !important; font-size: 13px !important }
+div.dpos .xp-main { gap: 14px !important; margin-top: 0 }
+div.dpos .xp-left, div.dpos .xp-side { gap: 12px !important }
+div.dpos .xp-side > section, div.dpos .xp-side > div { border-radius: 14px !important }
+div.dpos .xk-row { gap: 12px !important }
+div.dpos .xk-row > div { border-radius: 14px !important; border-top-width: 3px !important }
+/* Reels & Photo gallery header: heading on the left, link box + Add reel on the same line */
+div.dpos .rl-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap }
+div.dpos .rl-head h2 { margin: 0 !important }
+div.dpos .rl-head .dpos-linkrow { display: flex !important; flex: 1 1 420px; justify-content: flex-end; gap: 10px; max-width: 720px; margin: 0 !important }
+div.dpos .rl-head .dpos-linkrow input { flex: 1 1 auto; height: 40px; max-width: none !important }
+div.dpos .rl-head .dpos-linkrow .dpos-btn { height: 40px; flex: none }
+div.dpos .dpos-main > h2.adm-h2 { margin: 6px 0 0 !important }
+/* Enquiries: names and dates are never cut with "…" */
+html body div.dpos .eq2-who { min-width: 0; flex: 1 1 auto }
+html body div.dpos .eq2-who b { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; display: block; line-height: 1.25 }
+html body div.dpos .eq2-who small { white-space: nowrap !important; overflow: visible !important; text-overflow: clip !important; font-size: 11.5px }
+html body div.dpos .eq2-head { flex-wrap: wrap; row-gap: 6px; align-items: flex-start }
+html body div.dpos .eq2-head > span:not(.eq2-av) { flex: none }
+/* Users & Roles: search, filter and the title actions on one centre line */
+html body div.dpos .usr-bar { align-items: center !important; gap: 10px !important }
+html body div.dpos .usr-left { align-items: center !important; gap: 10px !important }
+html body div.dpos .usr-left input[type=search] { height: 38px !important; width: 300px !important; border-radius: 999px !important; padding: 0 16px !important }
+html body div.dpos .usr-left .dpos-pg { height: 38px !important; margin: 0 !important }
+/* Expense tracker layout: KPI cards and the list share the left column, the side panels run alongside from the top */
+@media (min-width: 1100px) {
+  html body div.dpos .xp { display: grid !important; grid-template-columns: minmax(0, 1fr) 320px; gap: 12px 14px !important; align-items: start }
+  html body div.dpos .xp > .xp-top { grid-column: 1 / -1 }
+  html body div.dpos .xp > .xk-row { grid-column: 1; grid-row: 2; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; margin: 0 !important }
+  html body div.dpos .xp > .xp-main { display: contents !important }
+  html body div.dpos .xp .xp-left { grid-column: 1; grid-row: 3 }
+  html body div.dpos .xp .xp-side { grid-column: 2; grid-row: 2 / span 2 }
+}
+html body div.dpos .xk-row > div { padding: 14px 16px !important }
+html body div.dpos .xp-side > section:first-child { border-top: 3px solid #b3261e }
+@media (min-width: 1100px) { html body div.dpos .xp { grid-template-rows: auto auto 1fr !important } }
