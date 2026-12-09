@@ -2118,11 +2118,20 @@ html body div.dpos .cp2-filt button { height: 34px; padding: 0 14px; border-radi
 html body div.dpos .cp2-filt button.on, html body div.dpos .cp2-filt button.on * { color: #fff !important }
 html body div.dpos .cp2-search { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 14px; margin: 0 0 14px !important; border: 1px solid #e3dde6; border-radius: 10px; background: #fff }
 html body div.dpos .cp2-search input { flex: 1; border: 0 !important; height: 38px !important; background: transparent; box-shadow: none !important }
-html body div.dpos .cp2-c { padding: 16px 18px !important; border-radius: 14px !important }
 html body div.dpos .cp2-act { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px }
 html body div.dpos .cp2-act .cp2-bt { height: 38px; padding: 0 16px; border-radius: 10px; display: inline-flex; align-items: center; gap: 6px }
 html body div.dpos .cp2-act .cp2-ic { width: 38px; height: 38px; border-radius: 10px }
 html body div.dpos .cp2-note { margin: 0 !important }
 html body div.dpos .cp2-code { display: flex !important; align-items: center; gap: 8px; border: 1px solid #e3dde6 !important; background: #fff; padding: 0 6px 0 14px !important }
 html body div.dpos .cp2-code input { flex: 1; padding: 0 !important }
-html body div.dpos .cp2-c .cp2-row, html body div.dpos .cp2-c .cp2-meta, html body div.dpos .cp2-c .cp2-d { padding-left: 0 !important; margin-left: 0 !important; text-indent: 0 !important }
+/* Coupon list item: small card, code / discount / usage on the left, actions on the right, same fonts as the other pages */
+html body div.dpos .cp2-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none }
+html body div.dpos .cp2-list > li { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "row act" "d act" "meta act"; column-gap: 14px; row-gap: 2px; align-items: center; padding: 12px 16px !important; border: 1px solid #ece6ee !important; border-radius: 12px !important; background: #fff; margin: 0 !important }
+html body div.dpos .cp2-list > li > .cp2-row { grid-area: row; display: flex; align-items: center; gap: 10px; padding: 0 !important; border: 0 !important; background: none !important; margin: 0 !important }
+html body div.dpos .cp2-list .cp2-c { padding: 0 !important; font-family: inherit !important; font-size: 14px !important; font-weight: 800 !important; letter-spacing: .06em !important; color: #17131a }
+html body div.dpos .cp2-list > li > .cp2-d { grid-area: d; margin: 0 !important; font-size: 13px !important; font-weight: 800 !important }
+html body div.dpos .cp2-list > li > .cp2-meta { grid-area: meta; margin: 0 !important; font-size: 11.5px !important }
+html body div.dpos .cp2-list > li > .cp2-act { grid-area: act; margin: 0 !important; flex-wrap: nowrap !important; justify-content: flex-end }
+html body div.dpos .cp2-list .cp2-act .cp2-bt { height: 34px !important; padding: 0 12px !important; font-size: 10.5px !important }
+html body div.dpos .cp2-list .cp2-act .cp2-ic { width: 34px !important; height: 34px !important }
+@media (max-width: 900px) { html body div.dpos .cp2-list > li { grid-template-columns: 1fr; grid-template-areas: "row" "d" "meta" "act" } html body div.dpos .cp2-list > li > .cp2-act { justify-content: flex-start; margin-top: 8px !important } }
