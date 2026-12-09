@@ -1992,3 +1992,11 @@ html body div.dpos .dpos-lines .dpos-line select:disabled { opacity: .5; backgro
   html body div.dpos .an-line2 .an-all .an-pay { margin-left: 0 !important }
 }
 @media (min-width: 900px) { html body div.dpos .an-line2 .an-tabrow .dpos-tabs { flex: none !important; width: auto !important } }
+/* Order History: type, GST, payment, sort and count on one single line */
+html body div.dpos .dpos-filterbar { flex-wrap: nowrap !important; align-items: center !important; gap: 8px !important; overflow-x: auto; scrollbar-width: none }
+html body div.dpos .dpos-filterbar .dpos-pg { height: 34px !important; padding: 0 4px 0 8px !important; gap: 1px !important; flex: none }
+html body div.dpos .dpos-filterbar .dpos-pg > button { height: 26px !important; padding: 0 8px !important; font-size: 9.5px !important; letter-spacing: .05em !important }
+html body div.dpos .dpos-filterbar .of-l { font-size: 9px !important; flex: none }
+html body div.dpos .dpos-filterbar .of-end { flex: none; gap: 8px }
+html body div.dpos .dpos-filterbar .ol-inline select { height: 30px !important; font-size: 11px !important }
+html body div.dpos .dpos-filterbar .of-count { padding: 5px 10px; font-size: 10px }
