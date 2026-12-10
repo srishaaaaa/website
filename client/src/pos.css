@@ -2640,3 +2640,26 @@ html body div.dpos main.dpos-main .pset-top.pset-top { display: flex !important;
 html body div.dpos main.dpos-main .pset-top > .pset-ico.pset-ico { flex: 0 0 44px !important; width: 44px !important; height: 44px !important; min-height: 0 !important; align-self: center !important; display: flex !important; align-items: center; justify-content: center; padding: 0 !important; border-radius: 12px !important }
 html body div.dpos main.dpos-main .pset-top > .pset-ico > svg { width: 20px; height: 20px }
 html body div.dpos main.dpos-main .pset-top > div { min-width: 0; flex: 1 }
+/* Analytics tabs: one plain white strip; only the chosen tab is filled */
+html body div.dpos main.dpos-main .an-line2 .dpos-tabs.dpos-tabs.dpos-tabs { background: #fff !important; border: 1px solid #e6e1da !important; border-radius: 14px !important; padding: 4px !important; box-shadow: none !important; gap: 2px; box-sizing: border-box }
+html body div.dpos main.dpos-main .an-line2 .dpos-tabs.dpos-tabs.dpos-tabs > button { border: 0 !important; box-shadow: none !important; outline-offset: 0; border-radius: 10px !important }
+html body div.dpos main.dpos-main .an-line2 .dpos-tabs.dpos-tabs.dpos-tabs > button:not(.on) { background: transparent !important }
+html body div.dpos main.dpos-main .an-line2 .an-tabrow.an-tabrow { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important }
+@media (max-width: 760px) {
+  /* analytics: tabs, channel and bill filters are strips of one width and style */
+  html body div.dpos main.dpos-main .an-all.an-all { display: flex !important; flex-direction: column; gap: 10px; width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; box-sizing: border-box }
+  html body div.dpos main.dpos-main .an-all > * { width: 100% !important; max-width: 100% !important; margin: 0 !important; box-sizing: border-box }
+  html body div.dpos main.dpos-main .an-all > .an-grp, html body div.dpos main.dpos-main .an-all .an-gst > *, html body div.dpos main.dpos-main .an-all > .an-pay { width: 100% !important; max-width: 100% !important; box-sizing: border-box; background: #fff !important; border: 1px solid #e6e1da !important; border-radius: 14px !important; padding: 4px !important; box-shadow: none !important }
+  html body div.dpos main.dpos-main .an-all > .an-grp { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 2px }
+  html body div.dpos main.dpos-main .an-all .an-gst > * { display: grid !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; margin: 0 !important }
+  html body div.dpos main.dpos-main .an-all .an-gst > * > :not(button) { display: none !important }
+  html body div.dpos main.dpos-main .an-all .an-grp > button, html body div.dpos main.dpos-main .an-all .an-gst button { width: 100% !important; min-width: 0; height: 38px !important; min-height: 0 !important; margin: 0 !important; padding: 0 4px !important; border: 0 !important; box-shadow: none !important; border-radius: 10px !important; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; font-size: 11px !important }
+  html body div.dpos main.dpos-main .an-all > .an-pay { justify-content: space-between; align-items: center }
+
+  /* settings: one field under another, so labels and boxes line up */
+  html body div.dpos main.dpos-main .pset .pset-grid .dpos-grid { grid-template-columns: minmax(0, 1fr) !important }
+  html body div.dpos main.dpos-main .pset .pset-grid .dpos-grid > * { grid-column: auto !important; width: 100% }
+}
+@media (max-width: 760px) {
+  html body div.dpos main.dpos-main .pset button.dpos-btn.sm { margin-top: 10px; width: 100%; height: 40px; justify-content: center }
+}
