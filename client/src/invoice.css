@@ -219,3 +219,7 @@ html:has(.inv-page), html:has(.inv-page) body { background: #f6f6f7 }
 
 /* the staff toolbar (Return to POS, WhatsApp, Copy link, Return items, Void, Print) is not shown on the invoice or thermal view */
 .inv-bar { display: none !important }
+
+/* The invoice title block stays at the top right (the inventory page also uses .inv-head and lets it wrap). */
+.inv-doc .inv-head { flex-wrap: nowrap } .inv-doc .inv-brand { flex: 1 1 0; min-width: 0 } .inv-doc .inv-meta { flex: 0 0 auto; margin-left: auto }
+@media (max-width: 720px) { .inv-doc .inv-head { flex-wrap: wrap } .inv-doc .inv-brand { flex: 1 1 100% } }

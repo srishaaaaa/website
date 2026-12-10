@@ -219,7 +219,7 @@ function EditInvoice({ sale, onClose, onSaved }) {
   const sec = (t, kids, cls = '') => <section className={'ei-card ' + cls}><h4>{t}</h4>{kids}</section>;
   const g = isGst ? ' g' : '';
   return (
-    <Modal title={`Edit bill · ${sale.invoiceNo}`} sub={canItems ? 'Change anything on the bill. Stock, GST and totals update by themselves.' : 'Details only: this bill has returns or is a website order (use Return for its items).'} onClose={onClose}>
+    <Modal title={`Edit bill · ${sale.invoiceNo}`} sub={canItems ? 'Change anything on the bill. Stock, GST and totals update by themselves.' : 'Details only: this bill has returns or is a website order (use Return for its items).'} className="cm cm-edit" onClose={onClose}>
       <form onSubmit={save} className="ei-form ei-two">
         <div className="ei-colL">
           {sec('Customer', <div className="ei-grid">
@@ -430,22 +430,26 @@ function AdvanceDetail({ code, manager, onClose, onChanged, onBilled }) {
   useEffect(() => { if (a?.invoiceNo) api('/admin/pos/sales/' + encodeURIComponent(a.invoiceNo)).then(d => setSale(d.sale || d)).catch(() => {}) }, [a?.invoiceNo]);
   const [lab, tone] = a ? ADV_STATUS[a.status] : [];
   return (
-    <Modal title={a ? (open ? 'Receive Remaining Payment' : `Advance order ${a.code}`) : 'Advance order'} sub={a ? (open ? a.code : `${a.customerName || 'Walk-in customer'}${a.customerPhone ? ' · ' + a.customerPhone : ''}`) : ''} wide onClose={onClose}>
+    <Modal title={a ? (open ? 'Receive Remaining Payment' : `Advance order ${a.code}`) : 'Advance order'} sub={a ? (open ? a.code : `${a.customerName || 'Walk-in customer'}${a.customerPhone ? ' · ' + a.customerPhone : ''}`) : ''} wide className={open ? 'cm cm-pay-w' : ''} onClose={onClose}>
       <Err>{err}</Err>
       {!a ? <Empty>Loading…</Empty> : open ? (
-        <div className="rrp">
+        <div className="rrp rrp-two">
+          <div className="rrp-col">
           <div className="rrp-box"><small>CUSTOMER</small><b>{a.customerName || 'Walk-in customer'}</b>{a.customerPhone && <span>{a.customerPhone}</span>}</div>
           {a.items.map((i, n) => <div className="rrp-box rrp-item" key={n}><div><b>{i.name}{i.size ? ` (${i.size}${i.color && i.color !== 'Default' ? `, ${i.color}` : ''})` : ''}</b><span>Qty: {i.qty} × {inr(i.price)}</span></div><b>{inr(i.price * i.qty)}</b></div>)}
           <div className="rrp-tiles"><div><small>TOTAL</small><b>{inr(a.total)}</b></div><div className="ok"><small>PAID</small><b>{inr(a.deposit)}</b></div><div className="bad"><small>BALANCE</small><b>{inr(a.balance)}</b></div></div>
           <div className="rrp-info">Deposit {inr(a.deposit)} via {a.depositMode === 'split' ? splitText(depSplit(a)) : (MODE[a.depositMode] || a.depositMode)}</div>
+          </div>
+          <div className="rrp-col">
           <p className="rrp-l">PAYMENT METHOD</p>
           <PayPicker value={pay} onChange={setPay} amount={a.balance} label="Balance paid by" />{(() => { const pp = payParts(pay, a.balance); const cashPart = pp.mode === 'cash' ? a.balance : pp.split?.cash || 0; const got = given.trim() ? toPaise(given) : 0; return cashPart > 0 && <label className="adv-l adv-given">CASH RECEIVED (OPTIONAL)<input inputMode="decimal" value={given} onChange={e => setGiven(e.target.value.replace(/[^\d.]/g, ''))} placeholder={`${(cashPart / 100).toFixed(2)}`} />{got > cashPart && <small>Return {inr(got - cashPart)} to the customer</small>}</label> })()}
           <div className="rrp-final"><small>FINAL AMOUNT TO COLLECT</small><b>{inr(a.balance)}</b></div>
           <p className="rrp-note">Confirmation marks the order Completed, creates one official invoice, and recognizes the full {inr(a.total)} as revenue.</p>
-          <button className="dpos-cta" disabled={busy} onClick={bill}>{busy ? 'Billing…' : `Collect ${inr(a.balance)} & generate bill`}</button>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+          </div>
+          <div className="rrp-foot">
             <button className="dpos-btn ghost" disabled={busy} onClick={() => setStatus(a.status === 'pending' ? 'ready' : 'pending')}>{a.status === 'pending' ? 'Mark ready for collection' : 'Back to pending'}</button>
             {manager && <button className="dpos-btn danger" disabled={busy} onClick={() => confirm(`Cancel ${a.code}? Remember to hand back the ${inr(a.deposit)} advance.`) && setStatus('cancelled')}>Cancel order</button>}
+            <button className="dpos-cta" disabled={busy} onClick={bill}>{busy ? 'Billing…' : `Collect ${inr(a.balance)} & generate bill`}</button>
           </div>
         </div>
       ) : (

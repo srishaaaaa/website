@@ -7,7 +7,7 @@ import { depthTextureFromAlpha } from './depth';
 import { Arches, Atmosphere, P, Silk } from './parts';
 
 // Renders only while visible; pauses when scrolled away or the tab is hidden.
-export function Stage({ children, camera, quality, reduced, className }) {
+function Stage({ children, camera, quality, reduced, className }) {
   const ref = useRef();
   const inView = useInView(ref, { rootMargin: '120px' });
   const visible = usePageVisible();
