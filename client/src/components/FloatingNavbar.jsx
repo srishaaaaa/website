@@ -48,6 +48,7 @@ const MENU = [
   ['Home', '/', <><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V21h14V9.5" /></>],
   ['Categories', '/collections', <><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" /></>],
   ['Shop all', '/shop', <><path d="M5 8h14l-1 12H6z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></>],
+  ['Best Sellers', '/shop?flag=best', <path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" />],
   ['Wishlist', '/wishlist', <path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z" />],
   ['Account', '/account', <><circle cx="12" cy="8" r="3.6" /><path d="M4.5 20.5c0-4 3.3-6.8 7.5-6.8s7.5 2.8 7.5 6.8" /></>],
   ['About Us', '/about', <><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5M12 8v.5" /></>],
@@ -57,7 +58,8 @@ function MobileMenu() {
   const { menuOpen, setMenuOpen, user, wish, signOut } = useApp();
   const nav = useNavigate();
   const ref = useRef(); const close = () => setMenuOpen(false);
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  const best = pathname === '/shop' && search.includes('flag=best');
   useModal(menuOpen, close, ref);
   const name = user?.name || 'Guest User';
   return (
@@ -72,7 +74,7 @@ function MobileMenu() {
           </Link>
           <nav className="sm-list" aria-label="Mobile">
             {MENU.map(([n, to, d]) => {
-              const base = to.split(/[?#]/)[0]; const on = base === '/' ? to === '/' && pathname === '/' : pathname.startsWith(base);
+              const base = to.split(/[?#]/)[0]; const on = to.includes('flag=best') ? best : base === '/' ? to === '/' && pathname === '/' : base === '/shop' ? pathname === '/shop' && !best : pathname.startsWith(base);
               return <Link key={n} to={to} onClick={close} className={on ? 'on' : ''}><MI d={d} /><span>{n}</span>{n === 'Wishlist' && wish.length > 0 && <b className="sm-count">{wish.length}</b>}</Link>;
             })}
           </nav>
