@@ -10,12 +10,12 @@ import { loadShop } from '../lib/waMessage';
 
 // Measurements, in the HM Boutique layout: period + Export Excel + Preview, four status cards, a search card,
 // then one row per bill (or open advance order) with a status menu, preview, print and delete; the row opens to the
-// measurements of each item. Preview / Print make a measurement sheet: one A4 / A5 page or thermal slip per item.
+// measurements of each item. Preview / Print make a measurement sheet: one thermal slip per item.
 const STATUS = { pending: ['Pending', 'amber'], completed: ['Completed', 'green'], cancelled: ['Cancelled', 'red'] };
 const fmtDate = d => d ? new Date(String(d).length === 10 ? d + 'T00:00:00' : d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '-';
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const PAPERS = [['a4', 'A4'], ['a5', 'A5'], ['80', '80 mm'], ['58', '58 mm']];
-const readPaper = () => { try { return localStorage.getItem('dhanya.measurePaper') || 'a4' } catch { return 'a4' } };
+const PAPERS = [['80', '80 mm'], ['58', '58 mm']];
+const readPaper = () => { try { return localStorage.getItem('dhanya.measurePaper') === '58' ? '58' : '80' } catch { return '80' } };
 
 const I = ({ d, s = 16 }) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>;
 const EyeI = () => <I d={<><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></>} />;
@@ -24,84 +24,39 @@ const TrashI = () => <I d={<><path d="M4 7h16M10 3h4M6 7l1 13h10l1-13M10 11v6M14
 const ChevI = () => <I d={<path d="m6 9 6 6 6-6" />} />;
 const RulerI = () => <I s={22} d={<><path d="m3 17 14-14 4 4L7 21z" /><path d="M7 13l2 2M10 10l2 2M13 7l2 2" /></>} />;
 
-// The printable measurement sheet: one page (A4 / A5) or slip (thermal) per measured item.
+// The printable measurement sheet: one thermal slip (80 mm / 58 mm) per measured item.
 function sheetHtml(list, paper, shop) {
   const shopName = shop?.name || 'DHANYA BOUTIQUE';
   const addr = Array.isArray(shop?.address) ? shop.address.join(', ') : shop?.address || '';
   const kv = (l, v) => `<div class="kv"><span>${esc(l)}</span><b>${esc(v)}</b></div>`;
   const out = [];
-  if (paper === '80' || paper === '58') {
-    const mm = +paper, fs = mm === 58 ? 10 : 11.5;
-    list.forEach(r => r.items.forEach((it, idx) => {
-      const m = it.measure || {}, filled = CM_FIELDS.filter(([k]) => m.cm?.[k]);
-      out.push(`<section class="t">
-        <div class="c shop">${esc(shopName)}</div>${addr ? `<div class="c sm">${esc(addr)}</div>` : ''}${shop?.phone ? `<div class="c sm">Ph: ${esc(shop.phone)}</div>` : ''}
-        <div class="dash"></div><div class="c title">MEASUREMENT SHEET</div>
-        ${kv(r.kind === 'advance' ? 'Advance' : 'Bill', '#' + r.invoiceNo)}${kv('Date', fmtDate(r.billDate))}${kv('Customer', r.customerName || 'Guest')}${r.customerPhone ? kv('Phone', r.customerPhone) : ''}
-        <div class="dash"></div><div class="item">${esc(it.name || `Item ${idx + 1}`)}${r.items.length > 1 ? ` (${idx + 1}/${r.items.length})` : ''}</div>
-        ${kv('Qty', it.quantity || 1)}${m.dueDate ? kv('Due', fmtDate(m.dueDate)) : ''}
-        ${[['Front Neck', m.frontNeck], ['Back Neck', m.backNeck], ['Sleeve', m.sleeveType], ['Sleeve Len', m.sleeveLength]].map(([l, v]) => v ? kv(l, v) : '').join('')}
-        <div class="dash"></div><div class="c title">MEASUREMENTS (cm)</div>
-        ${filled.length ? filled.map(([k, l]) => kv(l, m.cm[k])).join('') : '<div class="c sm">None recorded</div>'}
-        ${m.remarks?.length ? `<div class="dash"></div><div class="title">REMARKS</div><ol class="rem">${m.remarks.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
-        <div class="sig"><div class="line"></div><div class="sl">Authorized Signature</div></div>
-        <div class="c sm foot">Powered by Cenexa Systems © ${new Date().getFullYear()}</div></section>`);
-    }));
-    return `<!doctype html><html><head><meta charset="utf-8"><title>Measurements</title><style>
-      @page { size: ${mm}mm auto; margin: 0 } *{box-sizing:border-box}
-      html,body{margin:0;padding:0;font-family:"Courier New",monospace;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-      .t{width:${mm}mm;padding:3mm 3mm 7mm;font-size:${fs}px;line-height:1.35;page-break-after:always}.t:last-child{page-break-after:auto}
-      .c{text-align:center}.shop{font-weight:900;font-size:${fs + 2}px;text-transform:uppercase;line-height:1.2}.sm{font-size:${fs - 1.5}px}
-      .title{font-weight:800;letter-spacing:.06em;margin:1.5mm 0}.dash{border-top:1px dashed #000;margin:2mm 0}
-      .kv{display:flex;justify-content:space-between;gap:2mm}.kv span{flex-shrink:0}.kv b{text-align:right;word-break:break-word}
-      .item{font-weight:900;font-size:${fs + 1}px;margin-bottom:1mm;word-break:break-word}.rem{margin:1mm 0 0;padding-left:4mm}
-      .sig{margin-top:10mm;text-align:center}.sig .line{border-top:1px solid #000;margin:0 4mm 1mm}.sl{font-weight:800}.foot{margin-top:3mm}
-      @media screen{html,body{background:#d9dce1}body{padding:10px 0}.t{margin:0 auto 14px;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.22)}}
-    </style></head><body>${out.join('')}</body></html>`;
-  }
+  const mm = +paper, fs = mm === 58 ? 10 : 11.5;
   list.forEach(r => r.items.forEach((it, idx) => {
     const m = it.measure || {}, filled = CM_FIELDS.filter(([k]) => m.cm?.[k]);
-    out.push(`<section class="page">
-      <header><div class="brand"><div><div class="shop">${esc(shopName)}</div>${addr ? `<div class="addr">${esc(addr)}</div>` : ''}
-        ${shop?.phone ? `<div class="addr strong">Phone: ${esc(shop.phone)}</div>` : ''}${shop?.email ? `<div class="addr strong">Email: ${esc(shop.email)}</div>` : ''}</div>
-        <div class="tagwrap"><span class="tag">MEASUREMENT SHEET</span><div class="no">#${esc(r.invoiceNo)}</div><div class="sub">${esc(fmtDate(r.billDate))}</div><div class="sub">Status: ${esc(STATUS[r.status]?.[0] || r.status)}</div></div></div>
-        <div class="billed"><div><div class="lbl">${r.kind === 'advance' ? 'Advance order for' : 'Billed To'}</div><div class="cust">${esc(r.customerName || 'Guest')}</div>
-          <div class="sub">${r.customerPhone ? esc(r.customerPhone) : ''}${r.customerAddress ? ` &nbsp;·&nbsp; ${esc(r.customerAddress)}` : ''}</div></div></div></header>
-      <div class="item"><div class="row"><div class="name">${esc(it.name || `Item ${idx + 1}`)}<span class="cnt">${r.items.length > 1 ? ` (item ${idx + 1} of ${r.items.length})` : ''}</span></div>
-        <div class="price">Qty: ${esc(it.quantity || 1)}${m.dueDate ? `<br><span class="due">Due: ${esc(fmtDate(m.dueDate))}</span>` : ''}</div></div>
-        <div class="info">${[['Front Neck', m.frontNeck], ['Back Neck', m.backNeck], ['Sleeve Type', m.sleeveType], ['Sleeve Length', m.sleeveLength]].map(([l, v]) => `<div class="cell"><span>${l}</span><b>${esc(v || '-')}</b></div>`).join('')}</div></div>
-      <div class="h">Measurements</div>
-      ${filled.length ? `<div class="grid" style="grid-template-columns:repeat(${filled.length > 9 ? 4 : 3},1fr)">${filled.map(([k, l]) => `<div class="m"><span>${esc(l)}</span><b>${esc(m.cm[k])}<i> cm</i></b></div>`).join('')}</div>` : '<div class="none">No measurements recorded</div>'}
-      <div class="h">Remarks</div><div class="remarks">${m.remarks?.length ? `<ol>${m.remarks.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}</div>
-      <div class="signrow"><div class="sign"><div class="sigline"></div><div class="siglabel">Authorized Signature</div><div class="sigshop">For ${esc(shopName)}</div></div></div>
-      <div class="foot">Powered by Cenexa Systems © ${new Date().getFullYear()}</div></section>`);
+    out.push(`<section class="t">
+      <div class="c shop">${esc(shopName)}</div>${addr ? `<div class="c sm">${esc(addr)}</div>` : ''}${shop?.phone ? `<div class="c sm">Ph: ${esc(shop.phone)}</div>` : ''}
+      <div class="dash"></div><div class="c title">MEASUREMENT SHEET</div>
+      ${kv(r.kind === 'advance' ? 'Advance' : 'Bill', '#' + r.invoiceNo)}${kv('Date', fmtDate(r.billDate))}${kv('Customer', r.customerName || 'Guest')}${r.customerPhone ? kv('Phone', r.customerPhone) : ''}
+      <div class="dash"></div><div class="item">${esc(it.name || `Item ${idx + 1}`)}${r.items.length > 1 ? ` (${idx + 1}/${r.items.length})` : ''}</div>
+      ${kv('Qty', it.quantity || 1)}${m.dueDate ? kv('Due', fmtDate(m.dueDate)) : ''}
+      ${[['Front Neck', m.frontNeck], ['Back Neck', m.backNeck], ['Sleeve', m.sleeveType], ['Sleeve Len', m.sleeveLength]].map(([l, v]) => v ? kv(l, v) : '').join('')}
+      <div class="dash"></div><div class="c title">MEASUREMENTS (cm)</div>
+      ${filled.length ? filled.map(([k, l]) => kv(l, m.cm[k])).join('') : '<div class="c sm">None recorded</div>'}
+      ${m.remarks?.length ? `<div class="dash"></div><div class="title">REMARKS</div><ol class="rem">${m.remarks.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
+      <div class="sig"><div class="line"></div><div class="sl">Authorized Signature</div></div>
+      <div class="c sm foot">Powered by Cenexa Systems © ${new Date().getFullYear()}</div></section>`);
   }));
-  let html = `<!doctype html><html><head><meta charset="utf-8"><title>Measurements</title><style>
-    @page { size: A4 portrait; margin: 6mm; } *{box-sizing:border-box}
-    html,body{margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .page{display:flex;flex-direction:column;height:285mm;overflow:hidden;page-break-after:always;padding:5mm 9mm}.page:last-child{page-break-after:auto}
-    @media screen{html,body{background:#d9dce1}body{padding:10px 0}.page{width:210mm;height:297mm;margin:0 auto 14px;background:#fff;box-shadow:0 6px 28px rgba(0,0,0,.22);padding:10mm 12mm;page-break-after:auto}}
-    header{border-bottom:3px solid #5a1560;padding-bottom:3mm;margin-bottom:4mm}
-    .brand{display:flex;justify-content:space-between;align-items:flex-start;gap:8mm;padding-bottom:3mm;border-bottom:1px solid #ddd}
-    .shop{font-size:20px;font-weight:900;text-transform:uppercase;line-height:1.15}
-    .addr{font-size:11.5px;color:#444;margin-top:1mm;max-width:118mm;line-height:1.35}.addr.strong{color:#111;font-weight:700}
-    .tagwrap{text-align:right;flex-shrink:0}.tag{display:inline-block;background:#f3e8f4;border:1px solid #d9b3dc;color:#5a1560;font-weight:900;font-size:11px;letter-spacing:.08em;padding:1.2mm 3mm;border-radius:2mm}
-    .no{font-size:15px;font-weight:800;font-family:"Courier New",monospace;margin-top:2mm}.sub{font-size:12px;color:#444;margin-top:1mm}
-    .billed{padding-top:3mm}.lbl{font-size:10px;font-weight:800;color:#64748b;letter-spacing:.1em;text-transform:uppercase}.cust{font-size:22px;font-weight:800;line-height:1.15;margin-top:1mm}
-    .item{border-bottom:1px solid #ddd;padding-bottom:3mm;margin-bottom:5mm}.row{display:flex;justify-content:space-between;align-items:baseline;gap:6mm}
-    .name{font-size:20px;font-weight:800}.cnt{font-size:13px;font-weight:600;color:#555}.price{text-align:right;font-size:16px;font-weight:700}.due{font-size:13px;font-weight:600;color:#B45309}
-    .info{display:grid;grid-template-columns:repeat(4,1fr);gap:6mm;margin-top:3mm}
-    .cell span{display:block;font-size:10px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.05em}.cell b{display:block;font-size:15px;margin-top:1mm}
-    .h{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5a1560;margin:1mm 0 2mm}
-    .grid{display:grid;grid-template-columns:1fr 1fr!important;column-gap:12mm;margin-bottom:6mm}.m{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;padding:2.2mm 0;border-bottom:1px solid #e4e4e4}
-    .m span{font-size:12px;font-weight:700;color:#444;text-transform:uppercase;letter-spacing:.04em}.m b{font-size:18px;font-weight:800;white-space:nowrap}.m i{font-size:12px;font-style:normal;font-weight:600;color:#444}
-    .none{font-size:14px;color:#777;margin-bottom:4mm}.remarks{padding:0 0 0 1mm;min-height:14mm;font-size:15px;margin-bottom:3mm}.remarks ol{margin:0;padding-left:6mm}.remarks li{margin-bottom:1mm}
-    .notes{flex:1;min-height:6mm}.signrow{display:flex;justify-content:flex-end;margin-top:3mm}.sign{width:62mm;text-align:center}
-    .sigline{border-top:1.5px solid #111;margin-top:11mm}.siglabel{font-size:12.5px;font-weight:800;margin-top:1.5mm}.sigshop{font-size:10.5px;color:#555;margin-top:.5mm}
-    .foot{text-align:center;font-size:9.5px;color:#888;border-top:1px solid #e5e5e5;margin-top:4mm;padding-top:2mm}
+  return `<!doctype html><html><head><meta charset="utf-8"><title>Measurements</title><style>
+    @page { size: ${mm}mm auto; margin: 0 } *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:"Courier New",monospace;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .t{width:${mm}mm;padding:3mm 3mm 7mm;font-size:${fs}px;line-height:1.35;page-break-after:always}.t:last-child{page-break-after:auto}
+    .c{text-align:center}.shop{font-weight:900;font-size:${fs + 2}px;text-transform:uppercase;line-height:1.2}.sm{font-size:${fs - 1.5}px}
+    .title{font-weight:800;letter-spacing:.06em;margin:1.5mm 0}.dash{border-top:1px dashed #000;margin:2mm 0}
+    .kv{display:flex;justify-content:space-between;gap:2mm}.kv span{flex-shrink:0}.kv b{text-align:right;word-break:break-word}
+    .item{font-weight:900;font-size:${fs + 1}px;margin-bottom:1mm;word-break:break-word}.rem{margin:1mm 0 0;padding-left:4mm}
+    .sig{margin-top:10mm;text-align:center}.sig .line{border-top:1px solid #000;margin:0 4mm 1mm}.sl{font-weight:800}.foot{margin-top:3mm}
+    @media screen{html,body{background:#d9dce1}body{padding:10px 0}.t{margin:0 auto 14px;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.22)}}
   </style></head><body>${out.join('')}</body></html>`;
-  if (paper === 'a5') html = html.replace('@page { size: A4 portrait; margin: 6mm; }', '@page { size: A5 portrait; margin: 4mm; } @media print{html{zoom:.69}}');
-  return html;
 }
 
 function SheetPreview({ list, onClose }) {
