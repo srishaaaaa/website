@@ -60,7 +60,6 @@ export default function ProductCard({ p, tall = false, className = '', index = n
         <Link to={`/product/${p.slug}`} className="pcard-link" data-cursor="VIEW" aria-label={`${p.name}, ${inr(p.price)}${out ? ', sold out' : ''}`}>
           <motion.div className="pcard-layer" style={tilt ? { x: lx, y: ly, scale: 1.12 } : undefined}>
             <div className="pcard-img a"><ProductMedia p={p} view={0} /></div>
-            <div className="pcard-img b"><ProductMedia p={p} view={1} /></div>
           </motion.div>
           <span className="pcard-glare" aria-hidden="true" />
           <span className="pcard-from">{inr(p.price)}</span>

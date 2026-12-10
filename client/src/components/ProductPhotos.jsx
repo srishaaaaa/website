@@ -55,7 +55,7 @@ export default function ProductPhotos({ product, onChanged }) {
   return (
     <div className="dpos-box pphotos">
       <b>Photos {imgs && <span className="muted small">({imgs.length})</span>}</b>
-      <p className="muted small" style={{ margin: '4px 0 10px' }}>3 photos recommended (full view, detail, back), portrait 3:4. The <b>first</b> is the card image; the <b>second</b> shows on hover. Click a photo on the part that must always stay visible.</p>
+      <p className="muted small" style={{ margin: '4px 0 10px' }}>3 photos recommended (full view, detail, back), portrait 3:4. The <b>first</b> is the card image. Click a photo on the part that must always stay visible.</p>
       {err && <p role="alert" className="dpos-err">{err}</p>}
       <Drop onFiles={add} busy={busy} />
       {!imgs ? <p className="muted small">Loading…</p> : !imgs.length ? <p className="muted small">No photos yet.</p> : (
