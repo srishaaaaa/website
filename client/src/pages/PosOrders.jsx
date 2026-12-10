@@ -254,7 +254,7 @@ function EditInvoice({ sale, onClose, onSaved }) {
         <div className="ei-colR">
           {canItems && sec('Charges', <div className="ei-grid">
             <label className="f">Delivery charge ₹<input inputMode="decimal" value={ship} onChange={e => setShip(e.target.value)} placeholder="0" /></label>
-            <label className="f">Manual discount<span className="ei-dd"><select value={dType} onChange={e => setDType(e.target.value)} aria-label="Discount type"><option value="fixed">₹</option><option value="percent">%</option></select><input inputMode="decimal" value={dVal} onChange={e => setDVal(e.target.value)} placeholder="0" /></span></label>
+            <div className="f">Manual discount<span className="ei-disc"><span className="ei-unit" role="radiogroup" aria-label="Discount type">{[['fixed', '₹'], ['percent', '%']].map(([v, l]) => <button key={v} type="button" role="radio" aria-checked={dType === v} className={dType === v ? 'on' : ''} onClick={() => setDType(v)}>{l}</button>)}</span><input inputMode="decimal" aria-label="Discount value" value={dVal} onChange={e => setDVal(e.target.value)} placeholder="0" /></span></div>
           </div>)}
           {canItems && sec('Invoice type', <div className="ei-gst">
             <div className="ei-seg"><button type="button" className={!isGst ? 'on' : ''} onClick={() => setIsGst(false)}>Non-GST</button><button type="button" className={isGst ? 'on' : ''} onClick={() => setIsGst(true)}>GST invoice</button></div>
@@ -332,7 +332,7 @@ export function InvoicePreview({ row, onClose }) {
         {rets.length > 0 && <div className="invprev-tabs" role="tablist"><button type="button" role="tab" aria-selected={tab === 'orig'} className={tab === 'orig' ? 'on' : ''} onClick={() => { setTab('orig'); setPq('') }}>Original bill</button>
           {rets.map(r => <button key={r.returnNo} type="button" role="tab" aria-selected={tab === r.returnNo} className={tab === r.returnNo ? 'on' : ''} onClick={() => { setTab(r.returnNo); setPq('') }}>{r.returnNo}</button>)}</div>}
         <iframe ref={frame} key={cur.token + pq} title={`Invoice ${cur.no}`} src={`/invoice/${cur.token}${pq}`} />
-        {ps && <PrintSettings sheetOnly={tab !== 'orig'} onClose={() => setPs(false)} onPrint={printAs} />}
+        {ps && <PrintSettings onClose={() => setPs(false)} onPrint={printAs} />}
       </div>
     </div>
   );
@@ -373,16 +373,6 @@ export function AdvanceDone({ adv, shop, onClose, onView }) {
   const who = adv.customerName?.trim() || 'Guest';
   const [ps, setPs] = useState(false);
   const text = billMessage(adv, { shop });
-  // Asks thermal / A4 / A5 first, then prints the receipt sized for that paper.
-  const print = ({ paper }) => {
-    setPs(false);
-    const w = window.open('', '_blank', 'width=420,height=640'); if (!w) return;
-    const sheet = paper === 'a4' || paper === 'a5';
-    const pageCss = `<style>@page{size:${({ a4: 'A4; margin: 15mm', a5: 'A5; margin: 10mm', 80: '80mm auto; margin: 2mm', 58: '58mm auto; margin: 2mm' })[paper] || 'A4'}}body{max-width:${sheet ? (paper === 'a4' ? '170mm' : '125mm') : paper === '58' ? '50mm' : '72mm'}!important;margin:${sheet ? '0 auto' : '0'}!important;font-size:${sheet ? 15 : paper === '58' ? 10 : 12}px}${sheet ? 'h3{font-size:24px}' : ''}</style>`;
-    const esc = s => String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-    w.document.write(`<!doctype html><title>Advance receipt ${esc(adv.code)}</title><body style="font-family:Arial,sans-serif;max-width:300px;margin:16px auto;color:#111"><h3 style="margin:0 0 4px;text-align:center">${esc(shop?.name || '')}</h3><p style="text-align:center;margin:0 0 12px;font-size:12px">ADVANCE RECEIPT · ${esc(adv.code)}</p><p style="margin:0 0 8px;font-size:13px">Customer: ${esc(who)}${adv.customerPhone ? ' · ' + esc(adv.customerPhone) : ''}</p><hr><p style="display:flex;justify-content:space-between;margin:8px 0"><span>Order total</span><b>${money(adv.total)}</b></p><p style="display:flex;justify-content:space-between;margin:8px 0"><span>Deposit paid</span><b>${money(adv.deposit)}</b></p><p style="margin:-2px 0 6px;font-size:12px;color:#555">${esc(splitText(depSplit(adv)))}</p><p style="display:flex;justify-content:space-between;margin:8px 0;font-size:16px"><b>Balance due</b><b>${money(adv.balance)}</b></p>${adv.deliveryDate ? '<p style="font-size:12px">Expected: ' + esc(adv.deliveryDate) + '</p>' : ''}<hr><p style="font-size:11px;text-align:center">Not a tax invoice. The bill is issued when the order is collected.</p>${pageCss}<script>onload=()=>{print()}<\/script>`);
-    w.document.close();
-  };
   const printIco = <Ico size={15}><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" /><rect x="7" y="14" width="10" height="7" rx="1" /></Ico>;
   return (
     <>
@@ -397,7 +387,7 @@ export function AdvanceDone({ adv, shop, onClose, onView }) {
         footer={<button type="button" className="link-u" onClick={onView}>View in Advance Orders →</button>}>
         <DoneCard title="ORDER SPLIT-UP"><BillSummary bill={adv} /></DoneCard>
       </DoneSheet>
-      {ps && <PrintSettings onClose={() => setPs(false)} onPrint={print} />}
+      {ps && <AdvanceInvoice code={adv.code} autoPrint onClose={() => setPs(false)} />}
     </>
   );
 }

@@ -174,8 +174,8 @@
   .site-header .tool.hide-sm, .site-header .sep, .site-header nav.primary { display: none !important }
   .site-header .tool span, .site-header .cart-pill span { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0) }
 
-  /* the long footer is replaced by the tab bar and menu on phones */
-  body:has(.mtab) .site-footer, body:has(.pdp) .site-footer, body:has(.mtab) .footer-fade { display: none !important }
+  /* product pages keep their buy bar instead of the long footer */
+  body:has(.pdp) .site-footer { display: none !important }
 }
 
 .phx { display: none }
@@ -426,3 +426,48 @@
 html body .gallery .stage img, html body .pdp .stage img, html body .quick .quick-media img { object-fit: contain !important; object-position: center !important }
 html body .gallery .stage .pan { transform: none !important }
 html body .gallery .stage, html body .quick .quick-media { background: #f1e9dd !important }
+
+/* Phone product grid: every card in a row is the same height, with the name on two lines at most and the price at the bottom. */
+@media (max-width: 699px) {
+  html body .pgrid { align-items: stretch }
+  html body .pgrid > * { display: flex; flex-direction: column; height: auto }
+  html body .pgrid .pcard { flex: 1 1 auto; display: flex !important; flex-direction: column; height: 100%; margin: 0 !important }
+  html body .pgrid .pcard .pcard-meta { flex: 1 1 auto; display: flex !important; flex-direction: column }
+  html body .pgrid .pcard .pcard-meta h3 { min-height: 2.6em }
+  html body .pgrid .pcard .pcard-price { margin-top: auto !important }
+}
+
+@media (max-width: 699px) {
+  /* footer: two link columns, then follow us and the newsletter across the full width */
+  html body .site-footer { padding: 30px 20px calc(96px + env(safe-area-inset-bottom)) !important }
+  html body .site-footer .foot-grid { display: grid !important; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) !important; gap: 24px 18px !important; text-align: left }
+  html body .site-footer .foot-grid > * { min-width: 0; margin: 0 }
+  html body .site-footer .foot-grid > :last-child { grid-column: 1 / -1 }
+  html body .site-footer .foot-grid a, html body .site-footer address, html body .site-footer li { overflow-wrap: anywhere }
+  html body .site-footer .foot-pol { display: flex; flex-wrap: wrap; gap: 6px 14px }
+  html body .site-footer .news-row { display: flex; gap: 8px }
+  html body .site-footer .news-row input { flex: 1; min-width: 0 }
+  html body .site-footer .foot-mark { text-align: center }
+  html body .site-footer .foot-base { display: grid !important; justify-items: center; gap: 8px; text-align: center }
+
+  /* map: the marker label and pin badge stay readable on their dark backgrounds */
+  html body .studio-map .map-here span { color: #fff !important }
+  html body .studio-map .pin-badge { color: #fff !important }
+
+  /* reviews: one centred card at a time, light text over the photo */
+  html body .rv-track { gap: 12px !important; padding: 8px 8vw 18px !important; scroll-padding: 0 8vw }
+  html body .rv-card { flex: 0 0 84vw !important; height: 430px !important; scroll-snap-align: center !important; padding: 16px !important }
+  html body .rv-card .rv-top { gap: 8px }
+  html body .rv-card .rv-tag { color: #fff !important; max-width: 62% }
+  html body .rv-card .quote { color: #fff !important; font-size: 19px !important; line-height: 1.35 !important }
+  html body .rv-card .rv-by strong { color: #fff !important }
+  html body .rv-card .rv-by span { color: rgba(255, 255, 255, .8) !important; opacity: 1 !important }
+  html body .rv-nav { gap: 16px }
+  html body .rv-nav .icon-btn.lg { width: 46px !important; height: 46px !important; min-width: 46px }
+}
+
+@media (max-width: 699px) {
+  html body .site-footer .news-row { display: flex; flex-direction: column; gap: 10px; border: 0; border-radius: 0; background: none; overflow: visible }
+  html body .site-footer .news-row input { width: 100%; box-sizing: border-box; height: 46px; padding: 0 18px; border: 1px solid rgba(245, 240, 232, .3) !important; border-radius: 999px; background: rgba(255, 255, 255, .05) }
+  html body .site-footer .news-row .btn { width: 100%; height: 44px; margin: 0 }
+}

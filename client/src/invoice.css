@@ -9,32 +9,7 @@
 .inv-btn.bad { color: #b3261e; background: #fff; border-color: rgba(179, 38, 30, .35) } .inv-btn:disabled { opacity: .5 }
 
 /* ---- A4 sheet ---- */
-.inv-doc { position: relative; max-width: 860px; margin: 0 auto; background: #fff; border: 1px solid #ececef; border-radius: 14px; padding: 40px 44px 34px; box-shadow: 0 1px 3px rgba(0, 0, 0, .04); overflow: hidden }
 .inv-void { position: absolute; inset: 0; display: grid; place-items: center; font-size: 160px; font-weight: 900; letter-spacing: .1em; color: rgba(179, 38, 30, .1); transform: rotate(-24deg); pointer-events: none }
-.inv-head { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start }
-.inv-brand { display: flex; gap: 20px; align-items: flex-start }
-.inv-logo { width: 68px; height: 68px; border: 1px solid #d9d6dd; border-radius: 6px; padding: 3px; flex: none } .inv-logo img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 3px }
-.inv-brand h1 { font: 800 28px/1.1 var(--sans, system-ui); margin: 0 0 6px; color: #330533; letter-spacing: -.01em }
-.inv-brand p { margin: 2px 0; font-size: 12.5px; color: #3c3541 } .inv-brand .inv-addr { color: #3a5ca8; font-size: 12px; margin-bottom: 8px }
-.inv-meta { text-align: right } .inv-meta h2 { font: 800 19px/1 var(--sans, system-ui); letter-spacing: .02em; margin: 0 0 6px; color: #330533 }
-.inv-no { font: 12px ui-monospace, Menlo, Consolas, monospace; color: #7a7480; margin: 0 0 10px }
-.inv-meta dl { margin: 0; display: grid; gap: 3px; font-size: 12px } .inv-meta dl div { display: flex; justify-content: flex-end; gap: 6px } .inv-meta dt { color: #8b8591 } .inv-meta dd { margin: 0; font-weight: 600; color: #17131a }
-.inv-rule { border: 0; border-top: 1.5px solid #17131a; margin: 24px 0 18px } .inv-rule.thin { border-top: 1px solid #d6d3da; margin: 26px 0 16px }
-.inv-bill { display: flex; justify-content: space-between; gap: 20px; margin-bottom: 22px }
-.inv-l { font-size: 10px; font-weight: 700; letter-spacing: .16em; color: #9a94a0; margin: 0 0 6px }
-.inv-who { display: block; font-size: 16px; margin-bottom: 2px } .inv-sm { margin: 1px 0; font-size: 12.5px; color: #4a4450 } .inv-r { text-align: right } .inv-r b { font-size: 13.5px }
-.inv-items { width: 100%; border-collapse: collapse; font-size: 13px; border-top: 1px solid #e3e1e6 }
-.inv-items th { text-align: left; font-size: 10px; font-weight: 700; letter-spacing: .14em; color: #9a94a0; padding: 12px 6px; border-bottom: 1px solid #e3e1e6 }
-.inv-items td { padding: 14px 6px; border-bottom: 1px solid #efedf1 } .inv-items .c { text-align: center } .inv-items .r { text-align: right } .inv-items .n { color: #9a94a0; width: 30px }
-.inv-items .mono, .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px } .inv-items .muted { color: #6f6976 } .inv-var { color: #7a7480; font-size: 12px }
-.inv-foot { display: flex; justify-content: space-between; gap: 30px; margin-top: 26px; align-items: flex-start }
-.inv-words { flex: 1; min-width: 0 } .inv-wd { font: italic 700 13px/1.4 var(--sans, system-ui); margin: 0 0 14px } .inv-recv { color: #6f6976; font-size: 12.5px; margin: 0 0 18px }
-.inv-terms { font-size: 11.5px; color: #4a4450 } .inv-terms b { display: block; margin-bottom: 4px; font-size: 12px } .inv-terms p { margin: 2px 0; max-width: 46ch }
-.inv-sum { width: 300px; flex: none; font-size: 13px } .inv-sum > div { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; color: #4a4450 } .inv-sum b { color: #17131a; font-weight: 600 }
-.inv-total { border-top: 1.5px solid #17131a; margin-top: 8px; padding-top: 12px !important; align-items: baseline } .inv-total span { font-weight: 800; color: #17131a; font-size: 14px } .inv-total b { font-size: 23px !important; font-weight: 800 !important; color: #330533 !important; font-family: ui-monospace, Menlo, Consolas, monospace }
-.inv-saved { margin: 8px 0 0; text-align: right; font-size: 11.5px; font-weight: 700; color: #138a4d }
-.inv-end { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; color: #9a94a0; font-size: 12px } .inv-end p { margin: 0 }
-.inv-sign { text-align: right; min-width: 190px } .inv-sign span { display: block; border-top: 1px solid #cfcbd4; padding-top: 6px; margin-top: 30px; color: #17131a; font-weight: 700; font-size: 12.5px } .inv-sign small { font-size: 10.5px }
 
 /* ---- thermal receipt ---- */
 .inv-th { margin: 0 auto; background: #fff; padding: 18px 14px 22px; font-family: ui-monospace, 'Courier New', Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.5; color: #000; width: 80mm; max-width: 100% }
@@ -68,23 +43,18 @@
   html, body, #root, .page, main.page, #main { background: #fff !important; min-height: 0 !important } /* the site's cream page colour must not print behind the invoice */
   .inv-bar, .inv-modal { display: none !important }
   .inv-page { background: #fff; padding: 0; min-height: 0 }
-  .inv-doc { border: 0; border-radius: 0; box-shadow: none; max-width: none; padding: 4mm 2mm; margin: 0 }
   .inv-th { box-shadow: none; padding: 0; margin: 0; width: 100% }
-  .inv-items tr, .inv-sum, .inv-foot { break-inside: avoid }
 }
 
 /* Payment breakdown under the total (deposit / balance / split / single) */
-.inv-sum > .inv-pay { display: block; padding: 10px 0 0; margin-top: 10px; border-top: 1px solid #e8e4ea }
 .inv-pay-b { margin-bottom: 6px }
 .inv-pay-t, .inv-pay-r { display: flex; justify-content: space-between; gap: 10px }
 .inv-pay-t { padding: 4px 0; color: #17131a } .inv-pay-t b { font-size: 13px }
 .inv-pay-t.strong { margin-top: 4px; font-weight: 800 }
 .inv-pay-r { padding: 2px 0 2px 12px; font-size: 12px; color: #6f6875 }
-.inv-recv b { color: #17131a } .inv-recv span { display: inline-block; margin-top: 2px; font-size: 12px; opacity: .75 }
 .inv-tr.sub { font-size: .92em; opacity: .8; padding-left: 8px }
 
 /* Complete split-up rows */
-.inv-sum small { font-size: 9px; letter-spacing: .08em; opacity: .6; margin-left: 4px }
 .inv-k-muted { font-size: 11px; letter-spacing: .06em; opacity: .7; border-top: 1px dashed #e3dee6; margin-top: 4px; padding-top: 8px !important }
 .inv-k-pay { margin-top: 6px; color: #17131a !important } .inv-sum > .inv-k-pay:first-of-type { border-top: 1px solid #e8e4ea; padding-top: 12px !important }
 .inv-k-paysub { padding: 2px 0 2px 12px !important; font-size: 12px; color: #6f6875 !important } .inv-k-paysub b { font-weight: 500; font-size: 12px }
@@ -104,9 +74,6 @@
 /* ---- print fit ---- */
 @media print {
   /* A4 / A5: printed at the on-screen layout, scaled to the paper (see SHEET_CSS in InvoicePage.jsx) */
-  .inv-items tr { break-inside: avoid }
-  .inv-doc, .inv-doc * { -webkit-print-color-adjust: exact; print-color-adjust: exact }
-  .inv-doc { break-after: auto } .inv-foot, .inv-end { break-inside: avoid }
   /* thermal roll: 80 mm and 58 mm rolls print at their own width, in a size that fits */
   .inv-th { box-sizing: border-box; overflow: visible; word-break: break-word; overflow-wrap: anywhere }
   .inv-th.w80 { width: 72mm !important; font-size: 10.5px; line-height: 1.35 } .inv-th.w58 { width: 50mm !important; font-size: 9px; line-height: 1.3 }
@@ -202,16 +169,23 @@ html:has(.inv-page), html:has(.inv-page) body { background: #f6f6f7 }
 .inv-doc hr, .inv-doc table, .inv-doc td, .inv-doc th { border-color: #8a8290 !important }
 
 /* ===== Darker ink: bolder strokes and true black on every printed bill ===== */
-.inv-th, .inv-th * { color: #000 !important; opacity: 1 !important; font-weight: 700 !important; -webkit-text-stroke: .3px #000; text-shadow: 0 0 0 #000 }
-.inv-th h1 { font-weight: 900 !important; -webkit-text-stroke: .5px #000 }
+/* thermal: medium ink. Regular weight with a hairline stroke reads clearly without looking heavy; only titles and totals are bold. */
+.inv-th, .inv-th * { color: #000 !important; opacity: 1 !important; font-weight: 400 !important; -webkit-text-stroke: .2px #000; text-shadow: none }
+.inv-th h1, .inv-th .b, .inv-th .b *, .inv-th .tot, .inv-th .tot *, .inv-th th, .inv-th .title { font-weight: 700 !important; -webkit-text-stroke: 0 }
 .inv-th hr { border-color: #000 !important }
-.inv-th .inv-tr.sub, .inv-th .inv-tr.sub * { font-weight: 600 !important }
+.inv-th .title { letter-spacing: .2em }
+.inv-th hr.dbl { border-top: 3px double #000 }
+.inv-tt { width: 100%; border-collapse: collapse; table-layout: fixed }
+.inv-tt th, .inv-tt td { padding: 2px 0; text-align: right; vertical-align: top }
+.inv-tt th:first-child, .inv-tt td:first-child { text-align: left; overflow-wrap: anywhere; padding-right: 4px }
+.inv-tt th:nth-child(2) { width: 4ch } .inv-tt th:nth-child(3) { width: 9ch } .inv-tt th:nth-child(4) { width: 10ch }
+.inv-th.w58 .inv-tt th:nth-child(2) { width: 3ch } .inv-th.w58 .inv-tt th:nth-child(3) { width: 8ch } .inv-th.w58 .inv-tt th:nth-child(4) { width: 9ch }
 .inv-doc, .inv-doc * { -webkit-text-stroke: .12px currentColor }
 .inv-doc .muted, .inv-doc small, .inv-doc .mono, .inv-doc td, .inv-doc span, .inv-doc p, .inv-doc em, .inv-doc dd { color: #0a070d !important; font-weight: 600 !important }
 .inv-doc th, .inv-doc dt, .inv-doc b, .inv-doc strong { color: #000 !important; font-weight: 800 !important }
 .inv-doc .mono { font-weight: 700 !important }
 @media print {
-  .inv-th, .inv-th * { color: #000 !important; font-weight: 700 !important; -webkit-text-stroke: .35px #000; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  .inv-th, .inv-th * { color: #000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact }
   .inv-doc, .inv-doc * { -webkit-text-stroke: .2px currentColor; -webkit-print-color-adjust: exact; print-color-adjust: exact }
   .inv-doc .muted, .inv-doc small, .inv-doc td, .inv-doc span, .inv-doc p, .inv-doc .mono { color: #000 !important; font-weight: 700 !important }
   .inv-doc h1, .inv-doc .inv-total, .inv-doc .inv-total * { color: #330533 !important }
@@ -232,3 +206,107 @@ html:has(.inv-page), html:has(.inv-page) body { background: #f6f6f7 }
 .inv-doc .inv-items th:last-child, .inv-doc .inv-items td:last-child { padding-right: 6px }
 .inv-doc .inv-items th:nth-child(2), .inv-doc .inv-items td:nth-child(2) { width: auto }
 .inv-doc .inv-msr { display: block; margin-top: 3px }
+
+/* Phones: each item is a block (name across, labelled figures under it), so nothing is cut off. Printing keeps the table. */
+@media screen and (max-width: 720px) {
+  .inv-doc .inv-items, .inv-doc .inv-items tbody { display: block; width: 100% }
+  .inv-doc .inv-items thead { display: none }
+  .inv-doc .inv-items tr { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 0; padding: 12px 0; border-bottom: 1px solid #e3e1e6 }
+  .inv-doc .inv-items td { display: block; border: 0; padding: 0 !important }
+  .inv-doc .inv-items td.n { width: 20px !important; align-self: flex-start }
+  .inv-doc .inv-items td.d { width: calc(100% - 20px) !important }
+  .inv-doc .inv-items td[data-l] { flex: 1 1 auto; width: auto !important; text-align: left; font-size: 12px }
+  .inv-doc .inv-items td[data-l]::before { content: attr(data-l); display: block; margin-bottom: 2px; font: 700 9px/1 var(--sans, system-ui); letter-spacing: .08em; color: #6f6875 }
+  .inv-doc .inv-items td[data-l="AMOUNT"] { text-align: right; font-size: 13px }
+  .inv-doc .inv-gst { font-size: 11px } .inv-doc .inv-gst th, .inv-doc .inv-gst td { padding-left: 3px; padding-right: 3px } .inv-doc .inv-gst th { letter-spacing: 0 }
+}
+
+/* Title block details: labels and values in two straight columns. */
+.inv-doc .inv-meta dl { display: grid; grid-template-columns: auto auto; justify-content: end; gap: 4px 10px }
+.inv-doc .inv-meta dl div { display: contents }
+.inv-doc .inv-meta dt, .inv-doc .inv-meta dd { text-align: right; white-space: nowrap }
+
+/* Return invoice: the returned and kept tables share one set of columns. */
+.inv-doc .inv-ret-t { table-layout: fixed; margin-bottom: 4px }
+.inv-doc .inv-ret-t col.cn { width: 36px } .inv-doc .inv-ret-t col.cq { width: 90px } .inv-doc .inv-ret-t col.cr { width: 120px } .inv-doc .inv-ret-t col.ca { width: 130px }
+.inv-doc .inv-ret-t th, .inv-doc .inv-ret-t td { width: auto !important }
+.inv-doc .inv-ret-t + .inv-l, .inv-doc .inv-ret-t + .inv-sm { margin-top: 18px }
+@media screen and (max-width: 720px) { .inv-doc .inv-ret-t colgroup { display: none } .inv-doc .inv-ret-t td:empty { display: none } }
+
+/* Sheet invoice alignment: one label column and one value column at the top right, totals ending on the same edge
+   as the Amount column, and the words block starting level with the first total. */
+.inv-doc .inv-meta dl { display: grid !important; grid-template-columns: auto auto; justify-content: end; column-gap: 12px; row-gap: 3px }
+.inv-doc .inv-meta dl > div { display: contents !important }
+.inv-doc .inv-meta dl dt { text-align: left }
+.inv-doc .inv-meta dl dd { text-align: right; margin: 0 }
+.inv-doc .inv-foot { align-items: flex-start }
+.inv-doc .inv-words > .inv-l:first-child { margin-top: 0; padding-top: 5px }
+.inv-doc .inv-sum { padding-right: 10px; box-sizing: content-box }
+.inv-doc .inv-sum > div { align-items: baseline }
+.inv-doc .inv-sum > div > b { margin-left: auto; text-align: right; white-space: nowrap }
+@media screen and (max-width: 720px) { .inv-doc .inv-sum { padding-right: 0; box-sizing: border-box } }
+
+/* thermal alignment: labels on the left, every amount on one right edge; split parts indented */
+.inv-th .inv-tr.ind > span:first-child { padding-left: 2ch }
+.inv-th .inv-when { font-size: .88em; margin: 0 }
+.inv-th .inv-ti { margin-bottom: 4px } .inv-th .inv-ti > p { margin: 0; overflow-wrap: anywhere }
+
+/* ---- A4 / A5 sheet (invoice, advance receipt and return invoice) ---- */
+.bill-doc { position: relative; overflow: hidden; max-width: 860px; margin: 0 auto; background: #fff; border: 1px solid #e4e4e7; border-radius: 12px; padding: 34px 32px 26px; color: #18181b; font: 400 13px/1.5 var(--sans, system-ui) }
+.bill-doc p { margin: 0 }
+.bd-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid #e4e4e7 }
+.bd-brand { min-width: 0 } .bd-brand p { font-size: 12.5px; color: #3f3f46 } .bd-brand .bd-addr { margin: 12px 0 4px }
+.bd-name { display: flex; align-items: center; gap: 20px } .bd-name img { width: 78px; height: 78px; object-fit: contain; flex: none }
+.bill-doc .bd-name h1 { margin: 0; font: 800 21px/1.2 var(--sans, system-ui); letter-spacing: -.01em; text-transform: uppercase; color: #18181b }
+.bd-meta { flex: none; text-align: right; color: #52525b; font-size: 12.5px; display: grid; justify-items: end; gap: 3px }
+.bill-doc .bd-meta h2 { margin: 0 0 4px; padding: 4px 12px; border: 1px solid #ebcdb6; border-radius: 4px; background: #faf0e6; font: 800 13px/1.3 var(--sans, system-ui); letter-spacing: .04em; color: #18181b }
+.bd-no { font: 700 12.5px ui-monospace, Menlo, Consolas, monospace; color: #18181b }
+.bd-bill { display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; border-bottom: 1px solid #e4e4e7 }
+.bd-bill b { display: block; font-size: 13.5px; font-weight: 600 } .bd-bill p { font-size: 12.5px; color: #3f3f46 } .bd-r { text-align: right }
+.bill-doc .bd-l { font-size: 10.5px; font-weight: 700; letter-spacing: .05em; color: #64748b; margin-bottom: 4px } .bill-doc .bd-sec { margin-top: 18px } .bd-none { font-size: 12.5px; color: #3f3f46 }
+.bd-items, .bd-gst { width: 100%; border-collapse: collapse; margin-top: 16px }
+.bd-items th, .bd-gst th { padding: 10px 8px; text-align: left; white-space: nowrap; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; color: #71717a; background: #fafafa; border-bottom: 1px solid #e4e4e7 }
+.bd-items td, .bd-gst td { padding: 11px 8px; vertical-align: middle; border-bottom: 1px solid #f4f4f5; font-size: 12.5px }
+.bd-items th, .bd-items td { width: 1%; white-space: nowrap; padding-left: 14px; padding-right: 8px }
+.bd-items th:nth-child(2), .bd-items td:nth-child(2) { width: auto; white-space: normal }
+.bd-items .c, .bd-gst .c { text-align: center } .bd-items .r, .bd-gst .r { text-align: right }
+.bd-items .n { color: #a1a1aa; text-align: center } .bd-items .m { font-family: ui-monospace, Menlo, Consolas, monospace; color: #3f3f46 } .bd-items .m.b { font-weight: 700; color: #18181b }
+.bd-items .inv-msr { display: block; margin-top: 3px; font-size: 11.5px; color: #52525b }
+.bd-items small, .bd-gst small { color: #71717a; font-size: 10.5px } .bd-items .inv-ret { display: block }
+.bd-foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 36px; margin-top: 16px; padding-top: 16px; border-top: 1px solid #e4e4e7 }
+.bd-left { flex: 1; min-width: 0; max-width: 400px }
+.bill-doc .bd-wd { font-style: italic; font-weight: 500 }
+.bd-pay { margin-top: 18px; padding: 8px 0; border-top: 1px solid #f4f4f5; border-bottom: 1px solid #f4f4f5 }
+.bd-pay > div { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0 } .bd-pay span { color: #3f3f46 }
+.bd-pay b { font: 700 12.5px ui-monospace, Menlo, Consolas, monospace; text-align: right }
+.bd-pay .sub { padding: 1px 0 1px 14px; font-size: 12px } .bd-pay .sub b { font-weight: 500 }
+.bill-doc .bd-pay .ok b { color: #059669 } .bill-doc .bd-pay .due b { color: #e11d48 }
+.bd-terms { margin-top: 12px; font-size: 11.5px; color: #52525b } .bd-terms b { display: block; font-size: 12px; font-weight: 600; color: #18181b; margin-bottom: 3px } .bd-terms p { margin-top: 3px !important }
+.bd-sum { width: 290px; flex: none }
+.bd-sum > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 3px 0 }
+.bd-sum b { font: 600 12.5px ui-monospace, Menlo, Consolas, monospace; text-align: right; white-space: nowrap }
+.bd-sum small { font-size: 10px; color: #71717a }
+.bd-sum .bd-k-muted, .bd-sum .bd-k-muted b { color: #71717a; font-weight: 400; font-size: 12px }
+.bd-sum .bd-total { margin-top: 8px; padding-top: 12px; border-top: 2px solid #8e1b5b }
+.bd-total span { font-weight: 800; font-size: 14.5px } .bd-sum .bd-total b { font-size: 17px; font-weight: 800 }
+.bd-end { margin-top: 28px; padding-top: 12px; border-top: 1px solid #d4d4d8; text-align: center; font-size: 10.5px; color: #71717a }
+@media screen and (max-width: 720px) {
+  .bill-doc { padding: 20px 16px 18px }
+  .bd-head { flex-wrap: wrap } .bd-brand { flex: 1 1 100% } .bd-meta { margin-left: auto }
+  .bd-name { gap: 12px } .bd-name img { width: 58px; height: 58px } .bill-doc .bd-name h1 { font-size: 18px }
+  .bd-items, .bd-items tbody { display: block; width: 100% }
+  .bd-items thead { display: none }
+  .bd-items tr { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 0; padding: 12px 0; border-bottom: 1px solid #e4e4e7 }
+  .bd-items td { display: block; border: 0; padding: 0 !important }
+  .bd-items td.n { width: 22px; text-align: left; align-self: flex-start }
+  .bd-items td.d { width: calc(100% - 22px) }
+  .bd-items td[data-l] { flex: 1 1 auto; width: auto; text-align: left; font-size: 12px }
+  .bd-items td[data-l]::before { content: attr(data-l); display: block; margin-bottom: 2px; font: 700 9px/1 var(--sans, system-ui); letter-spacing: .08em; color: #71717a }
+  .bd-items td[data-l="TOTAL"] { text-align: right; font-size: 13px }
+  .bd-gst th, .bd-gst td { padding-left: 3px; padding-right: 3px; font-size: 10px; letter-spacing: 0 }
+  .bd-foot { flex-direction: column; gap: 18px } .bd-left { max-width: none; width: 100% } .bd-sum { width: 100% }
+}
+@media print {
+  .bill-doc, .bill-doc * { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  .bd-items tr, .bd-foot, .bd-end { break-inside: avoid }
+}

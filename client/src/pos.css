@@ -2413,3 +2413,37 @@ html body .pe2-f input:disabled, html body .pe2-f input:disabled::placeholder { 
 html body div.dpos-modal .pe2 .pe2-media.in .pe2-th { width: 96px; height: 112px }
 html body div.dpos-modal .pe2 .pe2-th > .pe2-first, html body div.dpos-modal .pe2 .pe2-th > .pe2-cover { position: absolute; top: auto; right: 0; left: 0; bottom: 0; width: 100%; height: 22px; border: 0; border-radius: 0; padding: 0; display: grid; place-items: center; font-size: 9.5px; font-weight: 800; background: rgba(255, 255, 255, .92); color: #330533 }
 html body div.dpos-modal .pe2 .pe2-th > .pe2-cover { background: #330533; color: #fff }
+
+/* Send coupon window: the switch keeps its size and stays inside its row. */
+html body div.dpos-modal label.cp-swrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; box-sizing: border-box; overflow: visible }
+html body div.dpos-modal .cp-swrow input.cp-toggle { width: 45px !important; min-width: 45px !important; max-width: 45px !important; height: 25px !important; min-height: 0 !important; flex: none !important; margin: 0 !important; padding: 0 !important; display: inline-block !important }
+
+/* Category covers: the tiles share the whole row, and Replace / Remove stack inside their own tile. */
+@media (min-width: 900px) { html body div.dpos .adm-covers { grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)) !important } }
+html body div.dpos .adm-covers > li { display: flex !important; flex-direction: column; min-width: 0 }
+html body div.dpos .adm-covers > li > b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+html body div.dpos .adm-covers .adm-act { flex-direction: column !important; align-items: stretch !important; margin-top: auto !important; width: 100% }
+html body div.dpos .adm-covers .adm-act > * { flex: none !important; width: 100% !important; height: 30px !important; box-sizing: border-box; display: flex !important; align-items: center; justify-content: center; margin: 0 !important }
+
+/* Edit bill: discount as a ₹ / % switch beside its value, the same height as the other fields. */
+html body div.dpos-modal .ei-disc { display: flex; gap: 8px; align-items: stretch; min-width: 0 }
+html body div.dpos-modal .ei-unit { display: flex; flex: none; border: 1px solid #d9d4cc; border-radius: 10px; overflow: hidden; background: #fff }
+html body div.dpos-modal .ei-unit button { width: 36px; min-height: 40px; margin: 0; padding: 0; border: 0; border-radius: 0; background: #fff; color: #2b2430; font: 600 15px/1 Poppins, sans-serif; cursor: pointer }
+html body div.dpos-modal .ei-unit button.on { background: #330533; color: #fff }
+html body div.dpos-modal .ei-disc > input { flex: 1; min-width: 0; width: 100% !important; margin: 0 !important }
+
+/* Billing: the same ₹ / % switch, and an item-name box wide enough to read. */
+html body div.dpos .bp-unit { display: flex; flex: none; align-self: stretch; border: 1px solid #d9d4cc; border-radius: 10px; overflow: hidden; background: #fff }
+html body div.dpos .bp-unit button { width: 30px; min-width: 0; height: auto; min-height: 38px; margin: 0; padding: 0; border: 0; border-radius: 0; background: #fff; color: #2b2430; font: 600 14px/1 Poppins, sans-serif; cursor: pointer }
+html body div.dpos .bp-unit button.on { background: #330533; color: #fff }
+html body div.dpos .bp-unit button:disabled { opacity: .5; cursor: default }
+html body div.dpos .ln-namecat > input { flex: 1 1 190px; min-width: 0 }
+html body div.dpos-modal .ei-grid > div.f > .ei-disc + * { margin: 0 }
+html body div.dpos-modal .ei-grid > div.f { display: flex; flex-direction: column; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #17131a }
+html body div.dpos-modal .ei-disc > input { height: 38px }
+
+/* Edit bill: the remove ✕ sits in the middle of its square, and totals line up. */
+html body div.dpos-modal .ei-row .ei-t { display: flex; align-items: center; justify-content: flex-end; gap: 10px; white-space: nowrap }
+html body div.dpos-modal .ei-row button.ei-del { flex: none; display: grid !important; place-items: center; width: 28px !important; min-width: 28px !important; height: 28px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border-radius: 8px; font-size: 12px; line-height: 1; letter-spacing: 0 }
+html body div.dpos .bp-unit { height: auto; padding: 0 }
+html body div.dpos .bp-unit button { height: 100% !important; align-self: stretch; border-radius: 0 !important }

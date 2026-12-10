@@ -268,7 +268,7 @@ function Billing({ channel, shop, onSale, onAdvance }) {
     <div className={`dpos-line ${pulse.includes(l.variantId) ? 'dpos-flash' : ''}`} key={l.key}>
       {l.custom ? (
         <div className="dpos-grid ln-cols">
-          <div className="ln-namecat"><input aria-label="Item name or description" placeholder={l.service ? 'Service (alteration, stitching…)' : 'Type custom item name…'} list={ws ? 'dpos-ws-list' : undefined} value={l.name} onChange={e => patch(l.key, { name: e.target.value })} />
+          <div className="ln-namecat"><input aria-label="Item name or description" placeholder={l.service ? 'Service (alteration, stitching…)' : 'Item name…'} list={ws ? 'dpos-ws-list' : undefined} value={l.name} onChange={e => patch(l.key, { name: e.target.value })} />
             {!ws && !l.name && !l.chargeFor && <button type="button" className="ln-cat" onClick={() => setCatOpen(true)}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" /></svg>CATALOG</button>}</div>
           <input aria-label="Price in rupees" inputMode="decimal" placeholder="0" value={l.priceStr} onChange={e => patch(l.key, { priceStr: e.target.value })} />
           {<select aria-label="GST rate" title={isGst ? undefined : "Picking a GST rate switches this bill to a GST invoice"} value={l.taxRate} onChange={e => { patch(l.key, { taxRate: +e.target.value }); if (!isGst) { gstTouched.current = true; setIsGst(true) } }}>{GST_RATES.map(r => <option key={r} value={r}>{r}% GST</option>)}</select>}
@@ -337,7 +337,7 @@ function Billing({ channel, shop, onSale, onAdvance }) {
           <div className="bp-disc">
             <div><p className="bp-l">MANUAL DISCOUNT</p>
           <div className="bp-disc-in">
-            <select aria-label="Discount type" value={disc.type} disabled={!!coupon} onChange={e => setDisc({ ...disc, type: e.target.value })}><option value="fixed">₹</option><option value="percent">%</option></select>
+            <span className="bp-unit" role="radiogroup" aria-label="Discount type">{[['fixed', '₹'], ['percent', '%']].map(([v, l]) => <button key={v} type="button" role="radio" aria-checked={disc.type === v} className={disc.type === v ? 'on' : ''} disabled={!!coupon} onClick={() => setDisc({ ...disc, type: v })}>{l}</button>)}</span>
             <input inputMode="decimal" disabled={!!coupon} value={disc.value} onChange={e => setDisc({ ...disc, value: e.target.value })} placeholder="0" aria-label="Discount value" style={{ textAlign: 'right' }} />
           </div></div>
           {!ws && <div className="bp-coupon"><p className="bp-l">COUPON</p>

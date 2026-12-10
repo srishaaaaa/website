@@ -99,6 +99,7 @@ export default function CustomerReviews() {
       if (pos >= max - 1) { hold = t + 1500; pos = 0; el.scrollTo({ left: 0, behavior: 'smooth' }); setTimeout(() => { pos = el.scrollLeft }, 1200); return }
       pos += SPEED * dt; el.scrollLeft = pos;
     };
+    if (matchMedia('(max-width: 699px)').matches) return () => io.disconnect(); // phones: one centred card, moved by swipe or arrows
     el.style.scrollSnapType = 'none'; // snapping would fight the drift
     el.addEventListener('click', toggle); el.addEventListener('keydown', toggle);
     raf = requestAnimationFrame(t => { last = t; tick(t) });

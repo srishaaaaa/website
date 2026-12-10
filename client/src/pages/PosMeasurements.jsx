@@ -89,13 +89,13 @@ function sheetHtml(list, paper, shop) {
     .tagwrap{text-align:right;flex-shrink:0}.tag{display:inline-block;background:#f3e8f4;border:1px solid #d9b3dc;color:#5a1560;font-weight:900;font-size:11px;letter-spacing:.08em;padding:1.2mm 3mm;border-radius:2mm}
     .no{font-size:15px;font-weight:800;font-family:"Courier New",monospace;margin-top:2mm}.sub{font-size:12px;color:#444;margin-top:1mm}
     .billed{padding-top:3mm}.lbl{font-size:10px;font-weight:800;color:#64748b;letter-spacing:.1em;text-transform:uppercase}.cust{font-size:22px;font-weight:800;line-height:1.15;margin-top:1mm}
-    .item{border:2px solid #222;border-radius:3mm;padding:3mm 4mm;margin-bottom:4mm}.row{display:flex;justify-content:space-between;align-items:flex-start;gap:6mm}
-    .name{font-size:22px;font-weight:800}.cnt{font-size:13px;font-weight:600;color:#555}.price{text-align:right;font-size:18px;font-weight:700}.due{font-size:13px;font-weight:600;color:#B45309}
-    .info{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:3mm}.cell{border:1px solid #bbb;border-radius:2mm;padding:2mm 3mm}
-    .cell span{display:block;font-size:10px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.05em}.cell b{display:block;font-size:15px;margin-top:.5mm}
-    .h{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5a1560;margin:1mm 0 2.5mm}
-    .grid{display:grid;gap:3mm;margin-bottom:4mm}.m{border:2px solid #222;border-radius:3mm;padding:3mm 5mm;min-height:21mm;display:flex;flex-direction:column;justify-content:space-between}
-    .m span{font-size:12px;font-weight:700;color:#444;text-transform:uppercase;letter-spacing:.04em}.m b{font-size:28px;font-weight:800;line-height:1.1}.m i{font-size:14px;font-style:normal;font-weight:600;color:#444}
+    .item{border-bottom:1px solid #ddd;padding-bottom:3mm;margin-bottom:5mm}.row{display:flex;justify-content:space-between;align-items:baseline;gap:6mm}
+    .name{font-size:20px;font-weight:800}.cnt{font-size:13px;font-weight:600;color:#555}.price{text-align:right;font-size:16px;font-weight:700}.due{font-size:13px;font-weight:600;color:#B45309}
+    .info{display:grid;grid-template-columns:repeat(4,1fr);gap:6mm;margin-top:3mm}
+    .cell span{display:block;font-size:10px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.05em}.cell b{display:block;font-size:15px;margin-top:1mm}
+    .h{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5a1560;margin:1mm 0 2mm}
+    .grid{display:grid;grid-template-columns:1fr 1fr!important;column-gap:12mm;margin-bottom:6mm}.m{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;padding:2.2mm 0;border-bottom:1px solid #e4e4e4}
+    .m span{font-size:12px;font-weight:700;color:#444;text-transform:uppercase;letter-spacing:.04em}.m b{font-size:18px;font-weight:800;white-space:nowrap}.m i{font-size:12px;font-style:normal;font-weight:600;color:#444}
     .none{font-size:14px;color:#777;margin-bottom:4mm}.remarks{padding:0 0 0 1mm;min-height:14mm;font-size:15px;margin-bottom:3mm}.remarks ol{margin:0;padding-left:6mm}.remarks li{margin-bottom:1mm}
     .notes{flex:1;min-height:6mm}.signrow{display:flex;justify-content:flex-end;margin-top:3mm}.sign{width:62mm;text-align:center}
     .sigline{border-top:1.5px solid #111;margin-top:11mm}.siglabel{font-size:12.5px;font-weight:800;margin-top:1.5mm}.sigshop{font-size:10.5px;color:#555;margin-top:.5mm}
