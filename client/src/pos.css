@@ -2869,3 +2869,32 @@ html body div.dpos main.dpos-main table.dpos-ord .dpos-rowact > .dpos-pill:first
   html body .dpos-modal > form.pe2 .pe2-tot { display: grid !important; grid-template-columns: 1fr 1fr; gap: 6px 12px; padding: 10px 14px !important; margin: 0 !important }
   html body .dpos-modal > form.pe2 .pe2-tot > * { margin: 0 !important; display: flex; justify-content: space-between; gap: 6px }
 }
+@media (max-width: 760px) {
+  /* product form, lower half: one left edge (14px), stat boxes, compact suggestions */
+  html body .dpos-modal > form.pe2 .pe2-var { padding: 12px 14px !important }
+  html body .dpos-modal > form.pe2 .pe2-vh { display: flex !important; align-items: center !important; justify-content: space-between; margin-bottom: 8px !important }
+  html body .dpos-modal > form.pe2 .pe2-vh h3 { margin: 0 0 2px !important }
+  html body .dpos-modal > form.pe2 .pe2-vh p { font-size: 9.5px !important; margin: 0 !important }
+  html body .dpos-modal > form.pe2 .pe2-vh .dpos-btn { flex: none; height: 30px !important; min-height: 0 !important; padding: 0 12px !important; font-size: 10px !important; border-radius: 9px !important }
+  html body .dpos-modal > form.pe2 :is(.pe2-rh, .pe2-row) { grid-template-columns: repeat(5, minmax(0, 1fr)) 24px !important }
+  html body .dpos-modal > form.pe2 .pe2-row button { width: 24px !important }
+
+  html body .dpos-modal > form.pe2 .pe2-tot { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px !important; padding: 10px 14px !important }
+  html body .dpos-modal > form.pe2 .pe2-tot > span { flex-direction: column !important; align-items: center; justify-content: center; gap: 2px; min-height: 44px; padding: 4px 2px; background: #fff; border: 1px solid #e6e1da; border-radius: 9px; font-size: 9px !important; text-align: center; line-height: 1.3 }
+  html body .dpos-modal > form.pe2 .pe2-tot > span b { font-size: 12px !important }
+
+  html body .dpos-modal > form.pe2 .pe2-sug { padding: 12px 14px !important }
+  html body .dpos-modal > form.pe2 .pe2-sug > h3 { margin: 0 0 2px !important }
+  html body .dpos-modal > form.pe2 .pe2-sug > .pe2-hint { margin: 0 0 8px !important }
+  html body .dpos-modal > form.pe2 .pe2-sug > input { margin: 0 !important }
+  html body .dpos-modal > form.pe2 .pe2-two { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 8px !important; margin-top: 8px !important }
+  html body .dpos-modal > form.pe2 .pe2-two > div { border-radius: 10px !important; overflow: hidden }
+  html body .dpos-modal > form.pe2 .pe2-two h4 { font-size: 9.5px !important; letter-spacing: .08em; margin: 0 !important; padding: 8px 10px !important }
+  html body .dpos-modal > form.pe2 .pe2-two ul { margin: 0 !important; max-height: 200px; overflow-y: auto }
+  html body .dpos-modal > form.pe2 .pe2-two li { padding: 6px 10px !important; gap: 8px !important; min-height: 0 !important; align-items: center }
+  html body .dpos-modal > form.pe2 .pe2-two li :is(img, .ph, .noimg) { width: 30px !important; height: 30px !important; flex: 0 0 30px; border-radius: 7px }
+  html body .dpos-modal > form.pe2 .pe2-two li b { font-size: 11.5px !important; line-height: 1.3 }
+  html body .dpos-modal > form.pe2 .pe2-two li :is(small, em) { font-size: 10px !important; line-height: 1.3 }
+  html body .dpos-modal > form.pe2 .pe2-two li button { width: 28px !important; height: 28px !important; min-height: 0 !important; flex: 0 0 28px; margin-left: auto }
+  html body .dpos-modal > form.pe2 .pe2-empty { margin: 0 !important; padding: 12px !important; text-align: center }
+}
