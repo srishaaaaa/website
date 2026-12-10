@@ -1577,3 +1577,52 @@ html body div.dpos-modal > .dpos-sheet:has(> .ei-two):not(.invprev):not(.wide) {
 .pe2 .pe-vars th:nth-child(1) { width: 22% } .pe2 .pe-vars th:nth-child(3) { width: 17% } .pe2 .pe-vars th:nth-child(4) { width: 17% } .pe2 .pe-vars th:nth-child(5) { width: 13% } .pe2 .pe-vars th:nth-child(6) { width: 9% }
 .pe2 .pe-vars td:last-child { white-space: nowrap; text-align: right }
 .pe2 .pe-vars td:last-child .dpos-btn { height: 34px; padding: 0 12px }
+/* Categories page: the desktop menu's list, as a page */
+.catlist { max-width: 560px; margin: 0 auto; padding: 120px 20px 56px }
+.catlist h1 { display: flex; align-items: center; gap: 14px; margin: 0 0 10px; font: 800 12px/1.2 'Archivo', system-ui, sans-serif; letter-spacing: .28em; color: #b08a3c }
+.catlist h1::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(176, 138, 60, .45), transparent) }
+.catlist ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px }
+.catlist li a { display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid rgba(51, 5, 51, .12); font-family: 'Newsreader', Georgia, serif; font-size: 19px; color: #2a0630; text-decoration: none }
+@media (max-width: 699px) { .catlist { padding: 28px 20px 40px } }
+/* Shop: phones choose the category from a dropdown instead of a wall of pills */
+.cat-sel { display: none }
+@media (max-width: 699px) {
+  .catalog .cat-tabs { display: none !important }
+  .catalog .toolbar { flex-direction: column !important; align-items: stretch !important; gap: 8px !important }
+  .catalog .toolbar-r { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; width: 100% }
+  .catalog .toolbar-r .cat-sel { display: block }
+  .catalog .toolbar-r .sel, .catalog .toolbar-r .sel select { width: 100% !important; min-width: 0 }
+  .catalog .toolbar-r .sel select { height: 42px }
+  .catalog .toolbar-r .views { display: none !important }
+  .catalog .toolbar > p { order: 2; text-align: center; margin: 0 }
+}
+
+/* ===== Shop Story: arched portrait, gold keyline, centred editorial type ===== */
+html body .story3.story3 .story3-card { position: relative; display: grid !important; grid-template-columns: minmax(0, .82fr) minmax(0, 1fr); align-items: center; gap: 56px; padding: 56px 64px !important; border-radius: 28px !important; overflow: hidden; background: radial-gradient(120% 90% at 78% 0%, #5a1760 0%, #350638 46%, #22042a 100%) !important; box-shadow: 0 40px 90px -40px rgba(34, 4, 42, .6) !important }
+html body .story3.story3 .story3-card::before { content: ''; position: absolute; inset: 14px; border: 1px solid rgba(232, 200, 136, .38); border-radius: 18px; pointer-events: none }
+html body .story3.story3 .story3-card::after { content: ''; position: absolute; inset: 19px; border: 1px solid rgba(232, 200, 136, .16); border-radius: 14px; pointer-events: none }
+html body .story3.story3 .story3-arch { display: none !important }
+html body .story3.story3 .story3-card > img.story3-img { position: relative !important; inset: auto !important; z-index: 1; display: block; width: 100% !important; max-width: 420px; height: auto !important; aspect-ratio: 4 / 5; justify-self: center; object-fit: cover; border-radius: 999px 999px 16px 16px !important; border: 1px solid #d9b873; padding: 8px; box-sizing: border-box; background: rgba(232, 200, 136, .07); -webkit-mask-image: none !important; mask-image: none !important }
+html body .story3.story3 .story3-card > .story3-panel { position: relative !important; inset: auto !important; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; width: 100% !important; max-width: 560px !important; margin: 0 auto !important; padding: 0 !important; background: transparent !important }
+html body .story3.story3 .story3-panel .story3-logo { position: static !important; display: block; margin: 0 0 14px }
+html body .story3.story3 .story3-panel .story3-logo b { font: 700 11px/1.4 'Archivo', system-ui, sans-serif; letter-spacing: .42em; color: #e8c888 !important }
+html body .story3.story3 .story3-panel .story3-h { margin: 0 !important; font: 500 italic clamp(40px, 4.6vw, 60px)/1.05 'Playfair Display', Georgia, serif !important; background: linear-gradient(180deg, #fff3d6 10%, #d9b873 90%); -webkit-background-clip: text; background-clip: text; color: transparent !important }
+html body .story3.story3 .story3-orn { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 18px 0 22px }
+html body .story3.story3 .story3-orn::before, html body .story3.story3 .story3-orn::after { content: ''; width: 64px; height: 1px; background: linear-gradient(90deg, transparent, #d9b873) }
+html body .story3.story3 .story3-orn::after { transform: scaleX(-1) }
+html body .story3.story3 .story3-orn i { width: 7px; height: 7px; transform: rotate(45deg); background: #d9b873 }
+html body .story3.story3 .story3-panel .story3-p { margin: 0 0 14px !important; font: 400 16px/1.85 'Newsreader', Georgia, serif !important; color: rgba(255, 244, 228, .84) !important }
+html body .story3.story3 .story3-panel .story3-orn + .story3-p { font-size: 19px !important; font-style: italic !important; line-height: 1.7 !important; color: #fff6e6 !important }
+html body .story3.story3 .story3-panel .story3-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; padding: 15px 34px; border-radius: 999px; border: 1px solid #e8c888; background: linear-gradient(180deg, #f0d59b, #cfa75c); color: #2a0630 !important; box-shadow: 0 12px 28px -12px rgba(232, 200, 136, .6) }
+@media (max-width: 899px) {
+  html body .story3.story3 .story3-card { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 36px 30px 40px !important; border-radius: 22px !important }
+  html body .story3.story3 .story3-card::before { inset: 10px; border-radius: 15px }
+  html body .story3.story3 .story3-card::after { inset: 14px; border-radius: 12px }
+  html body .story3.story3 .story3-card > img.story3-img { max-width: 290px; padding: 6px }
+  html body .story3.story3 .story3-panel .story3-h { font-size: 38px !important }
+  html body .story3.story3 .story3-orn { margin: 14px 0 18px }
+  html body .story3.story3 .story3-panel .story3-p { font-size: 14.5px !important; line-height: 1.8 !important }
+  html body .story3.story3 .story3-panel .story3-orn + .story3-p { font-size: 16px !important }
+}
+html body .story3.story3.story3 .story3-panel .story3-logo.story3-logo { position: static !important; inset: auto !important; align-self: stretch !important; width: 100% !important; text-align: center !important; transform: none !important; margin: 0 0 14px !important; padding: 0 !important }
+html body .story3.story3.story3 .story3-panel a.story3-link.story3-link, html body .story3.story3.story3 .story3-panel a.story3-link.story3-link * { color: #2a0630 !important; -webkit-text-fill-color: #2a0630 !important }

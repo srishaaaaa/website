@@ -247,14 +247,14 @@ export default function PosMeasurements() {
       {!data ? <p className="muted">Loading…</p> : !visible.length ? (
         <div className="mse-empty"><RulerI /><b>No measurements found</b><p>Add measurements with the ruler icon on a billing item. They appear here once the bill is completed or saved as an advance order.</p></div>
       ) : (
-        <div className="mse-list">{visible.map(b => {
+        <div className="mse-list"><div className="mse-head" aria-hidden="true"><span>Customer</span><span>Order ID</span><span>Phone</span><span>Date</span><span>Items</span><span>Status</span><span>Actions</span></div>{visible.map(b => {
           const isOpen = open === b.invoiceNo; const [sl, sc] = STATUS[b.status] || [b.status, ''];
           return (
             <article key={b.kind + b.invoiceNo} className="mse-row">
               <div className="mse-rh">
                 <button type="button" className="mse-who" onClick={() => setOpen(isOpen ? null : b.invoiceNo)}>
-                  <span className="mse-l1"><b>{b.customerName || 'Guest'}</b><em className="mse-chip">{b.invoiceNo}</em>{b.kind === 'advance' && <em className="mse-adv">ADVANCE</em>}</span>
-                  <span className="mse-l2">{b.customerPhone && <span>☏ {b.customerPhone}</span>}<span>▦ {fmtDate(b.billDate)}</span><span>{b.items.length} item{b.items.length === 1 ? '' : 's'}</span></span>
+                  <span className="mse-l1"><b>{b.customerName || 'Guest'}</b><span className="mse-no"><em className="mse-chip">{b.invoiceNo}</em>{b.kind === 'advance' && <em className="mse-adv">ADVANCE</em>}</span></span>
+                  <span className="mse-l2">{b.customerPhone && <span className="mse-ph">☏ {b.customerPhone}</span>}<span className="mse-dt">▦ {fmtDate(b.billDate)}</span><span className="mse-ct">{b.items.length} item{b.items.length === 1 ? '' : 's'}</span></span>
                 </button>
                 {b.status === 'cancelled' && !b.manualCancel ? <span className={`mse-st ${sc}`} title={b.kind === 'advance' ? 'The advance order was cancelled' : 'The bill was voided'}>{sl}</span>
                   : <select className={`mse-st ${sc}`} value={b.status} aria-label={`Status of ${b.invoiceNo}`} onChange={e => changeStatus(b, e.target.value)}><option value="pending">Pending</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select>}

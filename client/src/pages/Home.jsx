@@ -16,7 +16,6 @@ import ServiceHighlights from '../components/ServiceHighlights';
 import { useSiteText } from '../lib/siteText';
 import { scrollToEl } from '../components/SmoothScroll';
 import { brand, media } from '../config/content';
-import { ProductMedia } from '../components/ProductCard3D';
 
 // Shop Story: the boutique's story beside a photograph, on a deep-red panel. The wording lives in config/content.js.
 function Story() {
@@ -33,7 +32,7 @@ function Story() {
         </svg>
         <div className="story3-panel">
           <span className="story3-logo"><b>DHANYA BOUTIQUE</b></span>
-          <h2 id="story-h" className="story3-h">{t.storyTitle}</h2>
+          <h2 id="story-h" className="story3-h">{t.storyTitle}</h2><span className="story3-orn" aria-hidden="true"><i /></span>
           {t.story.map((p, i) => <p key={i} className="story3-p">{p}</p>)}
           <Magnetic><Link to="/about" className="story3-link" data-cursor="DISCOVER">Discover more <span aria-hidden="true">→</span></Link></Magnetic>
         </div>
@@ -52,18 +51,10 @@ function Details() {
   );
 }
 
-// Phones only (hidden on wider screens): three collection tiles and a "shop now" banner under the hero, app style.
-function PhoneCollections() {
-  const { catalog } = useApp();
-  const cols = catalog.collections.slice(0, 3);
+// Phones only (hidden on wider screens): a "shop now" banner under the hero. Trending and Best Sellers follow it.
+function PhoneBanner() {
   return (
-    <section className="phx" aria-labelledby="phx-h">
-      <h2 id="phx-h" className="phx-h"><i aria-hidden="true" />OUR COLLECTIONS<i aria-hidden="true" /></h2>
-      {cols.length > 0 && <div className="phx-tiles">{cols.map((c, i) => (
-        <Link key={c.slug} to={`/collections/${c.slug}`} className="phx-tile">
-          <span className="phx-img"><ProductMedia p={{ slug: c.cover?.slug || c.slug, name: c.name, image: c.hero_image || c.cover?.image, image_pos: c.hero_pos }} view={i % 4} /></span>
-          <b>{c.name}</b>
-        </Link>))}</div>}
+    <section className="phx" aria-label="Shop now">
       <Link to="/shop" className="phx-banner"><span className="phx-bt">Elegance in<br />every drape</span><span className="phx-bb">SHOP NOW <span aria-hidden="true">→</span></span></Link>
     </section>
   );
@@ -84,7 +75,7 @@ export default function Home() {
   return (
     <div className="home">
       <BoutiqueHero />
-      <PhoneCollections />
+      <PhoneBanner />
       <Ticker />
       <FeaturedCollections />
       <BestSellers />

@@ -35,11 +35,10 @@ export default function SearchOverlay() {
     return () => { dead = true; clearTimeout(t) };
   }, [term]);
 
-  const { products: prods, categories: cats, collections: cols } = res;
+  const { products: prods, categories: cats } = res;
   const options = [
     ...prods.map(p => ({ key: 'p' + p.id, to: `/product/${p.slug}` })),
     ...cats.map(c => ({ key: 'c' + c.slug, to: `/shop?category=${c.slug}` })),
-    ...cols.map(c => ({ key: 'o' + c.slug, to: `/collections/${c.slug}` })),
     ...(term ? [{ key: 'all', to: `/search?q=${encodeURIComponent(term)}` }] : []),
   ];
   const remember = text => { if (!text) return; const h = [text, ...readHist().filter(x => x !== text)].slice(0, 6); try { localStorage.setItem(HKEY, JSON.stringify(h)) } catch { /* ignore */ } };
@@ -51,7 +50,7 @@ export default function SearchOverlay() {
   };
   const clearHist = () => { try { localStorage.removeItem(HKEY) } catch { /* ignore */ } setHist([]) };
   const active = k => options[cursor]?.key === k;
-  const none = term && !busy && !prods.length && !cats.length && !cols.length;
+  const none = term && !busy && !prods.length && !cats.length;
   const catRow = (key, label, kind, to) => (
     <button key={key} id={'so-' + key} role="option" aria-selected={active(key)} className={`s-item cat ${active(key) ? 'on' : ''}`} onClick={() => go(to)}>
       <span className="s-text"><span className="eyebrow">{kind}</span><span className="serif">{label}</span></span><span aria-hidden="true">→</span>
@@ -77,7 +76,7 @@ export default function SearchOverlay() {
                     <section><div className="row between"><h3 className="eyebrow">Recent searches</h3><button className="link-u small" onClick={clearHist}>Clear</button></div>
                       <div className="chips">{hist.map(h => <button key={h} className="chip" onClick={() => setQ(h)}>{h}</button>)}</div></section>
                   ) : <p className="muted">Start typing to search the collection.</p>}
-                  {catalog.collections.length > 0 && <section><h3 className="eyebrow">Browse</h3><div className="chips">{catalog.collections.slice(0, 6).map(c => <button key={c.slug} className="chip" onClick={() => go(`/collections/${c.slug}`, '')}>{c.name}</button>)}</div></section>}
+                  {catalog.categories.length > 0 && <section><h3 className="eyebrow">Browse</h3><div className="chips">{catalog.categories.slice(0, 6).map(c => <button key={c.slug} className="chip" onClick={() => go(`/shop?category=${c.slug}`, '')}>{c.name}</button>)}</div></section>}
                 </>
               )}
               {term && busy && !prods.length && <p className="muted small">Searching…</p>}
@@ -90,7 +89,6 @@ export default function SearchOverlay() {
                 </button>
               ))}
               {cats.map(c => catRow('c' + c.slug, c.name, 'Category', `/shop?category=${c.slug}`))}
-              {cols.map(c => catRow('o' + c.slug, c.name, 'Category', `/collections/${c.slug}`))}
               {term && (
                 <button id="so-all" role="option" aria-selected={active('all')} className={`s-item cat ${active('all') ? 'on' : ''}`} onClick={() => go(`/search?q=${encodeURIComponent(term)}`)}>
                   <span className="s-text"><span className="serif">See all results for “{term}”</span></span><span aria-hidden="true">↵</span>

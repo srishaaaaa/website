@@ -52,6 +52,8 @@ export default function Catalog({ base = {}, title, eyebrow, intro, emptyNote })
       <div className="toolbar" role="region" aria-label="Sort and view">
         <p className="muted small" aria-live="polite">{loading && !items.length ? 'Loading…' : `${total} ${total === 1 ? 'piece' : 'pieces'}`}</p>
         <div className="toolbar-r">
+          {!base.q && fx.categories.length > 0 && <label className="sel cat-sel"><span className="sr">Category</span>
+            <select value={f.category[0] || ''} onChange={e => set({ category: e.target.value ? [e.target.value] : [] })} aria-label="Category"><option value="">All categories</option>{fx.categories.map(c => <option key={c.slug} value={c.slug}>{c.name}</option>)}</select></label>}
           <label className="sel"><span className="sr">Sort by</span>
             <select value={f.sort} onChange={e => set({ sort: e.target.value })} aria-label="Sort by">{SORTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
           <div className="views" role="group" aria-label="Grid density">

@@ -2940,3 +2940,51 @@ html body div.dpos main.dpos-main table.dpos-ord .dpos-rowact > .dpos-pill:first
   html body .dpos-modal > form.pe2.pe2 > .pe2-foot { position: sticky; bottom: 0; z-index: 3; background: #fff !important; border-top: 1px solid #e6e1da !important }
 }
 @media (max-width: 760px) { html body div.dpos-modal.dpos-modal:has(> form.pe2) { margin: 0 !important; height: 100dvh !important; max-height: 100dvh !important; z-index: 1000 } }
+.mse-head { display: none }
+.mse-no { display: contents }
+@media (max-width: 760px) {
+  /* measurements as a table: one line per bill, columns under headings, swipe sideways */
+  html body div.dpos main.dpos-main .mse-list { display: block !important; width: 100%; overflow-x: auto; background: #fff; border: 1px solid #e6e1da; border-radius: 14px; box-sizing: border-box }
+  html body div.dpos main.dpos-main .mse-list > .mse-head, html body div.dpos main.dpos-main .mse-list .mse-row > .mse-rh { display: grid !important; grid-template-columns: 104px 168px 104px 96px 56px 108px 156px !important; grid-template-rows: auto; column-gap: 10px; row-gap: 0; align-items: center; width: max-content; padding: 0 12px }
+  html body div.dpos main.dpos-main .mse-head > span { padding: 10px 0; font-size: 9.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap }
+  html body div.dpos main.dpos-main .mse-list > .mse-head { border-bottom: 1px solid #ece6ee }
+  html body div.dpos main.dpos-main .mse-list .mse-row { display: block; width: max-content; min-width: 100%; margin: 0 !important; padding: 0 !important; border: 0 !important; border-bottom: 1px solid #f3eff4 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important }
+  html body div.dpos main.dpos-main .mse-list .mse-rh > .mse-who, html body div.dpos main.dpos-main .mse-list .mse-who > .mse-l1, html body div.dpos main.dpos-main .mse-list .mse-who > .mse-l2 { display: contents !important }
+  html body div.dpos main.dpos-main .mse-list .mse-rh > * , html body div.dpos main.dpos-main .mse-list .mse-who > span > * { grid-row: 1 !important; margin: 0 !important; white-space: nowrap; min-width: 0 }
+  html body div.dpos main.dpos-main .mse-list .mse-l1 > b { grid-column: 1; overflow: hidden; text-overflow: ellipsis; font-size: 12px !important; text-align: left }
+  html body div.dpos main.dpos-main .mse-list .mse-no { grid-column: 2; display: flex !important; align-items: center; gap: 4px }
+  html body div.dpos main.dpos-main .mse-list .mse-no em { white-space: nowrap; font-size: 9px !important; padding: 3px 6px !important }
+  html body div.dpos main.dpos-main .mse-list .mse-ph { grid-column: 3; font-size: 11.5px !important; text-align: left }
+  html body div.dpos main.dpos-main .mse-list .mse-dt { grid-column: 4; font-size: 11.5px !important; text-align: left }
+  html body div.dpos main.dpos-main .mse-list .mse-ct { grid-column: 5; font-size: 11.5px !important; text-align: left }
+  html body div.dpos main.dpos-main .mse-list .mse-rh > .mse-st { grid-column: 6 !important; width: 100% !important; height: 30px !important; font-size: 10px !important; justify-self: stretch; padding: 0 6px !important }
+  html body div.dpos main.dpos-main .mse-list .mse-rh > .mse-ib { width: 36px !important; height: 32px !important; grid-column: 7 !important; justify-self: start }
+  html body div.dpos main.dpos-main .mse-list .mse-rh > .mse-ib.eye { transform: none; margin-left: 0 !important }
+  html body div.dpos main.dpos-main .mse-list .mse-rh > .mse-ib.print { margin-left: 40px !important }
+  html body div.dpos main.dpos-main .mse-list .mse-rh > .mse-ib.del { margin-left: 80px !important }
+  html body div.dpos main.dpos-main .mse-list .mse-rh > .mse-ib.chev { margin-left: 120px !important }
+  html body div.dpos main.dpos-main .mse-list .mse-row > .mse-rh { height: 52px }
+  /* details opened under a row stay within the screen */
+  html body div.dpos main.dpos-main .mse-list .mse-body { position: sticky; left: 0; width: calc(100vw - 28px); box-sizing: border-box }
+}
+@media (max-width: 760px) {
+  /* pop-up shade covers the whole screen, right to the bottom */
+  html body .dpos-modal.dpos-modal.dpos-modal { margin: 0 !important; top: 0 !important; bottom: 0 !important; height: 100dvh !important; max-height: 100dvh !important; box-sizing: border-box }
+
+  /* inventory stock chips: four boxes in one row, all visible */
+  html body div.dpos main.dpos-main .dpos-bar-tools.inv-filters { align-items: stretch !important }
+  html body div.dpos main.dpos-main .inv-filters .inv-chips { display: grid !important; grid-template-columns: .55fr 1.45fr 1fr 1.1fr; gap: 5px; width: 100% !important; overflow: visible !important; margin: 0 !important; padding: 0 !important }
+  html body div.dpos main.dpos-main .inv-filters .inv-chips > button { width: 100% !important; min-width: 0 !important; height: 34px !important; min-height: 0 !important; margin: 0 !important; padding: 0 2px !important; white-space: nowrap; font-size: 10px !important; display: flex; align-items: center; justify-content: center; border-radius: 9px !important }
+  html body div.dpos main.dpos-main .inv-filters > :is(select, label, input) { width: 100% !important; max-width: none !important }
+}
+@media (max-width: 760px) {
+  /* coupon rows and the footer: small lettering */
+  html body div.dpos main.dpos-main .cp2-list > li { padding: 10px !important }
+  html body div.dpos main.dpos-main .cp2-list .cp2-c { font-size: 12.5px !important }
+  html body div.dpos main.dpos-main .cp2-list .cp2-st { font-size: 8.5px !important; padding: 2px 7px !important }
+  html body div.dpos main.dpos-main .cp2-list p.cp2-d { font-size: 11px !important; margin: 2px 0 !important }
+  html body div.dpos main.dpos-main .cp2-list p.cp2-meta { font-size: 10px !important; margin: 0 0 8px !important }
+  html body div.dpos main.dpos-main .cp2-act { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) 30px 30px !important }
+  html body div.dpos main.dpos-main .cp2-act > button { height: 30px !important; font-size: 9.5px !important; border-radius: 8px !important }
+  html body div.dpos main.dpos-main footer.dpos-foot, html body div.dpos main.dpos-main footer.dpos-foot * { font-size: 9px !important; line-height: 1.8 }
+}
