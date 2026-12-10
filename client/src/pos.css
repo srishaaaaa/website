@@ -2496,3 +2496,28 @@ html body div.dpos .bp-unit button { height: 100% !important; align-self: stretc
   html body div.dpos main.dpos-main .dpos-tw td > div:not(.dpos-rowact):not(.advt-st), html body div.dpos main.dpos-main .dpos-tw td > small, html body div.dpos main.dpos-main .dpos-tw td > span.ret-badge { display: inline-block !important; margin: 0 0 0 8px !important; white-space: nowrap }
   html body div.dpos main.dpos-main .dpos-tw td .advt-st, html body div.dpos main.dpos-main .dpos-tw td .dpos-rowact { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center; justify-content: flex-start; gap: 6px; margin: 0 !important }
 }
+
+/* Phones: page actions share one even row under the title; Export and the sort box are the same size as the buttons. */
+@media (max-width: 760px) {
+  html body div.dpos main.dpos-main .dpos-titlebar { display: flex !important; flex-direction: column; align-items: stretch !important; gap: 12px }
+  html body div.dpos main.dpos-main .dpos-titlebar > .dpos-head-r:not(:empty) { display: grid !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; width: 100% }
+  html body div.dpos main.dpos-main .dpos-titlebar > .dpos-head-r > * { width: 100% !important; min-width: 0 }
+  html body div.dpos main.dpos-main .dpos-titlebar > .dpos-head-r > button, html body div.dpos main.dpos-main .dpos-titlebar > .dpos-head-r > a, html body div.dpos main.dpos-main .dpos-bar-tools .dpos-export, html body div.dpos main.dpos-main .dpos-titlebar > .dpos-head-r > .dpos-export {
+    height: 42px !important; min-height: 42px; width: 100% !important; margin: 0 !important; padding: 0 10px !important; border-radius: 12px !important; display: flex !important; align-items: center; justify-content: center; gap: 6px; white-space: nowrap }
+  html body div.dpos main.dpos-main .xp-sort, html body div.dpos main.dpos-main select[aria-label^="Sort"] { width: 100% !important; max-width: 100% !important; height: 42px }
+}
+@media (max-width: 760px) {
+  /* actions can come from two places on a page: pour them all into one row under the title */
+  html body div.dpos main.dpos-main .dpos-titlebar { flex-direction: row !important; flex-wrap: wrap !important; gap: 8px !important }
+  html body div.dpos main.dpos-main .dpos-titlebar > div:first-child { flex: 0 0 100% }
+  html body div.dpos main.dpos-main .dpos-titlebar > .dpos-head-r:not(:empty) { display: contents !important }
+  html body div.dpos main.dpos-main .dpos-titlebar > .dpos-head-r > * { flex: 1 1 0 !important; width: auto !important }
+  html body div.dpos main.dpos-main .dpos-titlebar > .dpos-head-r > .bp-src { flex: 1 1 100% !important }
+  html body div.dpos main.dpos-main .xp-tools select, html body div.dpos main.dpos-main .xp-tools label:has(> select), html body div.dpos main.dpos-main .xp-tools div:has(> select) { width: 100% !important; max-width: 100% !important }
+}
+@media (max-width: 760px) {
+  html body div.dpos main.dpos-main .dpos-titlebar .dpos-head-r > .advh { display: contents !important }
+  html body div.dpos main.dpos-main .dpos-titlebar .dpos-head-r > .advh > * { flex: 1 1 0 !important; width: auto !important; min-width: 0; height: 42px !important; margin: 0 !important; display: flex !important; align-items: center; justify-content: center; gap: 6px; border-radius: 12px !important; white-space: nowrap }
+  html body div.dpos main.dpos-main .xp-filters > *, html body div.dpos main.dpos-main .xp-filters select { width: 100% !important; max-width: 100% !important; box-sizing: border-box }
+}
+@media (max-width: 760px) { html body div.dpos main.dpos-main .dpos-titlebar .dpos-head-r button, html body div.dpos main.dpos-main .dpos-titlebar .dpos-head-r a { min-width: 0 !important; max-width: 100%; white-space: normal !important; text-align: center; line-height: 1.2; padding: 0 8px !important } }
