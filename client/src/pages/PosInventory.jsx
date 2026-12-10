@@ -405,7 +405,8 @@ function ProductEditor({ product: start, categories, onClose, onDone, onPhotos }
         <section className="pe2-media in">
               <div className="pe2-gh"><h3>Photos</h3>{!editing && <button type="button" className="pe2-up" onClick={() => fileIn.current.click()}>Upload</button>}</div>
               {editing ? <ProductPhotos product={product} onChanged={() => { reload() }} /> : (
-                <div className="pe2-ph">{files.map((x, i) => <span key={i} className="pe2-th"><img src={x.url} alt="" /><button type="button" aria-label="Remove photo" onClick={() => setFiles(fs => fs.filter((_, n) => n !== i))}>✕</button></span>)}
+                <div className="pe2-ph">{files.map((x, i) => <span key={x.url} className="pe2-th"><img src={x.url} alt={`Photo ${i + 1}`} /><button type="button" aria-label="Remove photo" onClick={() => setFiles(fs => fs.filter((_, n) => n !== i))}>✕</button>
+                  {i === 0 ? <b className="pe2-cover">1 · Main</b> : <button type="button" className="pe2-first" title="Show this photo first" onClick={() => setFiles(fs => [fs[i], ...fs.filter((_, n) => n !== i)])}>{i + 1} · Make main</button>}</span>)}
                   <button type="button" className="pe2-plus" aria-label="Add photos" onClick={() => fileIn.current.click()}>+</button>
                   <input ref={fileIn} type="file" hidden multiple accept="image/*" onChange={e => { pickFiles(e.target.files); e.target.value = '' }} /></div>)}
           </section>

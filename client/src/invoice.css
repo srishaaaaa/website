@@ -223,3 +223,12 @@ html:has(.inv-page), html:has(.inv-page) body { background: #f6f6f7 }
 /* The invoice title block stays at the top right (the inventory page also uses .inv-head and lets it wrap). */
 .inv-doc .inv-head { flex-wrap: nowrap } .inv-doc .inv-brand { flex: 1 1 0; min-width: 0 } .inv-doc .inv-meta { flex: 0 0 auto; margin-left: auto }
 @media (max-width: 720px) { .inv-doc .inv-head { flex-wrap: wrap } .inv-doc .inv-brand { flex: 1 1 100% } }
+
+/* Item table: one-line headings, number columns only as wide as they need, the description takes the rest. */
+.inv-doc .inv-items th { white-space: nowrap; letter-spacing: .06em; vertical-align: bottom }
+.inv-doc .inv-items td { vertical-align: middle }
+.inv-doc .inv-items th:not(:nth-child(2)), .inv-doc .inv-items td:not(:nth-child(2)) { width: 1%; white-space: nowrap; padding-left: 10px; padding-right: 10px }
+.inv-doc .inv-items th:first-child, .inv-doc .inv-items td:first-child { padding-left: 6px }
+.inv-doc .inv-items th:last-child, .inv-doc .inv-items td:last-child { padding-right: 6px }
+.inv-doc .inv-items th:nth-child(2), .inv-doc .inv-items td:nth-child(2) { width: auto }
+.inv-doc .inv-msr { display: block; margin-top: 3px }

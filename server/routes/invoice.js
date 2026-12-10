@@ -8,7 +8,7 @@ import { getReturn } from '../lib/returns.js';
 // The shareable invoice link (WhatsApp / copy link). Anyone holding the unguessable token can read that one invoice, nothing else:
 // no internal ids, no cashier, no date of birth, no payment reference. Never cached. The same link also opens a return invoice (credit note).
 const publicSale = s => ({ invoiceNo: s.invoiceNo, status: s.status, channel: s.channel, source: s.source, billDate: s.billDate, createdAt: s.createdAt, customerName: s.customerName, customerPhone: s.customerPhone,
-  customerAddress: s.customerAddress, isGst: s.isGst, gstRate: s.gstRate, subtotal: s.subtotal, discount: s.discount, discountType: s.discountType, discountValue: s.discountValue,
+  customerAddress: s.customerAddress, isGst: s.isGst, gstRate: s.gstRate, taxInclusive: s.taxInclusive, subtotal: s.subtotal, discount: s.discount, discountType: s.discountType, discountValue: s.discountValue,
   couponCode: s.couponCode, tax: s.tax, deliveryFee: s.deliveryFee, total: s.total, paymentMode: s.paymentMode, payCash: s.payCash, payUpi: s.payUpi, payCard: s.payCard,
   cashTendered: s.cashTendered, change: s.change, notes: s.notes, items: s.items.map(({ id, ...i }) => i),
   returns: s.returns ?? [], ...(s.advance ? { advance: s.advance } : {}) });

@@ -73,7 +73,7 @@ export function A4Doc({ sale, shop }) {
         <tbody>{sale.items.map((i, n) => (
           <tr key={n}><td className="n">{n + 1}</td>
             <td><b>{i.name}</b>{i.variant?.size ? <span className="inv-var"> ({i.variant.size}{i.variant.color && i.variant.color !== 'Default' ? `, ${i.variant.color}` : ''})</span> : null}{i.variant?.measure && <span className="inv-msr">{measureSummary(i.variant.measure)}</span>}</td>
-            {shop.hsn && <td className="c mono">{shop.hsn}</td>}{gst && <td className="c mono">{rateOf(i)}%</td>}{gst && <td className="r mono muted">{num2(Math.round(i.unitPrice * (100 + rateOf(i)) / 100))}</td>}<td className="c mono">{i.quantity}{i.returnedQty > 0 && <small className="inv-ret">returned {i.returnedQty}</small>}</td><td className="r mono muted">{num2(i.unitPrice)}</td><td className="r mono"><b>{num2(i.lineTotal)}</b></td></tr>))}</tbody>
+            {shop.hsn && <td className="c mono">{shop.hsn}</td>}{gst && <td className="c mono">{rateOf(i)}%</td>}{gst && <td className="r mono muted">{num2(Math.round(sale.taxInclusive ? ((i.lineTotal || 0) + (i.tax || 0)) / i.quantity : i.unitPrice * (100 + rateOf(i)) / 100))}</td>}<td className="c mono">{i.quantity}{i.returnedQty > 0 && <small className="inv-ret">returned {i.returnedQty}</small>}</td><td className="r mono muted">{num2(i.unitPrice)}</td><td className="r mono"><b>{num2(i.lineTotal)}</b></td></tr>))}</tbody>
       </table>
       {gst && gstTable.length > 0 && (
         <table className="inv-gst">

@@ -420,3 +420,9 @@
   html body .home .story3-card a { color: #2a0630 !important; border-color: #2a0630 !important }
   .home .cu-card :is(h3, p, span, small, b, .serif, .muted) { color: #fff !important }
 }
+
+/* Product photos are shown whole (never cropped or hover-zoomed): on the product page, quick view and the full-screen viewer.
+   Tapping the photo still opens it full screen. */
+html body .gallery .stage img, html body .pdp .stage img, html body .quick .quick-media img { object-fit: contain !important; object-position: center !important }
+html body .gallery .stage .pan { transform: none !important }
+html body .gallery .stage, html body .quick .quick-media { background: #f1e9dd !important }
