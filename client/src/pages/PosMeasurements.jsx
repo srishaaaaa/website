@@ -14,7 +14,6 @@ import { loadShop } from '../lib/waMessage';
 const STATUS = { pending: ['Pending', 'amber'], completed: ['Completed', 'green'], cancelled: ['Cancelled', 'red'] };
 const fmtDate = d => d ? new Date(String(d).length === 10 ? d + 'T00:00:00' : d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '-';
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const rupee = p => '₹' + (Number(p || 0) / 100).toLocaleString('en-IN');
 const PAPERS = [['a4', 'A4'], ['a5', 'A5'], ['80', '80 mm'], ['58', '58 mm']];
 const readPaper = () => { try { return localStorage.getItem('dhanya.measurePaper') || 'a4' } catch { return 'a4' } };
 
@@ -40,7 +39,7 @@ function sheetHtml(list, paper, shop) {
         <div class="dash"></div><div class="c title">MEASUREMENT SHEET</div>
         ${kv(r.kind === 'advance' ? 'Advance' : 'Bill', '#' + r.invoiceNo)}${kv('Date', fmtDate(r.billDate))}${kv('Customer', r.customerName || 'Guest')}${r.customerPhone ? kv('Phone', r.customerPhone) : ''}
         <div class="dash"></div><div class="item">${esc(it.name || `Item ${idx + 1}`)}${r.items.length > 1 ? ` (${idx + 1}/${r.items.length})` : ''}</div>
-        ${kv('Qty x Price', `${it.quantity || 1} x ${rupee(it.unitPrice)}`)}${m.dueDate ? kv('Due', fmtDate(m.dueDate)) : ''}
+        ${kv('Qty', it.quantity || 1)}${m.dueDate ? kv('Due', fmtDate(m.dueDate)) : ''}
         ${[['Front Neck', m.frontNeck], ['Back Neck', m.backNeck], ['Sleeve', m.sleeveType], ['Sleeve Len', m.sleeveLength]].map(([l, v]) => v ? kv(l, v) : '').join('')}
         <div class="dash"></div><div class="c title">MEASUREMENTS (cm)</div>
         ${filled.length ? filled.map(([k, l]) => kv(l, m.cm[k])).join('') : '<div class="c sm">None recorded</div>'}
@@ -69,7 +68,7 @@ function sheetHtml(list, paper, shop) {
         <div class="billed"><div><div class="lbl">${r.kind === 'advance' ? 'Advance order for' : 'Billed To'}</div><div class="cust">${esc(r.customerName || 'Guest')}</div>
           <div class="sub">${r.customerPhone ? esc(r.customerPhone) : ''}${r.customerAddress ? ` &nbsp;·&nbsp; ${esc(r.customerAddress)}` : ''}</div></div></div></header>
       <div class="item"><div class="row"><div class="name">${esc(it.name || `Item ${idx + 1}`)}<span class="cnt">${r.items.length > 1 ? ` (item ${idx + 1} of ${r.items.length})` : ''}</span></div>
-        <div class="price">${it.quantity > 1 ? `${esc(it.quantity)} × ` : ''}${rupee(it.unitPrice)}${m.dueDate ? `<br><span class="due">Due: ${esc(fmtDate(m.dueDate))}</span>` : ''}</div></div>
+        <div class="price">Qty: ${esc(it.quantity || 1)}${m.dueDate ? `<br><span class="due">Due: ${esc(fmtDate(m.dueDate))}</span>` : ''}</div></div>
         <div class="info">${[['Front Neck', m.frontNeck], ['Back Neck', m.backNeck], ['Sleeve Type', m.sleeveType], ['Sleeve Length', m.sleeveLength]].map(([l, v]) => `<div class="cell"><span>${l}</span><b>${esc(v || '-')}</b></div>`).join('')}</div></div>
       <div class="h">Measurements</div>
       ${filled.length ? `<div class="grid" style="grid-template-columns:repeat(${filled.length > 9 ? 4 : 3},1fr)">${filled.map(([k, l]) => `<div class="m"><span>${esc(l)}</span><b>${esc(m.cm[k])}<i> cm</i></b></div>`).join('')}</div>` : '<div class="none">No measurements recorded</div>'}
