@@ -471,3 +471,12 @@ html body .gallery .stage, html body .quick .quick-media { background: #f1e9dd !
   html body .site-footer .news-row input { width: 100%; box-sizing: border-box; height: 46px; padding: 0 18px; border: 1px solid rgba(245, 240, 232, .3) !important; border-radius: 999px; background: rgba(255, 255, 255, .05) }
   html body .site-footer .news-row .btn { width: 100%; height: 44px; margin: 0 }
 }
+
+/* Phone home banner in plum and gold, like the desktop one (the rest of the phone shop stays cream). */
+@media (max-width: 699px) {
+  html body .home section.bh { background: #2a0630 !important }
+  html body .home section.bh .bh-model::after { background: linear-gradient(90deg, #2a0630 0%, rgba(42, 6, 48, .78) 24%, rgba(42, 6, 48, 0) 60%), linear-gradient(180deg, rgba(42, 6, 48, 0) 68%, #2a0630 100%) !important }
+  html body .home section.bh .bh-headline .et, html body .home section.bh .bh-headline .et * { color: #f3dcae !important; -webkit-text-fill-color: #f3dcae !important; text-shadow: 0 2px 14px rgba(20, 2, 24, .55) }
+  html body .home section.bh .bh-desc { color: #f1e4ee !important; text-shadow: 0 1px 8px rgba(20, 2, 24, .8) }
+  html body .home section.bh .bh-cta > .bh-link { color: #f3dcae !important; border-color: #c6a052 !important }
+}

@@ -2447,3 +2447,90 @@ html body div.dpos-modal .ei-row .ei-t { display: flex; align-items: center; jus
 html body div.dpos-modal .ei-row button.ei-del { flex: none; display: grid !important; place-items: center; width: 28px !important; min-width: 28px !important; height: 28px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border-radius: 8px; font-size: 12px; line-height: 1; letter-spacing: 0 }
 html body div.dpos .bp-unit { height: auto; padding: 0 }
 html body div.dpos .bp-unit button { height: 100% !important; align-self: stretch; border-radius: 0 !important }
+
+/* ===== Admin on phones: one tidy column, nothing cut off ===== */
+@media (max-width: 760px) {
+  /* "View Store" and the account initial sit in the top bar, not on a row of their own */
+  html body div.dpos .dpos-main { position: relative }
+  html body div.dpos .dpos-top-r { position: absolute; top: 12px; right: 12px; margin: 0; height: 40px; display: flex; align-items: center; gap: 10px }
+  html body div.dpos .dpos-titlebar .dpos-head-r:not(:empty) { width: 100%; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; margin: 0 }
+  html body div.dpos .dpos-titlebar .dpos-head-r:empty { display: none }
+  html body div.dpos .dpos-titlebar .dpos-head-r > * { flex: 1 1 auto; justify-content: center; margin: 0 }
+
+  /* period filter: one swipeable row of choices, then From and To side by side */
+  html body div.dpos .dpos-pf { display: flex; flex-direction: column; align-items: stretch; gap: 8px; width: 100%; min-width: 0 }
+  html body div.dpos .dpos-pg:not(.dates) { display: flex !important; flex-wrap: nowrap !important; align-items: center; gap: 4px; width: 100%; height: auto !important; padding: 4px !important; box-sizing: border-box; overflow-x: auto; scrollbar-width: none; border-radius: 14px }
+  html body div.dpos .dpos-pg:not(.dates) .lab { display: none }
+  html body div.dpos .dpos-pg:not(.dates) button { flex: 1 0 auto; height: 34px; padding: 0 12px !important; white-space: nowrap; margin: 0 }
+  html body div.dpos .dpos-pg.dates { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; width: 100%; height: auto !important; padding: 0 !important; border: 0; background: none; box-shadow: none }
+  html body div.dpos .dpos-pg.dates label { display: flex; flex-direction: column; align-items: stretch; gap: 4px; min-width: 0; margin: 0 }
+  html body div.dpos .dpos-pg.dates .lab { position: static; font-size: 10px; line-height: 1 }
+  html body div.dpos .dpos-pg.dates input { width: 100% !important; min-width: 0; height: 40px; box-sizing: border-box; padding: 0 10px !important; border: 1px solid #e3dde6; border-radius: 10px; background: #fff }
+  html body div.dpos .dpos-bar-tools { display: flex; flex-direction: column; align-items: stretch; gap: 8px }
+  html body div.dpos .dpos-bar-tools .dpos-export { width: 100%; justify-content: center; height: 40px }
+
+  /* summary boxes: a three-box row gives the first box the full width so amounts never break */
+  html body div.dpos .advk:has(> :nth-child(3):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important }
+  html body div.dpos .advk:has(> :nth-child(3):last-child) > :first-child { grid-column: 1 / -1 }
+  html body div.dpos .advk-c b { white-space: nowrap }
+
+  /* billing: even buttons above the item list */
+  html body div.dpos .bp-items > .dpos-head > div { display: grid !important; grid-template-columns: 1fr 1fr; width: 100% }
+  html body div.dpos .bp-items > .dpos-head .bp-hb { width: 100%; justify-content: center; margin: 0; white-space: nowrap }
+  html body div.dpos .bp-items > .dpos-head .bp-hb.tint { grid-column: 1 / -1 }
+
+  /* tabs in two even columns */
+  html body div.dpos .dpos-tabs { display: grid !important; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; box-sizing: border-box; border-radius: 14px }
+  html body div.dpos .dpos-tabs > button { width: 100%; margin: 0; justify-content: center }
+
+  /* coupons stay inside their card */
+  html body div.dpos :has(> .cp2-list) { min-width: 0; overflow: hidden }
+  html body div.dpos .cp2-list { grid-template-columns: minmax(0, 1fr) }
+  html body div.dpos .cp2-list > li, html body div.dpos .cp2-search, html body div.dpos .cp2-search input, html body div.dpos .cp2-filt { min-width: 0; max-width: 100%; box-sizing: border-box }
+
+  html body div.dpos button.bd-add { background: #330533 !important; color: #fff !important; min-height: 42px; border-radius: 10px }
+
+  /* enquiry cards wrap instead of running off the screen */
+  html body div.dpos .eq2 { min-width: 0 }
+  html body div.dpos .eq2-head { flex-wrap: wrap; row-gap: 6px }
+  html body div.dpos .eq2-who { flex: 1 1 140px; min-width: 0 }
+  html body div.dpos .eq2-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; overflow-wrap: anywhere }
+
+  /* a table too wide for the phone becomes one card per row, each value under its heading */
+  html body div.dpos table.mc, html body div.dpos table.mc tbody { display: block; width: 100% !important; min-width: 0 !important }
+  html body div.dpos table.mc thead { display: none }
+  html body div.dpos table.mc tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 12px; padding: 14px; border-bottom: 1px solid #ece8e1 }
+  html body div.dpos table.mc td { display: block; width: auto !important; min-width: 0; padding: 0 !important; border: 0; text-align: left !important; white-space: normal !important; overflow-wrap: anywhere }
+  html body div.dpos table.mc td[data-l]:not([data-l=""])::before { content: attr(data-l); display: block; margin-bottom: 2px; font-size: 9.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8a8290 }
+  html body div.dpos table.mc td:last-child { grid-column: 1 / -1 }
+  html body div.dpos table.mc td .advt-st { justify-content: space-between; flex-direction: row; flex-wrap: wrap; gap: 8px }
+  html body div.dpos table.mc td .dpos-rowact { justify-content: flex-start; flex-wrap: wrap }
+}
+/* (phones) these outrank the older tablet rules for the same boxes */
+@media (max-width: 760px) {
+  html body div.dpos main.dpos-main .dpos-pf, html body div.dpos main.dpos-main .mse-top > * { width: 100% !important; max-width: 100% !important; min-width: 0 !important }
+  html body div.dpos main.dpos-main div.dpos-pg:not(.dates) { display: flex !important; flex-wrap: nowrap !important; width: 100% !important; max-width: 100% !important; overflow-x: auto !important; height: auto !important; padding: 4px !important }
+  html body div.dpos main.dpos-main div.dpos-pg:not(.dates) > button { flex: 1 0 auto !important; width: auto !important; height: 34px !important }
+  html body div.dpos main.dpos-main div.dpos-pg.dates { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; width: 100% !important; max-width: 100% !important; height: auto !important; padding: 0 !important; gap: 8px !important }
+  html body div.dpos main.dpos-main div.dpos-pg.dates > label { display: flex !important; flex-direction: column; align-items: stretch !important; gap: 4px !important }
+  html body div.dpos main.dpos-main div.dpos-pg.dates input { width: 100% !important; height: 40px !important; border: 1px solid #e3dde6 !important; background: #fff !important; padding: 0 10px !important }
+
+  html body div.dpos .dpos-bar-tools > * { flex: none !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box; margin-left: 0 !important; margin-right: 0 !important }
+
+  html body div.dpos main.dpos-main .dpos-tabs { display: grid !important; grid-template-columns: 1fr 1fr !important; height: auto !important; border-radius: 14px !important }
+  html body div.dpos main.dpos-main .bp-items > .dpos-head > div button.bp-hb { width: 100% !important; justify-content: center !important; height: 40px }
+
+  html body div.dpos ul:has(> li.eq2) { grid-template-columns: minmax(0, 1fr) !important }
+  html body div.dpos li.eq2 { display: flex !important; flex-direction: column !important; align-items: stretch !important; width: 100%; min-width: 0; box-sizing: border-box }
+  html body div.dpos li.eq2 > * { min-width: 0; width: auto; max-width: 100% }
+}
+@media (max-width: 760px) {
+  html body div.dpos label.inv-search { flex: none !important; width: 100% !important; height: 44px !important; min-height: 0 !important }
+  html body div.dpos label.inv-search input { height: 42px !important; min-height: 0 !important }
+}
+@media (max-width: 760px) {
+  html body div.dpos main.dpos-main .dpos-bar-tools.inv-filters > label.inv-search { flex: 0 0 44px !important; height: 44px !important }
+  html body div.dpos main.dpos-main .mse { grid-template-columns: minmax(0, 1fr) !important }
+  html body div.dpos main.dpos-main ul.adm-enq > li.eq2.eq2 { display: flex !important; flex-direction: column !important; align-items: stretch !important; width: 100% !important }
+}
+@media (max-width: 760px) { html body div.dpos main.dpos-main li.eq2 dl.eq2-facts { display: flex !important; flex-wrap: wrap !important; gap: 4px 12px; width: 100% } html body div.dpos main.dpos-main li.eq2 dl.eq2-facts > * { min-width: 0; max-width: 100%; overflow-wrap: anywhere } }
