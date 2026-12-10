@@ -513,7 +513,7 @@ export function AdvanceOrders({ manager, tick, onBilled, initialCode }) {
       <Err>{err}</Err>
       <section className="advt">
         {!rows ? <Empty>Loading…</Empty> : !shown.length ? <Empty>No advance orders here. Add items in Billing and press “Save as advance order”.</Empty> : (
-          <div className="dpos-tw"><table><thead><tr><th>Deposit ID</th><th>Date &amp; Time</th><th>Customer Name</th><th>Mobile Number</th><th>Total Due</th><th>Delivery</th><th className="r">Status</th></tr></thead>
+          <div className="dpos-tw"><table><thead><tr><th>Deposit ID</th><th>Date &amp; Time</th><th>Customer Name</th><th>Mobile Number</th><th>Total Due</th><th>Delivery</th><th>Status</th><th>Actions</th></tr></thead>
             <tbody>{shown.map(r => { const open = ['pending', 'ready'].includes(r.status); const late = r.deliveryDate && r.deliveryDate < today && open; const [lab] = ADV_STATUS[r.status]; const t = when(r.createdAt); return (
               <tr key={r.code}>
                 <td className="advt-id">{r.code}</td>
@@ -522,17 +522,17 @@ export function AdvanceOrders({ manager, tick, onBilled, initialCode }) {
                 <td className="advt-ph">{r.customerPhone || '—'}</td>
                 <td className="advt-due"><b>{money(r.total)}</b><small className="ok">Paid {money(r.status === 'completed' ? r.total : r.deposit)}</small>{r.status === 'cancelled' ? <small className="bad">Hand back {money(r.deposit)}</small> : r.status !== 'completed' && <small className="bad">Balance {money(r.balance)}</small>}</td>
                 <td>{open ? <input type="date" className={`advt-date ${late ? 'late' : ''}`} value={r.deliveryDate || ''} aria-label={`Delivery date for ${r.code}`} onChange={e => setDue(r, e.target.value)} /> : <span className="muted">{r.deliveryDate ? longDate(r.deliveryDate) : '—'}</span>}</td>
-                <td className="r"><div className="advt-st">
+                <td>
                   {open ? <select className={`advt-pill ${r.status}`} value={r.status} aria-label={`Status of ${r.code}`} onChange={e => e.target.value === 'cancelled' ? cancelAdv(r) : e.target.value === 'completed' ? setSel(r.code) : setAdvStatus(r, e.target.value)}><option value="pending">Pending</option><option value="completed">Completed</option><option value="ready">Ready</option>{manager && <option value="cancelled">Cancel order</option>}</select>
-                    : <span className={`advt-pill ${r.status}`}>{lab}</span>}
-                  <div className="dpos-rowact">
+                    : <span className={`advt-pill ${r.status}`}>{lab}</span>}</td>
+                <td><div className="dpos-rowact advt-act">
                     {r.customerPhone && <button type="button" className="ra wa" title="Send on WhatsApp" aria-label={`Send ${r.code} on WhatsApp`} onClick={() => openWhatsApp(r.customerPhone, () => advanceMessageFor(r.code)).catch(e => setErr(e.message))}><WaIcon /></button>}
                     <button type="button" className="ra doc" title="Invoice preview" aria-label={`Preview ${r.code}`} onClick={() => r.invoiceNo ? api('/admin/pos/sales/' + encodeURIComponent(r.invoiceNo)).then(x => setInvPv({ invoiceNo: r.invoiceNo, shareToken: (x.sale || x).shareToken })).catch(e => setErr(e.message)) : setAdvInv({ code: r.code })}><DocIcon /></button>
                     <button type="button" className="ra print" title="Print" aria-label={`Print ${r.code}`} onClick={() => setAdvInv({ code: r.code, print: true })}><PrintIco /></button>
                     <button type="button" className="ra eye" title="Quick details" aria-label={`Details of ${r.code}`} onClick={() => setView(r.code)}><EyeIcon /></button>
                     {open && <button type="button" className="ra pay" title="Collect remaining payment" aria-label={`Collect payment for ${r.code}`} onClick={() => setSel(r.code)}><Ico size={18}><path d="M7 5h10M7 9h10M9 5c4 0 6 2 6 4s-2 4-6 4H7l7 6" /></Ico></button>}
                     {manager && open && <button type="button" className="ra del" title="Cancel order" aria-label={`Cancel ${r.code}`} onClick={() => cancelAdv(r)}><Ico size={17}><path d="M4 7h16M10 3h4M6 7l1 13h10l1-13M10 11v6M14 11v6" /></Ico></button>}
-                  </div></div></td></tr>) })}</tbody></table></div>)}
+                  </div></td></tr>) })}</tbody></table></div>)}
       </section>
       {view && <AdvanceQuick code={view} onClose={() => setView(null)} />}
       {invPv && <InvoicePreview row={invPv} onClose={() => setInvPv(null)} />}

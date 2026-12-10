@@ -3006,3 +3006,23 @@ div.dpos .eq-tbl .eq2-sample { margin-left: 8px }
 div.dpos .eq-tbl .eq2-st { width: 116px; height: 32px; margin: 0 }
 div.dpos .eq-tbl .dpos-rowact { display: flex; gap: 6px; flex-wrap: nowrap; justify-content: flex-start }
 div.dpos .eq-card { padding: 0 !important; overflow: hidden }
+/* Current order: discount switch, boxes and Apply are one height; labels share one style */
+html body div.dpos main.dpos-main .bp-disc-in { display: flex; align-items: stretch; gap: 8px }
+html body div.dpos main.dpos-main .bp-disc-in > .bp-unit { display: flex !important; align-items: stretch; gap: 2px; height: 42px !important; min-height: 0 !important; padding: 3px !important; margin: 0 !important; box-sizing: border-box }
+html body div.dpos main.dpos-main .bp-disc-in > .bp-unit > button { height: 100% !important; min-height: 0 !important; margin: 0 !important; width: 32px; display: flex; align-items: center; justify-content: center }
+html body div.dpos main.dpos-main .bp-disc-in > input, html body div.dpos main.dpos-main .bp-coupon input { height: 42px !important; min-height: 0 !important; margin: 0 !important; box-sizing: border-box }
+html body div.dpos main.dpos-main .bp-coupon > div { align-items: stretch !important }
+html body div.dpos main.dpos-main .bp-coupon button.dpos-btn { height: 42px !important; min-height: 0 !important; margin: 0 !important; align-self: stretch }
+html body div.dpos main.dpos-main .bp-sum :is(.bp-l, label.bp-note) { font-size: 10.5px !important; font-weight: 800 !important; letter-spacing: .08em !important; color: #6b6570; text-transform: uppercase }
+html body div.dpos main.dpos-main .bp-sum .bp-l { margin: 0 0 6px !important; line-height: 1.3 }
+html body div.dpos main.dpos-main .bp-sum label.bp-note > input { margin-top: 6px }
+@media (max-width: 760px) {
+  html body div.dpos main.dpos-main .bp-disc-in > :is(.bp-unit, input), html body div.dpos main.dpos-main .bp-coupon :is(input, button.dpos-btn) { height: 36px !important }
+  html body div.dpos main.dpos-main .bp-sum :is(.bp-l, label.bp-note) { font-size: 9.5px !important }
+}
+/* Advance orders: Status and Actions are separate columns; each icon keeps its own slot so rows line up */
+html body div.dpos main.dpos-main .advt select.advt-pill, html body div.dpos main.dpos-main .advt span.advt-pill { width: 118px !important; min-width: 118px !important; height: 32px !important; justify-content: center; text-align: center; text-align-last: center; box-sizing: border-box; margin: 0 !important }
+html body div.dpos main.dpos-main .advt td .dpos-rowact.advt-act { display: grid !important; grid-template-columns: repeat(6, 30px); gap: 6px !important; justify-content: start !important; margin: 0 !important }
+html body div.dpos main.dpos-main .advt .advt-act > .ra { grid-row: 1 }
+html body div.dpos main.dpos-main .advt .advt-act > .wa { grid-column: 1 } html body div.dpos main.dpos-main .advt .advt-act > .doc { grid-column: 2 } html body div.dpos main.dpos-main .advt .advt-act > .print { grid-column: 3 }
+html body div.dpos main.dpos-main .advt .advt-act > .eye { grid-column: 4 } html body div.dpos main.dpos-main .advt .advt-act > .pay { grid-column: 5 } html body div.dpos main.dpos-main .advt .advt-act > .del { grid-column: 6 }
