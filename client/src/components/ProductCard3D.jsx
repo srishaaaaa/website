@@ -80,7 +80,7 @@ export default function ProductCard({ p, tall = false, className = '', index = n
         <div>
           <h3 className="serif">{p.name}</h3>
           <p className="muted">{p.category}</p>
-          {p.sizes?.length > 0 && <p className="pcard-sizes" aria-label={`Available sizes: ${p.sizes.join(', ')}`}>{[...p.sizes].sort((a, b) => ['XS','S','M','L','XL','XXL'].indexOf(a) - ['XS','S','M','L','XL','XXL'].indexOf(b)).join(' · ')}</p>}
+          {p.sizes?.length > 0 && <p className="pcard-sizes" aria-label={`Available sizes: ${[...new Set(p.sizes)].join(', ')}`}>{[...new Set(p.sizes)].join(' · ')}</p>}
           {!out && p.stock <= 3 && <p className="pcard-low">Only {p.stock} left</p>}
         </div>
         <div className="pcard-price">

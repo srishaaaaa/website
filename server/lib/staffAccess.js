@@ -9,12 +9,12 @@ export const PAGES = [
   ['/admin/billing/inventory', 'Inventory'], ['/admin/billing/customers', 'Customers'], ['/admin/billing/coupons', 'Coupons'], ['/admin/billing/birthdays', 'Date of Birth'], ['/admin/billing/expenses', 'Expenses'],
   ['/admin/stitching/designs', 'Stitching Designs'],
   ['/admin/reviews', 'Reviews'], ['/admin/categories', 'Categories'], ['/admin/trending', 'Trending'], ['/admin/reels', 'Reels & Gallery'],
-  ['/admin/enquiries', 'Enquiries'], ['/admin/users', 'Users'], ['/admin/delivery', 'Delivery'], ['/admin/sample', 'Sample data'], ['/admin/billing/settings', 'Settings'],
+  ['/admin/enquiries', 'Enquiries'], ['/admin/subscribers', 'Subscribers'], ['/admin/users', 'Users'], ['/admin/delivery', 'Delivery'], ['/admin/sample', 'Sample data'], ['/admin/billing/settings', 'Settings'],
 ];
 const ALL = PAGES.map(p => p[0]);
 // What each role's server permissions can serve.
 // Pages whose server routes follow this list (so a ticked page always works for that role).
-const STAFFABLE = ['/admin/orders', '/admin/reviews', '/admin/categories', '/admin/trending', '/admin/reels', '/admin/enquiries', '/admin/delivery', '/admin/stitching/designs', '/admin/billing', '/admin/billing/analytics', '/admin/billing/advance', '/admin/billing/orders', '/admin/billing/inventory', '/admin/billing/customers', '/admin/billing/coupons',
+const STAFFABLE = ['/admin/orders', '/admin/reviews', '/admin/categories', '/admin/trending', '/admin/reels', '/admin/enquiries', '/admin/subscribers', '/admin/delivery', '/admin/stitching/designs', '/admin/billing', '/admin/billing/analytics', '/admin/billing/advance', '/admin/billing/orders', '/admin/billing/inventory', '/admin/billing/customers', '/admin/billing/coupons',
   '/admin/billing/birthdays', '/admin/billing/expenses', '/admin/billing/measurements'];
 export const CAN = { admin: ALL, cashier: STAFFABLE, inventory: ['/admin/billing/inventory', '/admin/billing/analytics', '/admin/billing/coupons', '/admin/billing/birthdays', '/admin/billing/expenses'] };
 export const DEFAULTS = {

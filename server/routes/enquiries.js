@@ -52,5 +52,14 @@ export function enquiryAdmin({ db, auth }) {
     await audit(db, req.user.id, 'enquiry.delete', 'enquiry', id);
     res.json({ ok: true });
   }));
+  // People who left their email in the website footer. Removing one is how an unsubscribe request is honoured.
+  r.get('/subscribers', pageGuard(db, auth, '/admin/subscribers'), wrap(async (_req, res) => res.json(await rows(db, 'SELECT id, email, consented_at FROM newsletter_subscribers ORDER BY id DESC'))));
+  r.delete('/subscribers/:id', pageGuard(db, auth, '/admin/subscribers'), wrap(async (req, res) => {
+    const id = z.coerce.number().int().parse(req.params.id);
+    const d = await db.query('DELETE FROM newsletter_subscribers WHERE id = $1 RETURNING id', [id]);
+    if (!d.rows.length) throw new HttpError(404, 'Subscriber not found');
+    await audit(db, req.user.id, 'subscriber.delete', 'subscriber', id);
+    res.json({ ok: true });
+  }));
   return r;
 }

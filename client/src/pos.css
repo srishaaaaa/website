@@ -2399,3 +2399,12 @@ html body div.dpos-modal > div.dpos-sheet.cm.cm .rrp-two > .rrp-foot { margin: 0
 html body div.dpos-modal > div.dpos-sheet.cm.cm.cm-pay-w .rrp-foot button { display: flex; align-items: center; justify-content: center; white-space: nowrap }
 /* Product leaderboard: title and search are not flush against the card edge. */
 html body div.dpos .dpos-card > .an-head { padding: 12px 16px 6px !important; margin: 0 !important }
+
+/* Subscribers list */
+html body div.dpos .sub-card { padding: 0 !important; overflow: hidden }
+div.dpos .sub-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 16px }
+html body div.dpos .sub-top input.sub-q { width: min(320px, 100%); height: 38px; padding: 0 14px; border: 1px solid #cdc4d4; border-radius: 10px; background: #fff }
+div.dpos .sub-none { margin: 0; padding: 0 16px 16px }
+
+/* Add Product: locked single-product boxes once sizes are being entered. */
+html body .pe2-f input:disabled, html body .pe2-f input:disabled::placeholder { background: #efeae2 !important; color: #8d848f !important; cursor: not-allowed }

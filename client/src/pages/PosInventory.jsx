@@ -352,8 +352,11 @@ function ProductEditor({ product: start, categories, onClose, onDone, onPhotos }
   // With size rows, the product's figures come from the rows: price / cost left empty take the lowest row value, and stock is the rows added up.
   const filled = vars.filter(v => v.size.trim() || v.stock || v.price || v.cost);
   const lowest = k => { const xs = filled.map(v => toPaise(v[k])).filter(x => x > 0); return xs.length ? Math.min(...xs) : 0 };
-  const priceP = toPaise(f.price) || lowest('price'), costP = toPaise(f.cost) || lowest('cost');
-  const rowStock = v => Math.max(0, parseInt(v.stock === '' ? f.defStock : v.stock, 10) || 0);
+  // Once a new product has sizes, price, cost, weight and stock belong to each size: the single-product boxes are locked and ignored.
+  const sized = !editing && vars.some(v => v.size.trim());
+  const one = sized ? { price: '', cost: '', defStock: '0' } : f;
+  const priceP = toPaise(one.price) || lowest('price'), costP = toPaise(one.cost) || lowest('cost');
+  const rowStock = v => Math.max(0, parseInt(v.stock === '' ? one.defStock : v.stock, 10) || 0);
   const totals = editing
     ? (product.variants || []).filter(v => v.active !== false).reduce((t, v) => ({ n: t.n + 1, stock: t.stock + v.stock, sell: t.sell + (v.priceOverride ?? product.price) * v.stock, cost: t.cost + (v.costOverride ?? product.costPrice ?? 0) * v.stock }), { n: 0, stock: 0, sell: 0, cost: 0 })
     : (filled.length ? filled : [{ stock: '' }]).reduce((t, v) => ({ n: t.n + 1, stock: t.stock + rowStock(v), sell: t.sell + (toPaise(v.price) || priceP) * rowStock(v), cost: t.cost + (toPaise(v.cost) || costP) * rowStock(v) }), { n: 0, stock: 0, sell: 0, cost: 0 });
@@ -370,8 +373,8 @@ function ProductEditor({ product: start, categories, onClose, onDone, onPhotos }
         const base = slugify(f.name) || 'product';
         const rowsOk = vars.filter(v => v.size.trim() || v.stock || v.price || v.cost);
         const list = (rowsOk.length ? rowsOk : [{ size: '', color: '', sku: '', stock: '' }]);
-        const payload = slug => ({ slug, name: f.name.trim(), description: f.description.trim(), category: f.cat || undefined, price: toPaise(f.price), ...(toPaise(f.cost) ? { cost_price: toPaise(f.cost) } : {}), gst_rate: +f.tax, status: f.status, featured: f.featured,
-          variants: list.map(v => ({ size: v.size.trim() || 'Free Size', color: v.color.trim() || 'Default', sku: (v.sku.trim() || `${slug}-${slugify(v.size) || 'free'}-${slugify(v.color) || 'default'}`).toUpperCase(), stock: Math.max(0, parseInt(v.stock === '' ? f.defStock : v.stock, 10) || 0), ...(v.weight !== '' && v.weight != null ? { weight: +v.weight } : {}), ...(toPaise(v.cost) ? { cost: toPaise(v.cost) } : {}) })) });
+        const payload = slug => ({ slug, name: f.name.trim(), description: f.description.trim(), category: f.cat || undefined, price: priceP, ...(costP ? { cost_price: costP } : {}), gst_rate: +f.tax, status: f.status, featured: f.featured,
+          variants: list.map(v => ({ size: v.size.trim() || 'Free Size', color: v.color.trim() || 'Default', sku: (v.sku.trim() || `${slug}-${slugify(v.size) || 'free'}-${slugify(v.color) || 'default'}`).toUpperCase(), stock: rowStock(v), ...(v.weight !== '' && v.weight != null ? { weight: +v.weight } : {}), ...(toPaise(v.cost) ? { cost: toPaise(v.cost) } : {}) })) });
         let made;
         try { made = await api('/admin/products', { method: 'POST', body: payload(base) }) }
         catch (x) { if (x.status !== 409) throw x; made = await api('/admin/products', { method: 'POST', body: payload(`${base}-${Math.random().toString(36).slice(2, 6)}`) }) }
@@ -412,15 +415,15 @@ function ProductEditor({ product: start, categories, onClose, onDone, onPhotos }
             <div className="pe2-g">
               <label className="pe2-f">CATEGORY<select value={f.cat} onChange={e => setF({ ...f, cat: e.target.value })}><option value="">Select category</option>{categories.map(c => <option key={c.id} value={c.slug}>{c.name}</option>)}</select></label>
               <label className="pe2-f">STATUS<select value={f.status} onChange={e => setF({ ...f, status: e.target.value })}><option value="active">Active (on sale)</option><option value="draft">Draft (hidden)</option>{editing && <option value="archived">Archived</option>}</select></label>
-              <label className="pe2-f">COST PRICE (₹)<input inputMode="decimal" value={f.cost} onChange={e => setF({ ...f, cost: e.target.value })} placeholder="What you paid" /></label>
-              <label className="pe2-f">SELLING PRICE (₹)<input required={editing || !lowest('price')} inputMode="decimal" value={f.price} onChange={e => setF({ ...f, price: e.target.value })} placeholder="0" /></label>
+              <label className="pe2-f">COST PRICE (₹)<input inputMode="decimal" value={sized ? '' : f.cost} disabled={sized} onChange={e => setF({ ...f, cost: e.target.value })} placeholder={sized ? 'Set per size below' : 'What you paid'} /></label>
+              <label className="pe2-f">SELLING PRICE (₹)<input required={editing || !lowest('price')} inputMode="decimal" value={sized ? '' : f.price} disabled={sized} onChange={e => setF({ ...f, price: e.target.value })} placeholder={sized ? 'Set per size below' : '0'} /></label>
               <label className="pe2-f">GST %<select value={f.tax} onChange={e => setF({ ...f, tax: e.target.value })}>{[0, 5, 12, 18, 28].map(r => <option key={r} value={r}>{r}%</option>)}</select></label>
               <label className="pe2-f">FABRIC / MATERIAL<input value={f.material} maxLength={80} onChange={e => setF({ ...f, material: e.target.value })} placeholder="e.g. Cotton" /></label>
-              <label className="pe2-f">WEIGHT (GRAMS)<input inputMode="numeric" value={f.weight} onChange={e => setF({ ...f, weight: e.target.value.replace(/\D/g, '') })} placeholder="e.g. 650" /></label>
-              {!editing && <label className="pe2-f">DEFAULT STOCK<input type="number" min="0" value={f.defStock} onChange={e => setF({ ...f, defStock: e.target.value })} /></label>}
+              <label className="pe2-f">WEIGHT (GRAMS)<input inputMode="numeric" value={f.weight} disabled={sized} onChange={e => setF({ ...f, weight: e.target.value.replace(/\D/g, '') })} placeholder="e.g. 650" /></label>
+              {!editing && <label className="pe2-f">DEFAULT STOCK<input type="number" min="0" value={sized ? '' : f.defStock} disabled={sized} placeholder={sized ? 'Set per size below' : '0'} onChange={e => setF({ ...f, defStock: e.target.value })} /></label>}
               <label className="pe2-f">LOW-STOCK ALERT AT<input type="number" min="0" value={f.low} onChange={e => setF({ ...f, low: e.target.value })} /></label>
             </div>
-            <p className="pe2-hint">{!editing && 'Leave selling / cost price empty to use the lowest size price. Default stock fills any size row left empty. '}The low-stock alert (default 3) is checked against the total stock of all sizes.</p>
+            <p className="pe2-hint">{sized ? 'This product has sizes, so enter price and stock for each size below. ' : !editing && 'For a single product fill these in. Type a size below to price each size separately. '}The low-stock alert (default 3) is checked against the total stock of all sizes.</p>
           </div>
         </div>
         <section className="pe2-var">
@@ -448,8 +451,8 @@ function ProductEditor({ product: start, categories, onClose, onDone, onPhotos }
               {vars.map((v, i) => (
                 <div className="pe2-row" key={i}>
                   <input aria-label="Size" placeholder="e.g. M" value={v.size} onChange={e => setV(i, { size: e.target.value })} />
-                  <input aria-label="Cost price" inputMode="decimal" placeholder="Same" value={v.cost} onChange={e => setV(i, { cost: e.target.value })} />
-                  <input aria-label="Selling price" inputMode="decimal" placeholder="Same" value={v.price} onChange={e => setV(i, { price: e.target.value })} />
+                  <input aria-label="Cost price" inputMode="decimal" placeholder="Cost" value={v.cost} onChange={e => setV(i, { cost: e.target.value })} />
+                  <input aria-label="Selling price" inputMode="decimal" placeholder="Price" required={sized && !!v.size.trim()} value={v.price} onChange={e => setV(i, { price: e.target.value })} />
                   <input aria-label="Weight in grams" inputMode="numeric" placeholder="Base" value={v.weight} onChange={e => setV(i, { weight: e.target.value.replace(/\D/g, '') })} />
                   <input aria-label="Stock" inputMode="numeric" placeholder="0" value={v.stock} onChange={e => setV(i, { stock: e.target.value.replace(/\D/g, '') })} />
                   <button type="button" aria-label="Remove row" disabled={vars.length === 1} onClick={() => setVars(vs => vs.filter((_, n) => n !== i))}><Icon n="trash" size={16} /></button>

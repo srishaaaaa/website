@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useApp } from '../context/App';
 import { useModal, useReduced } from '../lib/hooks';
 import { api } from '../lib/api';
-import { inr, sortSizes } from '../lib/format';
+import { inr } from '../lib/format';
 import { ProductMedia } from './ProductCard3D';
 
 // Quick view fetches fresh variant/stock data from the server before offering add-to-bag.
@@ -31,8 +31,10 @@ export default function QuickView() {
   const colours = full ? [...new Set(full.variants.map(v => v.color || 'Default'))] : [];
   const activeCol = colours.includes(col) ? col : (colours.find(c => full.variants.some(v => (v.color || 'Default') === c && v.stock)) || colours[0] || '');
   const inCol = full ? full.variants.filter(v => (v.color || 'Default') === activeCol) : [];
-  const order = full ? sortSizes(inCol.map(v => v.size)) : [];
-  const variants = [...inCol].sort((a, b) => order.indexOf(a.size) - order.indexOf(b.size));
+  const variants = inCol; // the order the sizes were added in
+  // The price follows the chosen size; before one is chosen it shows the shared price, or "from" the lowest.
+  const prices = variants.map(v => v.price);
+  const shown = sel?.price ?? (prices.length ? Math.min(...prices) : quick?.price);
   return (
     <AnimatePresence>
       {quick && (
@@ -46,7 +48,7 @@ export default function QuickView() {
             <div className="quick-body">
               <p className="eyebrow">{quick.category}</p>
               <h2 className="serif">{quick.name}</h2>
-              <p className="price">{inr(quick.price)} <small>+ {quick.gst_rate}% GST</small></p>
+              <p className="price">{inr(shown)} <small>{quick.gst_rate > 0 ? `incl. ${quick.gst_rate}% GST` : 'GST-free'}</small></p>
               {quick.description && <p className="muted clamp">{quick.description}</p>}
               {state === 'loading' && <p className="muted">Checking availability…</p>}
               {state === 'error' && <p role="alert" className="err">Availability could not be loaded. Please try again.</p>}

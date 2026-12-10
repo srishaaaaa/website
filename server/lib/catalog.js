@@ -13,7 +13,7 @@ const FULL_SELECT = `
   LEFT JOIN categories c ON c.id = p.category_id
   LEFT JOIN LATERAL (
     SELECT SUM(v.stock_quantity) AS stock,
-           array_agg(DISTINCT v.size) FILTER (WHERE v.stock_quantity > 0) AS sizes,
+           array_agg(v.size ORDER BY v.id) FILTER (WHERE v.stock_quantity > 0) AS sizes,
            array_agg(DISTINCT v.color) FILTER (WHERE v.stock_quantity > 0) AS colors,
            CASE WHEN COUNT(*) FILTER (WHERE v.stock_quantity > 0) = 1 THEN MIN(v.id) FILTER (WHERE v.stock_quantity > 0) END AS single_variant
     FROM product_variants v WHERE v.product_id = p.id AND v.active

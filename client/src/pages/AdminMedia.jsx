@@ -151,6 +151,32 @@ export function CategoryCovers() {
   );
 }
 
+export function AdminSubscribers() {
+  const state = useStaff();
+  const [rows, setRows] = useState(null); const [err, setErr] = useState(); const [q, setQ] = useState('');
+  useEffect(() => { if (state === 'ok') api('/admin/subscribers').then(setRows).catch(e => setErr(e.message)) }, [state]);
+  const remove = async s => { if (!confirm(`Remove ${s.email} from the list?`)) return; try { await api('/admin/subscribers/' + s.id, { method: 'DELETE' }); setRows(r => r.filter(x => x.id !== s.id)) } catch (e) { setErr(e.message) } };
+  const day = d => new Date(d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+  const shown = (rows || []).filter(s => s.email.toLowerCase().includes(q.trim().toLowerCase()));
+  return (
+    <Gate state={state}>
+      <AdminShell title="Subscribers" sub="Emails left in the website footer. Export them to send your newsletter, and remove anyone who asks to stop.">
+      <div className="adm">
+        {err && <p role="alert" className="err">{err}</p>}
+        <TitleActions><ExportCsv name="subscribers" header={['Email', 'Subscribed on']} rows={shown.map(s => [s.email, String(s.consented_at).slice(0, 10)])} /></TitleActions>
+        <section className="dpos-card sub-card">
+          <div className="sub-top"><b>{rows ? `${rows.length} ${rows.length === 1 ? 'subscriber' : 'subscribers'}` : 'Loading…'}</b><input className="sub-q" value={q} onChange={e => setQ(e.target.value)} placeholder="Search email…" aria-label="Search email" /></div>
+          {rows && !shown.length ? <p className="muted sub-none">{rows.length ? 'No email matches.' : 'Nobody has subscribed yet.'}</p> : shown.length > 0 && (
+            <div className="dpos-tw"><table><thead><tr><th>Email</th><th>Subscribed on</th><th className="r">Remove</th></tr></thead>
+              <tbody>{shown.map(s => <tr key={s.id}><td><a href={'mailto:' + s.email}><b>{s.email}</b></a></td><td>{day(s.consented_at)}</td>
+                <td className="r"><span className="dpos-rowact"><button type="button" className="ra del" title="Remove" aria-label={`Remove ${s.email}`} onClick={() => remove(s)}>✕</button></span></td></tr>)}</tbody></table></div>)}
+        </section>
+      </div>
+      </AdminShell>
+    </Gate>
+  );
+}
+
 export function AdminEnquiries() {
   const shop = useShop();
   const state = useStaff();

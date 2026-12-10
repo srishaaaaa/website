@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { api } from '../lib/api';
-import { inr, sortSizes } from '../lib/format';
+import { inr } from '../lib/format';
 import { useApp } from '../context/App';
 import { useFinePointer, useModal, useReduced } from '../lib/hooks';
 import { ProductMedia } from '../components/ProductCard3D';
@@ -93,9 +93,7 @@ export default function Product() {
   const colors = useMemo(() => p ? [...new Set(p.variants.map(v => v.color))] : [], [p]);
   const sizes = useMemo(() => {
     if (!p) return [];
-    const bySize = p.variants.filter(v => v.color === color);
-    const order = sortSizes(bySize.map(v => v.size));
-    return bySize.sort((a, b) => order.indexOf(a.size) - order.indexOf(b.size));
+    return p.variants.filter(v => v.color === color); // the order the sizes were added in
   }, [p, color]);
   const variant = sizes.find(v => v.size === size) || null;
   const related = p?.related ?? [];
@@ -168,7 +166,7 @@ export default function Product() {
       )}
 
       <div className="sticky-buy" aria-hidden={false}>
-        <div className="sb-info"><strong>{inr(p.price)}</strong><span className="muted small"> {p.name}</span></div>
+        <div className="sb-info"><strong>{inr(variant?.price ?? p.price)}</strong><span className="muted small"> {p.name}</span></div>
         <button type="button" className={`sb-wish ${liked ? 'on' : ''}`} onClick={() => toggleWish(p.slug, p.name)} aria-pressed={liked}><svg width="17" height="17" viewBox="0 0 24 24" fill={liked ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.3A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.6c0 5.7-7.5 10.3-7.5 10.3Z" /></svg>{liked ? 'In Wishlist' : 'Add to Wishlist'}</button>
         <button className="btn solid" onClick={variant ? add : () => { document.querySelector('.pdp-info fieldset:last-of-type')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); toast('Please select a size.') }} disabled={variant && variant.stock < 1}>{variant ? label : 'SELECT SIZE'}</button>
       </div>
