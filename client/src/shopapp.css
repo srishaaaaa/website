@@ -415,9 +415,6 @@
   body .home section.bh .bh-desc { color: #2a0630 !important; text-shadow: none !important }
   body .home section.bh .bh-pill, body .home section.bh .bh-pill * { color: #2a0630 !important }
   body .home section.bh .bh-cta > .bh-link { color: #2a0630 !important; border-color: #2a0630 !important }
-  html body .home .story3-card, html body .home .story3-panel { background: #fffaf2 !important; color: #2a0630 !important }
-  html body .home .story3-card :is(h1, h2, h3, .serif, p, span, small, b, li) { color: #2a0630 !important }
-  html body .home .story3-card a { color: #2a0630 !important; border-color: #2a0630 !important }
   .home .cu-card :is(h3, p, span, small, b, .serif, .muted) { color: #fff !important }
 }
 
@@ -456,10 +453,10 @@ html body .gallery .stage, html body .quick .quick-media { background: #f1e9dd !
 
   /* reviews: one centred card at a time, light text over the photo */
   html body .rv-track { gap: 12px !important; padding: 8px 8vw 18px !important; scroll-padding: 0 8vw }
-  html body .rv-card { flex: 0 0 84vw !important; height: 430px !important; scroll-snap-align: center !important; padding: 16px !important }
+  html body .rv-card { flex: 0 0 74vw !important; height: 300px !important; scroll-snap-align: center !important; padding: 16px !important }
   html body .rv-card .rv-top { gap: 8px }
   html body .rv-card .rv-tag { color: #fff !important; max-width: 62% }
-  html body .rv-card .quote { color: #fff !important; font-size: 19px !important; line-height: 1.35 !important }
+  html body .rv-card .quote { color: #fff !important; font-size: 16px !important; line-height: 1.35 !important }
   html body .rv-card .rv-by strong { color: #fff !important }
   html body .rv-card .rv-by span { color: rgba(255, 255, 255, .8) !important; opacity: 1 !important }
   html body .rv-nav { gap: 16px }
@@ -479,4 +476,33 @@ html body .gallery .stage, html body .quick .quick-media { background: #f1e9dd !
   html body .home section.bh .bh-headline .et, html body .home section.bh .bh-headline .et * { color: #f3dcae !important; -webkit-text-fill-color: #f3dcae !important; text-shadow: 0 2px 14px rgba(20, 2, 24, .55) }
   html body .home section.bh .bh-desc { color: #f1e4ee !important; text-shadow: 0 1px 8px rgba(20, 2, 24, .8) }
   html body .home section.bh .bh-cta > .bh-link { color: #f3dcae !important; border-color: #c6a052 !important }
+}
+
+/* Phone top bar in plum, with a cream name and gold accents. */
+@media (max-width: 699px) {
+  html body .site-header .hdr, html body .site-header.compact .hdr { background: #2a0630 !important; border-bottom: 1px solid rgba(198, 160, 82, .45) !important }
+  html body .site-header .hdr .hdr-logo .wm-text b, html body .site-header .hdr .hdr-name b { color: #f6e9d2 !important; -webkit-text-fill-color: #f6e9d2 }
+  html body .site-header .hdr .hdr-logo .wm-text i, html body .site-header .hdr .hdr-name i { color: #d9b46a !important; -webkit-text-fill-color: #d9b46a }
+  html body .site-header .hdr .hdr-tools .tool, html body .site-header .hdr .hdr-tools .icon-btn, html body .site-header .hdr .cart-pill, html body .site-header .hdr .hdr-tools svg, html body .site-header .hdr .cart-pill svg, html body .site-header .hdr .burger { color: #f6e9d2 !important }
+  html body .site-header .hdr .burger i, html body .site-header .hdr .burger span { background-color: #f6e9d2 !important }
+}
+
+/* Map marker and pin badge: white on their dark backgrounds (outranks the phone card text colour above). */
+@media (max-width: 699px) {
+  html body .studio-map.studio-map.studio-map .map-here.map-here.map-here span { color: #fff !important; -webkit-text-fill-color: #fff }
+  html body .map-card.map-card.map-card .pin-badge.pin-badge.pin-badge { color: #fff !important }
+}
+
+/* Phone: Shop Story and Contact stay plum like the desktop, with light text. */
+@media (max-width: 699px) {
+  html body .story3.story3.story3 .story3-panel h2, html body .story3.story3.story3 .story3-panel p, html body .story3.story3.story3 .story3-panel .story3-h, html body .story3.story3.story3 .story3-panel .story3-p { color: #f6e9d2 !important; -webkit-text-fill-color: #f6e9d2; opacity: 1 !important }
+  html body .story3.story3.story3 .story3-logo b, html body .story3.story3.story3 a.story3-link { color: #e8cf98 !important; -webkit-text-fill-color: #e8cf98; border-color: rgba(232, 207, 152, .6) !important }
+
+  html body section.eq.eq.eq { background: #330533 !important }
+  html body section.eq.eq.eq .eq-info h2, html body section.eq.eq.eq .eq-info p.eq-p, html body section.eq.eq.eq .eq-links a, html body section.eq.eq.eq .eq-links a span { color: #fff6e6 !important; -webkit-text-fill-color: #fff6e6; opacity: 1 !important }
+  html body section.eq.eq.eq .eq-info p.eq-label, html body section.eq.eq.eq .eq-links a b, html body section.eq.eq.eq .eq-links a svg { color: #e5c88f !important; -webkit-text-fill-color: #e5c88f; opacity: 1 !important }
+  html body section.eq.eq.eq .eq-links a { border-color: rgba(255, 249, 240, .18) !important }
+
+  /* footer email box at full height */
+  html body .site-footer .news-row input#nl-email { height: 46px !important; min-height: 46px !important; flex: none !important; padding: 0 18px !important; line-height: 44px; font-size: 14px }
 }

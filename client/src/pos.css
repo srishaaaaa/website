@@ -2521,3 +2521,17 @@ html body div.dpos .bp-unit button { height: 100% !important; align-self: stretc
   html body div.dpos main.dpos-main .xp-filters > *, html body div.dpos main.dpos-main .xp-filters select { width: 100% !important; max-width: 100% !important; box-sizing: border-box }
 }
 @media (max-width: 760px) { html body div.dpos main.dpos-main .dpos-titlebar .dpos-head-r button, html body div.dpos main.dpos-main .dpos-titlebar .dpos-head-r a { min-width: 0 !important; max-width: 100%; white-space: normal !important; text-align: center; line-height: 1.2; padding: 0 8px !important } }
+
+/* Phone top bar: menu button, shop name, "Store" link and initial on one centred line, nothing overlapping. */
+@media (max-width: 760px) {
+  html body div.dpos main.dpos-main .dpos-top { display: flex !important; align-items: center; gap: 10px; min-height: 40px; padding-right: 118px !important; box-sizing: border-box }
+  html body div.dpos main.dpos-main .dpos-top-name { min-width: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 40px; font-size: 13px }
+  html body div.dpos main.dpos-main .dpos-titlebar > .dpos-top-r { position: absolute !important; margin: 0 !important; padding: 0 !important; height: 40px !important; right: 12px; display: flex !important; align-items: center !important; gap: 8px }
+  html body div.dpos main.dpos-main .dpos-titlebar > .dpos-top-r > .dpos-view { margin: 0 !important; padding: 0 !important; font-size: 0 !important; line-height: 40px; white-space: nowrap }
+  html body div.dpos main.dpos-main .dpos-titlebar > .dpos-top-r > .dpos-view::after { content: '← Store'; font-size: 13px }
+  html body div.dpos main.dpos-main .dpos-titlebar > .dpos-top-r > .dpos-av { margin: 0 !important; width: 36px; height: 36px }
+}
+@media (max-width: 760px) {
+  html body div.dpos main.dpos-main .dpos-titlebar > .dpos-top-r { top: 0 !important }
+  html body div.dpos main.dpos-main .dpos-titlebar > .dpos-top-r > .dpos-view { height: 40px !important; min-height: 0 !important; display: flex !important; align-items: center }
+}
