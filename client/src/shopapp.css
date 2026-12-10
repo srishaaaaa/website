@@ -453,7 +453,7 @@ html body .gallery .stage, html body .quick .quick-media { background: #f1e9dd !
 
   /* reviews: one centred card at a time, light text over the photo */
   html body .rv-track { gap: 12px !important; padding: 8px 8vw 18px !important; scroll-padding: 0 8vw }
-  html body .rv-card { flex: 0 0 74vw !important; height: 300px !important; scroll-snap-align: center !important; padding: 16px !important }
+  html body .rv-card { flex: 0 0 74vw !important; height: 340px !important; scroll-snap-align: center !important; padding: 16px !important }
   html body .rv-card .rv-top { gap: 8px }
   html body .rv-card .rv-tag { color: #fff !important; max-width: 62% }
   html body .rv-card .quote { color: #fff !important; font-size: 16px !important; line-height: 1.35 !important }
