@@ -6,22 +6,22 @@
 .mtab, .hdr-name, .ph-title, .ph-sub { display: none }
 
 @media (max-width: 699px) {
-  :root { --app-bg: #2a0630; --app-bg2: #3b0b42; --app-card: #f7efe3; --app-ink: #2a0630; --app-gold: #d9b676; --app-gold2: #b8862f; --app-line: rgba(217, 182, 118, .28) }
+  :root { --app-bg: #f6efe3; --app-bg2: #f6efe3; --app-card: #fffaf2; --app-ink: #2a0630; --app-gold: #d9b676; --app-gold2: #96691a; --app-line: rgba(166, 120, 31, .3) }
 
-  body:has(.mtab), body:has(.pdp) { background: linear-gradient(180deg, var(--app-bg) 0%, var(--app-bg2) 100%) fixed !important; color: #f3e3c8 }
+  body:has(.mtab), body:has(.pdp) { background: linear-gradient(180deg, var(--app-bg) 0%, var(--app-bg2) 100%) fixed !important; color: #2a0630 }
   body:has(.mtab) main, body:has(.pdp) main { background: transparent !important }
   body:has(.mtab) { padding-bottom: calc(68px + env(safe-area-inset-bottom)) }
 
   /* ---------- top bar: logo + name, search · bag · menu ---------- */
-  .site-header .hdr { background: rgba(42, 6, 48, .92) !important; border: 0 !important; border-bottom: 1px solid var(--app-line) !important; border-radius: 0 !important; box-shadow: none !important; backdrop-filter: blur(10px); margin: 0 !important; width: 100% !important; left: 0 !important; right: 0 !important; padding: 8px 14px !important; min-height: 60px }
+  .site-header .hdr { background: rgba(246, 239, 227, .96) !important; border: 0 !important; border-bottom: 1px solid var(--app-line) !important; border-radius: 0 !important; box-shadow: none !important; backdrop-filter: blur(10px); margin: 0 !important; width: 100% !important; left: 0 !important; right: 0 !important; padding: 8px 14px !important; min-height: 60px }
   .site-header { top: 0 !important; padding: 0 !important }
   .site-header .hdr-logo { width: 40px !important; height: 40px !important; flex: none }
   .hdr-name { display: grid; line-height: 1; margin-left: 8px; margin-right: auto }
-  .hdr-name b { font-family: var(--serif, 'Playfair Display', serif); font-size: 15px; letter-spacing: .14em; color: #f3e3c8; font-weight: 700 }
-  .hdr-name i { font-style: normal; font-size: 7.5px; letter-spacing: .42em; color: var(--app-gold); margin-top: 3px }
+  .hdr-name b { font-family: var(--serif, 'Playfair Display', serif); font-size: 15px; letter-spacing: .14em; color: #2a0630; font-weight: 700 }
+  .hdr-name i { font-style: normal; font-size: 7.5px; letter-spacing: .42em; color: var(--app-gold2); margin-top: 3px }
   .site-header .hdr-tools, .site-header .tools-pill { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; gap: 2px !important }
-  .site-header .hdr-tools .tool, .site-header .hdr-tools .icon-btn, .site-header .cart-pill { background: none !important; border: 0 !important; box-shadow: none !important; color: #f3e3c8 !important; width: 38px !important; height: 38px !important; min-width: 0 !important; padding: 0 !important; display: grid !important; place-items: center; position: relative }
-  .site-header .hdr-tools svg, .site-header .cart-pill svg { width: 21px !important; height: 21px !important; color: #f3e3c8 !important; stroke: currentColor }
+  .site-header .hdr-tools .tool, .site-header .hdr-tools .icon-btn, .site-header .cart-pill { background: none !important; border: 0 !important; box-shadow: none !important; color: #2a0630 !important; width: 38px !important; height: 38px !important; min-width: 0 !important; padding: 0 !important; display: grid !important; place-items: center; position: relative }
+  .site-header .hdr-tools svg, .site-header .cart-pill svg { width: 21px !important; height: 21px !important; color: #2a0630 !important; stroke: currentColor }
   .site-header .count, .site-header .cart-pill b, .site-header .cart-pill .count { position: absolute; top: 2px; right: 0; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--app-gold) !important; color: var(--app-ink) !important; font-size: 9.5px; font-weight: 800; display: grid; place-items: center }
 
   /* ---------- bottom tab bar ---------- */
@@ -37,22 +37,22 @@
   .catalog .cat-hero::before, .catalog .cat-hero::after, .catalog .cat-hero-in::before, .catalog .cat-hero-in::after { display: none !important }
   .catalog .cat-hero-in { background: none !important; border: 0 !important; box-shadow: none !important; padding: 84px 18px 8px !important; margin: 0 !important; min-height: 0 !important }
   .catalog .cat-hero-in .eyebrow { display: none !important }
-  .catalog .cat-hero-in h1 { font-size: 30px !important; color: var(--app-gold) !important; line-height: 1.1; margin: 0 !important; letter-spacing: 0 !important }
-  .catalog .cat-hero-in .cat-intro { color: rgba(243, 227, 200, .75) !important; font-size: 13px !important; margin: 4px 0 0 !important; font-style: italic }
+  .catalog .cat-hero-in h1 { font-size: 30px !important; color: var(--app-gold2) !important; line-height: 1.1; margin: 0 !important; letter-spacing: 0 !important }
+  .catalog .cat-hero-in .cat-intro { color: #5f4a60 !important; font-size: 13px !important; margin: 4px 0 0 !important; font-style: italic }
   .catalog .cat-hero-in:has(.ph-title) h1 { display: none !important }
-  .ph-title { display: block; font-family: var(--serif, 'Playfair Display', serif); font-size: 30px; color: var(--app-gold); margin: 0; line-height: 1.1 }
-  .ph-sub { display: block; color: rgba(243, 227, 200, .75); font-size: 13px; margin: 4px 0 0 }
+  .ph-title { display: block; font-family: var(--serif, 'Playfair Display', serif); font-size: 30px; color: var(--app-gold2); margin: 0; line-height: 1.1 }
+  .ph-sub { display: block; color: #5f4a60; font-size: 13px; margin: 4px 0 0 }
   .cart-page > h1.serif { display: none !important }
   .cart-page > .ph-title { padding: 84px 18px 12px }
 
   /* ---------- category chips + toolbar ---------- */
   .catalog .cat-tabs { display: flex !important; gap: 8px !important; overflow-x: auto; padding: 12px 18px 4px !important; margin: 0 !important; border: 0 !important; background: none !important; scrollbar-width: none }
-  .catalog .cat-tabs button { flex: none; height: 32px; padding: 0 16px !important; border-radius: 999px !important; border: 1px solid var(--app-line) !important; background: rgba(255, 255, 255, .04) !important; color: #f3e3c8 !important; font-size: 12px !important; font-weight: 600; letter-spacing: .02em !important; text-transform: none !important }
+  .catalog .cat-tabs button { flex: none; height: 32px; padding: 0 16px !important; border-radius: 999px !important; border: 1px solid var(--app-line) !important; background: #fff !important; color: #2a0630 !important; font-size: 12px !important; font-weight: 600; letter-spacing: .02em !important; text-transform: none !important }
   .catalog .cat-tabs button.on { background: var(--app-gold) !important; border-color: var(--app-gold) !important; color: var(--app-ink) !important; font-weight: 800 }
-  .catalog .toolbar { padding: 8px 18px !important; margin: 0 !important; border: 0 !important; background: none !important; color: rgba(243, 227, 200, .7) }
-  .catalog .toolbar .muted { color: rgba(243, 227, 200, .7) !important }
+  .catalog .toolbar { padding: 8px 18px !important; margin: 0 !important; border: 0 !important; background: none !important; color: #5f4a60 }
+  .catalog .toolbar .muted { color: #5f4a60 !important }
   .catalog .toolbar .views { display: none !important }
-  .catalog .toolbar select { height: 30px; border-radius: 999px !important; border: 1px solid var(--app-line) !important; background: rgba(255, 255, 255, .06) !important; color: #f3e3c8 !important; padding: 0 28px 0 12px !important; font-size: 12px !important }
+  .catalog .toolbar select { height: 30px; border-radius: 999px !important; border: 1px solid var(--app-line) !important; background: #fff !important; color: #2a0630 !important; padding: 0 28px 0 12px !important; font-size: 12px !important }
 
   /* ---------- category tiles ---------- */
   .catalog .col-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; padding: 14px 18px 24px !important; margin: 0 !important }
@@ -80,8 +80,8 @@
   .pgrid .pcard .pcard-low { font-size: 10.5px !important; color: #b3261e !important; margin: 0 0 2px !important }
   .pgrid .pcard .pcard-price { display: flex !important; align-items: center; justify-content: space-between; margin: 0 !important; padding: 0 !important }
   .pgrid .pcard .pcard-price > span:first-child { font-size: 14px !important; font-weight: 800 !important; color: var(--app-ink) !important }
-  .catalog .center .btn, .catalog .empty .btn { border-color: var(--app-gold) !important; color: var(--app-gold) !important; background: none !important }
-  .catalog .empty .serif, .catalog .empty p { color: #f3e3c8 !important }
+  .catalog .center .btn, .catalog .empty .btn { border-color: var(--app-gold) !important; color: var(--app-gold2) !important; background: none !important }
+  .catalog .empty .serif, .catalog .empty p { color: #2a0630 !important }
 
   /* ---------- product page ---------- */
   .pdp { padding: 60px 0 calc(84px + env(safe-area-inset-bottom)) !important; margin: 0 !important; background: none !important }
@@ -101,7 +101,7 @@
   .pdp-wrap .sticky-buy * { color: var(--app-ink) }
   .pdp-wrap .sticky-buy button, .pdp-wrap .sticky-buy .btn { margin-left: auto; height: 46px; padding: 0 22px !important; border-radius: 12px !important; border: 0 !important; background: linear-gradient(135deg, #f1d79c, #c9a05a) !important; color: var(--app-ink) !important; font-weight: 800 !important; letter-spacing: .06em !important }
   .pdp .related { padding: 24px 0 0 !important; background: none !important }
-  .pdp .related h2, .pdp .related .serif { color: var(--app-gold) !important; padding: 0 18px }
+  .pdp .related h2, .pdp .related .serif { color: var(--app-gold2) !important; padding: 0 18px }
 
   /* ---------- wishlist ---------- */
   .catalog:has(.ph-title) .empty { padding: 30px 18px !important }
@@ -124,8 +124,8 @@
   .cart-page .summary * { color: var(--app-ink) }
   .cart-page .summary .btn.solid { width: 100%; height: 48px; display: grid !important; place-items: center; margin-top: 12px; border-radius: 14px !important; border: 0 !important; background: linear-gradient(135deg, #f1d79c, #c9a05a) !important; color: var(--app-ink) !important; font-weight: 800; letter-spacing: .06em }
   .cart-page .empty { padding: 30px 18px !important }
-  .cart-page .empty .serif { color: #f3e3c8 !important }
-  .cart-page .empty .btn { border-color: var(--app-gold) !important; color: var(--app-gold) !important; background: none !important }
+  .cart-page .empty .serif { color: #2a0630 !important }
+  .cart-page .empty .btn { border-color: var(--app-gold) !important; color: var(--app-gold2) !important; background: none !important }
 
   /* ---------- account ---------- */
   .account { padding: 70px 14px 24px !important; margin: 0 !important; background: none !important }
@@ -137,9 +137,9 @@
   .account .acc-hero-btns { grid-column: 1 / -1; display: flex !important; gap: 8px !important; margin-top: 10px !important; flex-wrap: wrap }
   .account .acc-hero-btns .btn { height: 32px !important; padding: 0 14px !important; font-size: 10.5px !important; border-color: var(--app-line) !important; color: #f3e3c8 !important; background: rgba(255, 255, 255, .06) !important }
   .account .acc-stats { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px !important; margin: 12px 0 !important }
-  .account .acc-stats > div { padding: 10px 6px !important; border-radius: 12px !important; background: rgba(255, 255, 255, .05) !important; border: 1px solid var(--app-line) !important; text-align: center; box-shadow: none !important; min-height: 0 !important }
-  .account .acc-stats b { display: block; font-size: 16px !important; color: var(--app-gold) !important }
-  .account .acc-stats span { font-size: 9px !important; letter-spacing: .06em !important; color: rgba(243, 227, 200, .7) !important }
+  .account .acc-stats > div { padding: 10px 6px !important; border-radius: 12px !important; background: #fff !important; border: 1px solid var(--app-line) !important; text-align: center; box-shadow: none !important; min-height: 0 !important }
+  .account .acc-stats b { display: block; font-size: 16px !important; color: var(--app-gold2) !important }
+  .account .acc-stats span { font-size: 9px !important; letter-spacing: .06em !important; color: #5f4a60 !important }
   .account .acc-tabs { display: grid !important; gap: 0 !important; padding: 4px 0 !important; margin: 0 0 12px !important; background: var(--app-card) !important; border-radius: 16px !important; border: 0 !important; box-shadow: none !important; overflow: hidden }
   .account .acc-tabs button { display: flex !important; align-items: center; justify-content: space-between; height: 48px; padding: 0 16px !important; border: 0 !important; border-bottom: 1px solid rgba(74, 15, 80, .08) !important; border-radius: 0 !important; background: none !important; color: var(--app-ink) !important; font-size: 14px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: capitalize !important; box-shadow: none !important; width: 100% }
   .account .acc-tabs button:last-child { border-bottom: 0 !important }
@@ -157,8 +157,8 @@
 @media (max-width: 699px) {
   /* every shop page sits on the plum background */
   body:has(.mtab) main.page > .catalog, body:has(.mtab) main.page > .cart-page, body:has(.mtab) main.page > .account, body:has(.pdp) main.page > .pdp-wrap, body:has(.mtab) main.page > .page-pad, body:has(.mtab) main.page > .empty { background: transparent !important }
-  body:has(.mtab) main.page .empty .serif, body:has(.mtab) main.page .empty p { color: #f3e3c8 !important }
-  body:has(.mtab) main.page .empty .muted { color: rgba(243, 227, 200, .7) !important }
+  body:has(.mtab) main.page .empty .serif, body:has(.mtab) main.page .empty p { color: #2a0630 !important }
+  body:has(.mtab) main.page .empty .muted { color: #5f4a60 !important }
   html.lenis, html { background: var(--app-bg) }
 
   /* top bar: logo + name on the left; search, bag and menu on the right */
@@ -166,11 +166,11 @@
   .site-header .hdr-logo { order: 0; display: flex !important; align-items: center; gap: 9px; width: auto !important; height: 42px !important; margin-right: auto !important }
   .site-header .hdr-logo .wm-logo { width: 40px !important; height: 40px !important; border-radius: 50%; border: 1px solid var(--app-gold); flex: none }
   .site-header .hdr-logo .wm-text { display: grid !important; line-height: 1; position: static !important; opacity: 1 !important; transform: none !important }
-  .site-header .hdr-logo .wm-text b { font-family: var(--serif, 'Playfair Display', serif); font-size: 15px !important; letter-spacing: .16em !important; color: #f3e3c8 !important; font-weight: 700 }
+  .site-header .hdr-logo .wm-text b { font-family: var(--serif, 'Playfair Display', serif); font-size: 15px !important; letter-spacing: .16em !important; color: #2a0630 !important; font-weight: 700 }
   .site-header .hdr-logo .wm-text b::before { content: '' }
-  .site-header .hdr-logo .wm-text i { font-style: normal; font-size: 7.5px !important; letter-spacing: .5em !important; color: var(--app-gold) !important; margin-top: 4px }
+  .site-header .hdr-logo .wm-text i { font-style: normal; font-size: 7.5px !important; letter-spacing: .5em !important; color: var(--app-gold2) !important; margin-top: 4px }
   .site-header .hdr-tools { order: 1 }
-  .site-header .burger { order: 2; background: none !important; border: 0 !important; color: #f3e3c8 !important; width: 38px !important; height: 38px !important; box-shadow: none !important }
+  .site-header .burger { order: 2; background: none !important; border: 0 !important; color: #2a0630 !important; width: 38px !important; height: 38px !important; box-shadow: none !important }
   .site-header .tool.hide-sm, .site-header .sep, .site-header nav.primary { display: none !important }
   .site-header .tool span, .site-header .cart-pill span { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0) }
 
@@ -189,14 +189,14 @@
   body .home section.bh .bh-model .bh-arch img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: 50% 15% !important }
   body .home section.bh .bh-model::before { display: none !important }
   body .home section.bh .bh-model::after { content: '' !important; display: block !important; position: absolute; inset: 0 !important; top: 0 !important; height: auto !important; z-index: 3; border: 0 !important; box-shadow: none !important;
-    background: linear-gradient(90deg, #2a0630 0%, rgba(42, 6, 48, .75) 22%, rgba(42, 6, 48, 0) 58%), linear-gradient(180deg, rgba(42, 6, 48, 0) 70%, #2a0630 100%) !important }
+    background: linear-gradient(90deg, #f6efe3 0%, rgba(246, 239, 227, .75) 22%, rgba(246, 239, 227, 0) 58%), linear-gradient(180deg, rgba(246, 239, 227, 0) 70%, #f6efe3 100%) !important }
   body .home section.bh .bh-panel { min-height: 0 !important; padding: 80px 16px 18px !important; justify-content: flex-start !important; align-items: stretch !important; text-align: left !important; background: transparent !important; box-shadow: none !important }
-  body .home section.bh .bh-panel > .bh-pill { position: static !important; align-self: flex-start; margin: 0 0 12px !important; font-size: 8.5px !important; padding: 4px 10px 4px 4px !important; background: rgba(42, 6, 48, .6) !important }
+  body .home section.bh .bh-panel > .bh-pill { position: static !important; align-self: flex-start; margin: 0 0 12px !important; font-size: 8.5px !important; padding: 4px 10px 4px 4px !important; background: rgba(255, 255, 255, .85) !important }
   body .home section.bh .bh-headline { margin: 0 !important; max-width: 62% }
   body .home section.bh .bh-headline .et { font-size: 34px !important; line-height: 1.05 !important; text-align: left !important }
   body .home section.bh .bh-headline .et * { margin-left: 0 !important; padding-left: 0 !important; text-align: left !important }
   body .home section.bh .bh-row { margin: 12px 0 0 !important; max-width: 56% }
-  body .home section.bh .bh-desc { font-size: 11.5px !important; line-height: 1.55 !important; margin: 0 !important; color: rgba(243, 227, 200, .9) !important }
+  body .home section.bh .bh-desc { font-size: 11.5px !important; line-height: 1.55 !important; margin: 0 !important; color: #5f4a60 !important }
   body .home section.bh .bh-cta { position: static !important; flex-direction: column !important; align-items: flex-start !important; gap: 8px !important; margin-top: 16px !important; width: auto !important }
   body .home section.bh .bh-cta > .mag { width: auto !important; display: inline-block !important }
   body .home section.bh .bh-cta .bh-btn { width: auto !important; min-width: 0 !important; height: 38px; padding: 4px 4px 4px 14px !important; gap: 10px !important; font-size: 9px !important; letter-spacing: .1em !important }
@@ -210,7 +210,7 @@
 
   /* ---------- Our collections + banner ---------- */
   .phx { display: block; padding: 18px 16px 22px; background: var(--app-bg) }
-  .phx-h { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 12px; font-family: var(--serif, 'Playfair Display', serif); font-size: 15px; font-weight: 600; letter-spacing: .24em; color: #f3e3c8 }
+  .phx-h { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 12px; font-family: var(--serif, 'Playfair Display', serif); font-size: 15px; font-weight: 600; letter-spacing: .24em; color: #2a0630 }
   .phx-h i { flex: 1; max-width: 54px; height: 1px; background: linear-gradient(90deg, transparent, var(--app-gold)) }
   .phx-h i:last-child { background: linear-gradient(90deg, var(--app-gold), transparent) }
   .phx-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px }
@@ -316,11 +316,11 @@
   .co-paybox > div i { background: none !important; box-shadow: none !important; border: 0 !important; color: #b8862f; width: 18px; height: 18px }
   .co-paybox > div i::before { content: '✓'; font-style: normal; font-weight: 800; font-size: 14px }
   /* rest of the home page on plum */
-  .home > :not(.bh):not(.phx), .home > :not(.bh):not(.phx) section { background: var(--app-bg) !important; color: #f3e3c8 }
-  .home > :not(.bh):not(.phx) :is(h1, h2, h3, .serif) { color: #f3e3c8 !important }
-  .home > :not(.bh):not(.phx) :is(.eyebrow, .muted, p) { color: rgba(243, 227, 200, .78) !important }
-  .home > :not(.bh):not(.phx) .eyebrow { color: var(--app-gold) !important }
-  .home > :not(.bh):not(.phx) a:not(.btn):not(.pcard-link) { color: var(--app-gold) }
+  .home > :not(.bh):not(.phx), .home > :not(.bh):not(.phx) section { background: var(--app-bg) !important; color: #2a0630 }
+  .home > :not(.bh):not(.phx) :is(h1, h2, h3, .serif) { color: #2a0630 !important }
+  .home > :not(.bh):not(.phx) :is(.eyebrow, .muted, p) { color: #5f4a60 !important }
+  .home > :not(.bh):not(.phx) .eyebrow { color: var(--app-gold2) !important }
+  .home > :not(.bh):not(.phx) a:not(.btn):not(.pcard-link) { color: var(--app-gold2) }
   .home .pcard .pcard-meta, .home .pcard .pcard-meta * { color: var(--app-ink) !important }
 }
 @media (max-width: 699px) {
@@ -330,8 +330,8 @@
   .home > :not(.bh):not(.phx) .ed-in .ed-label, .home > :not(.bh):not(.phx) .studio-card .eyebrow { color: var(--app-gold2) !important }
   .home > :not(.bh):not(.phx) .ed-in .ed-p, .home > :not(.bh):not(.phx) .studio-card .muted, .home > :not(.bh):not(.phx) .studio-card p { color: #5b4a57 !important }
   .home .ed-in .bh-link { color: var(--app-ink) !important; border-color: var(--app-ink) !important }
-  .home .cu-pill { color: var(--app-gold) !important; border-color: var(--app-line) !important; opacity: 1 !important }
-  .home .cu-name, .home .cu-meta .serif { color: #f3e3c8 !important }
+  .home .cu-pill { color: var(--app-gold2) !important; border-color: var(--app-line) !important; opacity: 1 !important }
+  .home .cu-name, .home .cu-meta .serif { color: #2a0630 !important }
 }
 @media (max-width: 699px) {
   .home > :not(.bh):not(.phx) .ed-in .bh-btn, .home > :not(.bh):not(.phx) .ed-in .bh-btn * { color: #fff !important }
@@ -346,35 +346,35 @@
 
 @media (max-width: 699px) {
   /* top bar stays full width and solid while scrolling */
-  .site-header.compact .hdr { transform: none !important; background: #2a0630 !important }
+  .site-header.compact .hdr { transform: none !important; background: #f6efe3 !important }
 
   /* About page in the app style */
   body:has(.about2) { background: linear-gradient(180deg, var(--app-bg), var(--app-bg2)) fixed !important }
-  body:has(.about2) main.page, body:has(.about2) .about2 { background: transparent !important; color: #f3e3c8 !important }
+  body:has(.about2) main.page, body:has(.about2) .about2 { background: transparent !important; color: #2a0630 !important }
   body:has(.about2) .site-footer, body:has(.about2) .footer-fade { display: none !important }
   .about2 .ab-hero { display: block !important; padding: 76px 18px 10px !important }
-  .about2 .ab-hero .eyebrow, .about2 .eyebrow { color: var(--app-gold) !important; letter-spacing: .22em !important; font-size: 10.5px !important }
-  .about2 .ab-hero h1 { font-size: 30px !important; line-height: 1.12 !important; margin: 8px 0 12px !important; color: #f3e3c8 !important; letter-spacing: 0 !important }
-  .about2 .ab-lead { font-size: 14.5px !important; color: #f3e3c8 !important; margin: 0 0 6px !important }
-  .about2 .ab-sub { font-size: 13px !important; color: rgba(243, 227, 200, .72) !important }
+  .about2 .ab-hero .eyebrow, .about2 .eyebrow { color: var(--app-gold2) !important; letter-spacing: .22em !important; font-size: 10.5px !important }
+  .about2 .ab-hero h1 { font-size: 30px !important; line-height: 1.12 !important; margin: 8px 0 12px !important; color: #2a0630 !important; letter-spacing: 0 !important }
+  .about2 .ab-lead { font-size: 14.5px !important; color: #2a0630 !important; margin: 0 0 6px !important }
+  .about2 .ab-sub { font-size: 13px !important; color: #5f4a60 !important }
   .about2 .ab-cta { display: flex !important; align-items: center; gap: 16px !important; margin-top: 16px !important; flex-wrap: wrap }
   .about2 .btn.solid { background: linear-gradient(135deg, #f1d79c, #c9a05a) !important; color: var(--app-ink) !important; border: 0 !important; height: 44px; padding: 0 20px !important; font-size: 11px !important; font-weight: 800; letter-spacing: .1em !important }
-  .about2 .hl-link { color: var(--app-gold) !important; border-color: var(--app-gold) !important; font-size: 11px !important }
+  .about2 .hl-link { color: var(--app-gold2) !important; border-color: var(--app-gold) !important; font-size: 11px !important }
   .about2 .ab-photo { margin: 20px 0 0 !important; border-radius: 18px !important; overflow: hidden; background: radial-gradient(120% 90% at 60% 30%, #6b1a70, #3b0b42) !important; aspect-ratio: 4 / 3.6; max-height: 380px; position: relative }
   .about2 .ab-photo img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100% }
   .about2 .ab-chip { background: rgba(247, 239, 227, .95) !important; color: var(--app-ink) !important; font-size: 11px !important; border-radius: 999px !important; padding: 5px 10px !important }
   .about2 .ab-chip b { color: var(--app-ink) !important }
 
   .about2 .ab-stats { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; padding: 18px !important; margin: 0 !important; border: 0 !important; background: none !important }
-  .about2 .ab-stat { padding: 14px 12px !important; border: 1px solid var(--app-line) !important; border-radius: 14px !important; background: rgba(255, 255, 255, .05) !important; text-align: left }
-  .about2 .ab-stat strong { display: block; font-size: 22px !important; color: var(--app-gold) !important }
-  .about2 .ab-stat span { font-size: 11.5px !important; color: rgba(243, 227, 200, .75) !important }
+  .about2 .ab-stat { padding: 14px 12px !important; border: 1px solid var(--app-line) !important; border-radius: 14px !important; background: #fff !important; text-align: left }
+  .about2 .ab-stat strong { display: block; font-size: 22px !important; color: var(--app-gold2) !important }
+  .about2 .ab-stat span { font-size: 11.5px !important; color: #5f4a60 !important }
 
   .about2 :is(.ab-make, .ab-steps, .ab-traits, .ab-end, .svc, .studio) { padding: 26px 18px !important; margin: 0 !important; background: transparent !important }
   .about2 .sec-head { margin: 0 0 14px !important; text-align: left !important }
-  .about2 :is(h2, h3) { color: #f3e3c8 !important }
+  .about2 :is(h2, h3) { color: #2a0630 !important }
   .about2 .sec-head h2, .about2 .ab-end h2, .about2 .svc h2 { font-size: 24px !important; line-height: 1.15 !important; letter-spacing: 0 !important }
-  .about2 p { color: rgba(243, 227, 200, .78) }
+  .about2 p { color: #5f4a60 }
 
   .about2 .ab-cats { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; padding: 0 !important; margin: 0 !important; list-style: none }
   .about2 .ab-cat { display: block; position: relative; aspect-ratio: 1 / 1.05; border-radius: 14px; overflow: hidden; border: 1px solid var(--app-line) }
@@ -387,12 +387,12 @@
 
   .about2 .ab-steps-grid { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; padding: 0 !important; margin: 0 !important; list-style: none }
   .about2 .ab-step { display: grid !important; grid-template-columns: 40px minmax(0, 1fr); gap: 2px 12px; align-items: start; padding: 14px !important; border-radius: 14px !important; background: var(--app-card) !important; border: 0 !important; box-shadow: none !important }
-  .about2 .ab-step > span { grid-row: span 2; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--app-ink); color: var(--app-gold) !important; font-weight: 800; font-size: 13px }
+  .about2 .ab-step > span { grid-row: span 2; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--app-ink); color: var(--app-gold2) !important; font-weight: 800; font-size: 13px }
   .about2 .ab-step h3 { margin: 2px 0 0 !important; color: var(--app-ink) !important; font-size: 15px !important }
   .about2 .ab-step p { margin: 2px 0 0 !important; color: #5b4a57 !important; font-size: 12.5px !important; line-height: 1.5 }
 
   .about2 .ab-traits ul { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; padding: 0 !important; margin: 0 !important; list-style: none }
-  .about2 .ab-traits li { height: 44px; display: grid !important; place-items: center; border-radius: 999px !important; border: 1px solid var(--app-line) !important; background: rgba(255, 255, 255, .05) !important; color: var(--app-gold) !important; font-size: 11.5px !important; letter-spacing: .16em !important; padding: 0 !important }
+  .about2 .ab-traits li { height: 44px; display: grid !important; place-items: center; border-radius: 999px !important; border: 1px solid var(--app-line) !important; background: #fff !important; color: var(--app-gold2) !important; font-size: 11.5px !important; letter-spacing: .16em !important; padding: 0 !important }
 
   .about2 .svc-ico { background: rgba(217, 182, 118, .14) !important; border: 1px solid rgba(217, 182, 118, .55) !important; color: #d9b676 !important; box-shadow: none !important }
   .about2 .svc-ico svg, .about2 .svc-ico svg * { stroke: #d9b676 !important; color: #d9b676 !important }
@@ -408,3 +408,15 @@
 .about2 .ab-steps-grid, .about2 .ab-traits ul, .about2 .ab-cats { list-style: none !important; padding-left: 0 !important }
 .about2 .ab-steps-grid > li::marker { content: none }
 .about2 .ab-stats:has(> :only-child) { grid-template-columns: 1fr !important }
+
+/* ===== Cream phone theme: the few pieces that were drawn for a dark page ===== */
+@media (max-width: 699px) {
+  body .home section.bh .bh-headline, body .home section.bh .bh-headline * { color: #2a0630 !important; -webkit-text-fill-color: #2a0630; text-shadow: none !important }
+  body .home section.bh .bh-desc { color: #2a0630 !important; text-shadow: none !important }
+  body .home section.bh .bh-pill, body .home section.bh .bh-pill * { color: #2a0630 !important }
+  body .home section.bh .bh-cta > .bh-link { color: #2a0630 !important; border-color: #2a0630 !important }
+  html body .home .story3-card, html body .home .story3-panel { background: #fffaf2 !important; color: #2a0630 !important }
+  html body .home .story3-card :is(h1, h2, h3, .serif, p, span, small, b, li) { color: #2a0630 !important }
+  html body .home .story3-card a { color: #2a0630 !important; border-color: #2a0630 !important }
+  .home .cu-card :is(h3, p, span, small, b, .serif, .muted) { color: #fff !important }
+}
