@@ -83,16 +83,20 @@ export function AdminReviews() {
       <div className="dpos-bar-tools"><PeriodFilter value={per} onChange={setPer} /><ExportCsv name="reviews" header={['Product', 'Rating', 'Review', 'Email', 'Status']} rows={shown.map(r => [r.product_name || '', r.rating, r.body || '', r.email || '', r.status])} /></div>
       {e && <p role="alert" className="dpos-err">{e}</p>}
       <Card>
-        {!rv ? <p className="dpos-empty">Loading…</p> : !shown.length ? <p className="dpos-empty">No reviews here yet.</p> : shown.map(r => (
-          <div key={r.id} className="dpos-line" style={{ gridTemplateColumns: 'minmax(0,1fr) auto' }}>
-            <div><div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}><span style={{ color: '#c58a14' }}><Stars n={r.rating} size={14} /></span><b>{r.product_name}</b>
-              <span className={`dpos-pill ${r.status === 'published' ? 'ok' : r.status === 'rejected' ? 'bad' : 'warn'}`}>{r.status === 'published' ? 'Approved' : r.status === 'rejected' ? 'Hidden' : 'Pending'}</span>{r.is_demo && <span className="dpos-pill">Sample</span>}</div>
-              <p style={{ margin: '6px 0 2px' }}>{r.body}</p><span className="muted small">{r.email}</span></div>
-            <div style={{ display: 'flex', gap: 6, alignItems: 'flex-start', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
-              {r.status !== 'published' && <button className="dpos-btn sm" onClick={() => moderate(r.id, 'published')}>Approve</button>}
-              {r.status !== 'rejected' && <button className="dpos-btn ghost sm" onClick={() => moderate(r.id, 'rejected')}>Hide</button>}
-              <button className="dpos-btn danger sm" onClick={() => remove(r.id)}>Delete</button></div>
-          </div>))}
+        {!rv ? <p className="dpos-empty">Loading…</p> : !shown.length ? <p className="dpos-empty">No reviews here yet.</p> : (
+          <div className="dpos-tw"><table className="rv-tbl"><thead><tr><th>Product</th><th>Rating</th><th>Status</th><th>Review</th><th>Customer</th><th>Actions</th></tr></thead>
+            <tbody>{shown.map(r => (
+              <tr key={r.id}>
+                <td><b>{r.product_name}</b>{r.is_demo && <span className="dpos-pill">Sample</span>}</td>
+                <td><span style={{ color: '#c58a14' }}><Stars n={r.rating} size={14} /></span></td>
+                <td><span className={`dpos-pill ${r.status === 'published' ? 'ok' : r.status === 'rejected' ? 'bad' : 'warn'}`}>{r.status === 'published' ? 'Approved' : r.status === 'rejected' ? 'Hidden' : 'Pending'}</span></td>
+                <td className="rv-body" title={r.body || ''}>{r.body}</td>
+                <td>{r.email}</td>
+                <td><span className="rv-acts">
+                  {r.status !== 'published' && <button className="dpos-btn sm" onClick={() => moderate(r.id, 'published')}>Approve</button>}
+                  {r.status !== 'rejected' && <button className="dpos-btn ghost sm" onClick={() => moderate(r.id, 'rejected')}>Hide</button>}
+                  <button className="dpos-btn danger sm" onClick={() => remove(r.id)}>Delete</button></span></td>
+              </tr>))}</tbody></table></div>)}
       </Card>
     </AdminShell>
   );

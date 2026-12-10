@@ -2988,3 +2988,21 @@ html body div.dpos main.dpos-main table.dpos-ord .dpos-rowact > .dpos-pill:first
   html body div.dpos main.dpos-main .cp2-act > button { height: 30px !important; font-size: 9.5px !important; border-radius: 8px !important }
   html body div.dpos main.dpos-main footer.dpos-foot, html body div.dpos main.dpos-main footer.dpos-foot * { font-size: 9px !important; line-height: 1.8 }
 }
+/* reviews table */
+.rv-tbl td.rv-body { min-width: 240px; max-width: 360px; white-space: normal }
+.rv-tbl .rv-acts { display: flex; gap: 6px; flex-wrap: nowrap }
+.rv-tbl td .dpos-pill { white-space: nowrap }
+.rv-tbl td b + .dpos-pill { margin-left: 8px }
+@media (max-width: 760px) {
+  html body div.dpos main.dpos-main table.rv-tbl :is(th, td) { white-space: nowrap; text-align: left; padding: 8px 10px !important; vertical-align: middle }
+  html body div.dpos main.dpos-main table.rv-tbl td.rv-body { min-width: 220px; max-width: 220px; overflow: hidden; text-overflow: ellipsis }
+  html body div.dpos main.dpos-main table.rv-tbl .rv-acts .dpos-btn { height: 30px !important; padding: 0 10px !important; font-size: 10px !important; width: auto !important }
+  html body div.dpos main.dpos-main section:has(table.rv-tbl) { padding: 0 !important; overflow: hidden }
+}
+/* enquiries table: one line per enquiry, long messages open on hover */
+div.dpos .eq-tbl :is(th, td) { white-space: nowrap; text-align: left; vertical-align: middle; padding: 10px 12px }
+div.dpos .eq-tbl td.eq-msg { max-width: 220px; overflow: hidden; text-overflow: ellipsis }
+div.dpos .eq-tbl .eq2-sample { margin-left: 8px }
+div.dpos .eq-tbl .eq2-st { width: 116px; height: 32px; margin: 0 }
+div.dpos .eq-tbl .dpos-rowact { display: flex; gap: 6px; flex-wrap: nowrap; justify-content: flex-start }
+div.dpos .eq-card { padding: 0 !important; overflow: hidden }
