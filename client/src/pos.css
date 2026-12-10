@@ -2353,3 +2353,49 @@ html body div.dpos-modal .rrp-two > .rrp-foot { grid-column: 1 / -1; position: s
 html body div.dpos-modal .rrp-two > .rrp-foot button { height: 40px; min-height: 0; margin: 0; border-radius: 10px }
 html body div.dpos-modal .rrp-two > .rrp-foot .dpos-cta { width: auto; padding: 0 22px; box-shadow: none; font-size: 12px }
 @media (max-width: 760px) { html body div.dpos-modal .rrp.rrp-two { grid-template-columns: 1fr; gap: 8px } }
+
+/* Edit, Return, Exchange (and receive payment): the same box as Add Product. Purple header, white left panel, cream right panel. */
+html body div.dpos-modal > div.dpos-sheet.cm.cm > .dpos-mhead { margin-bottom: 0 !important; padding: 14px 22px !important; min-height: 70px; background: #330533 !important; border: 0; border-radius: 16px 16px 0 0 }
+html body div.dpos-modal > div.dpos-sheet.cm.cm > .dpos-mhead b { color: #fff !important; font-size: 17px !important }
+html body div.dpos-modal > div.dpos-sheet.cm.cm > .dpos-mhead b::before { content: none }
+html body div.dpos-modal > div.dpos-sheet.cm.cm > .dpos-mhead small { color: rgba(255, 255, 255, .7) !important; font-size: 12px; margin-top: 2px }
+html body div.dpos-modal > div.dpos-sheet.cm.cm > .dpos-mhead > button { width: 38px; height: 38px; border: 0 !important; border-radius: 50%; background: rgba(255, 255, 255, .16) !important; color: #fff !important }
+html body div.dpos-modal > div.dpos-sheet.cm.cm > .dpos-mhead > button:hover { background: rgba(255, 255, 255, .3) !important }
+
+html body div.dpos-modal > div.dpos-sheet.cm.cm .ei-two, html body div.dpos-modal > div.dpos-sheet.cm.cm .cm-cols, html body div.dpos-modal > div.dpos-sheet.cm.cm .rrp-two { gap: 0 !important; margin: 0 -16px !important; width: auto; max-width: none; align-items: stretch }
+html body div.dpos-modal > div.dpos-sheet.cm.cm .ei-colL, html body div.dpos-modal > div.dpos-sheet.cm.cm .ei-colR, html body div.dpos-modal > div.dpos-sheet.cm.cm .cm-col, html body div.dpos-modal > div.dpos-sheet.cm.cm .rrp-col { padding: 16px 22px; gap: 14px; background: #fff }
+html body div.dpos-modal > div.dpos-sheet.cm.cm .ei-colR, html body div.dpos-modal > div.dpos-sheet.cm.cm .cm-col + .cm-col, html body div.dpos-modal > div.dpos-sheet.cm.cm .rrp-col + .rrp-col { background: #f9f6f1; border-left: 1px solid #eee7de }
+html body div.dpos-modal > div.dpos-sheet.cm.cm .ei-card:not(.ei-totalc), html body div.dpos-modal > div.dpos-sheet.cm.cm .cm-card { border: 0; padding: 0; border-radius: 0; background: transparent; flex: none }
+html body div.dpos-modal > div.dpos-sheet.cm.cm .ei-totalc { background: #fff; border: 1px solid #e6dccd; border-radius: 12px }
+html body div.dpos-modal > div.dpos-sheet.cm.cm .ei-card h4, html body div.dpos-modal > div.dpos-sheet.cm.cm .cm-card h4 { margin: 0 0 4px; font-size: 15px; font-weight: 800; letter-spacing: 0; text-transform: none; color: #14101a }
+html body div.dpos-modal > div.dpos-sheet.cm.cm .cm-card h4 { margin-bottom: 10px }
+html body div.dpos-modal > div.dpos-sheet.cm.cm label.f, html body div.dpos-modal > div.dpos-sheet.cm.cm .cm-split label, html body div.dpos-modal > div.dpos-sheet.cm.cm .rrp-l, html body div.dpos-modal > div.dpos-sheet.cm.cm .adv-l { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #6f6673 }
+html body div.dpos-modal > div.dpos-sheet.cm.cm label.f > input, html body div.dpos-modal > div.dpos-sheet.cm.cm .ei-dd input, html body div.dpos-modal > div.dpos-sheet.cm.cm .ei-dd select, html body div.dpos-modal > div.dpos-sheet.cm.cm .ei-card textarea, html body div.dpos-modal > div.dpos-sheet.cm.cm .ei-search input[type=search], html body div.dpos-modal > div.dpos-sheet.cm.cm input.cm-field, html body div.dpos-modal > div.dpos-sheet.cm.cm .adv-given input { height: 42px !important; border: 1px solid #cdc4d4 !important; border-radius: 12px !important; background: #fff !important; font-size: 13.5px }
+html body div.dpos-modal > div.dpos-sheet.cm.cm .ei-card textarea { height: auto !important; min-height: 84px !important }
+html body div.dpos-modal > div.dpos-sheet.cm.cm .ei-foot, html body div.dpos-modal > div.dpos-sheet.cm.cm > .mfoot, html body div.dpos-modal > div.dpos-sheet.cm.cm .rrp-foot { margin: 0 -16px !important; padding: 12px 22px; border-top: 1px solid #eee7de; background: #fff }
+html body div.dpos-modal > div.dpos-sheet.cm.cm .cm-toggle { margin: 12px 6px 0 }
+@media (max-width: 860px) { html body div.dpos-modal > div.dpos-sheet.cm.cm .ei-colR, html body div.dpos-modal > div.dpos-sheet.cm.cm .cm-col + .cm-col, html body div.dpos-modal > div.dpos-sheet.cm.cm .rrp-col + .rrp-col { border-left: 0; border-top: 1px solid #eee7de } }
+
+/* Receive remaining payment: a short portrait window, one column. */
+html body div.dpos-modal > div.dpos-sheet.cm.cm.cm-pay-w { width: min(430px, 96vw) !important }
+html body div.dpos-modal > div.dpos-sheet.cm.cm.cm-pay-w > .dpos-mhead { min-height: 52px; padding: 8px 16px !important }
+html body div.dpos-modal > div.dpos-sheet.cm.cm.cm-pay-w > .dpos-mhead > button { width: 32px; height: 32px }
+html body div.dpos-modal > div.dpos-sheet.cm.cm .rrp.rrp-two { grid-template-columns: minmax(0, 1fr) !important }
+html body div.dpos-modal > div.dpos-sheet.cm.cm .rrp-two > .rrp-col { padding: 10px 16px 0; gap: 6px; background: #fff; border: 0 }
+html body div.dpos-modal > div.dpos-sheet.cm.cm .rrp-two > .rrp-col + .rrp-col { padding: 6px 16px 10px }
+html body div.dpos-modal > div.dpos-sheet.cm-pay-w .rrp-two .rrp-box { padding: 6px 12px; border-radius: 10px }
+html body div.dpos-modal > div.dpos-sheet.cm-pay-w .rrp-box:first-child { display: flex; align-items: baseline; gap: 8px } html body div.dpos-modal > div.dpos-sheet.cm-pay-w .rrp-box:first-child small { display: none }
+html body div.dpos-modal > div.dpos-sheet.cm-pay-w .rrp-tiles { gap: 6px } html body div.dpos-modal > div.dpos-sheet.cm-pay-w .rrp-tiles > div { padding: 5px; border-radius: 10px }
+html body div.dpos-modal > div.dpos-sheet.cm-pay-w .rrp-tiles b { font-size: 14px }
+html body div.dpos-modal > div.dpos-sheet.cm-pay-w .rrp-info { padding: 5px 12px; font-size: 11.5px }
+html body div.dpos-modal > div.dpos-sheet.cm.cm.cm-pay-w .adv-given input { height: 36px !important; border-radius: 10px !important }
+html body div.dpos-modal > div.dpos-sheet.cm-pay-w .rrp-two .rrp-final { flex: none; padding: 6px } html body div.dpos-modal > div.dpos-sheet.cm-pay-w .rrp-final b { font-size: 20px; line-height: 1.2 }
+html body div.dpos-modal > div.dpos-sheet.cm-pay-w .rrp-note { padding: 5px 10px; font-size: 10.5px; line-height: 1.4 }
+html body div.dpos-modal > div.dpos-sheet.cm.cm.cm-pay-w .rrp-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 10px 16px }
+html body div.dpos-modal > div.dpos-sheet.cm.cm.cm-pay-w .rrp-foot button { height: 36px; padding: 0 8px; font-size: 11px }
+html body div.dpos-modal > div.dpos-sheet.cm.cm.cm-pay-w .rrp-foot .dpos-cta { grid-column: 1 / -1; order: -1; width: 100%; height: 40px }
+/* The payment buttons sit inside the already full-width grid, so no negative side margin. */
+html body div.dpos-modal > div.dpos-sheet.cm.cm .rrp-two > .rrp-foot { margin: 0 !important }
+html body div.dpos-modal > div.dpos-sheet.cm.cm.cm-pay-w .rrp-foot button { display: flex; align-items: center; justify-content: center; white-space: nowrap }
+/* Product leaderboard: title and search are not flush against the card edge. */
+html body div.dpos .dpos-card > .an-head { padding: 12px 16px 6px !important; margin: 0 !important }

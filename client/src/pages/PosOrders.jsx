@@ -276,7 +276,7 @@ function EditInvoice({ sale, onClose, onSaved }) {
           </div>, 'ei-totalc')}
         </div>
         {err && <p className="dpos-err" role="alert">{err}</p>}
-        <div className="ei-foot"><span className="ei-hint">Exchange? Use <b>Return</b> and tick “This is an exchange”.</span><button type="button" className="dpos-btn ghost" onClick={onClose}>Cancel</button><button className="dpos-btn" disabled={busy}>{busy ? 'Saving…' : 'Save changes'}</button></div>
+        <div className="ei-foot"><span className="ei-hint">Exchange? Use <b>Return</b> and choose “Exchange”.</span><button type="button" className="dpos-btn ghost" onClick={onClose}>Cancel</button><button className="dpos-btn" disabled={busy}>{busy ? 'Saving…' : 'Save changes'}</button></div>
       </form>
     </Modal>
   );
@@ -447,7 +447,7 @@ function AdvanceDetail({ code, manager, onClose, onChanged, onBilled }) {
           <p className="rrp-note">Confirmation marks the order Completed, creates one official invoice, and recognizes the full {inr(a.total)} as revenue.</p>
           </div>
           <div className="rrp-foot">
-            <button className="dpos-btn ghost" disabled={busy} onClick={() => setStatus(a.status === 'pending' ? 'ready' : 'pending')}>{a.status === 'pending' ? 'Mark ready for collection' : 'Back to pending'}</button>
+            <button className="dpos-btn ghost" disabled={busy} onClick={() => setStatus(a.status === 'pending' ? 'ready' : 'pending')}>{a.status === 'pending' ? 'Mark ready' : 'Back to pending'}</button>
             {manager && <button className="dpos-btn danger" disabled={busy} onClick={() => confirm(`Cancel ${a.code}? Remember to hand back the ${inr(a.deposit)} advance.`) && setStatus('cancelled')}>Cancel order</button>}
             <button className="dpos-cta" disabled={busy} onClick={bill}>{busy ? 'Billing…' : `Collect ${inr(a.balance)} & generate bill`}</button>
           </div>
@@ -464,7 +464,7 @@ function AdvanceDetail({ code, manager, onClose, onChanged, onBilled }) {
             <PayPicker value={pay} onChange={setPay} amount={a.balance} label="Balance paid by" />{(() => { const pp = payParts(pay, a.balance); const cashPart = pp.mode === 'cash' ? a.balance : pp.split?.cash || 0; const got = given.trim() ? toPaise(given) : 0; return cashPart > 0 && <label className="adv-l adv-given">CASH RECEIVED (OPTIONAL)<input inputMode="decimal" value={given} onChange={e => setGiven(e.target.value.replace(/[^\d.]/g, ''))} placeholder={`${(cashPart / 100).toFixed(2)}`} />{got > cashPart && <small>Return {inr(got - cashPart)} to the customer</small>}</label> })()}
             <button className="dpos-cta" disabled={busy} onClick={bill}>{busy ? 'Billing…' : `Collect ${inr(a.balance)} & generate bill`}</button></div>}
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
-            {open && <button className="dpos-btn ghost" disabled={busy} onClick={() => setStatus(a.status === 'pending' ? 'ready' : 'pending')}>{a.status === 'pending' ? 'Mark ready for collection' : 'Back to pending'}</button>}
+            {open && <button className="dpos-btn ghost" disabled={busy} onClick={() => setStatus(a.status === 'pending' ? 'ready' : 'pending')}>{a.status === 'pending' ? 'Mark ready' : 'Back to pending'}</button>}
             {open && manager && <button className="dpos-btn danger" disabled={busy} onClick={() => confirm(`Cancel ${a.code}? Remember to hand back the ${inr(a.deposit)} advance.`) && setStatus('cancelled')}>Cancel order</button>}
             {a.invoiceNo && <button className="dpos-btn" onClick={() => api('/admin/pos/sales/' + encodeURIComponent(a.invoiceNo)).then(x => setInvPv({ invoiceNo: a.invoiceNo, shareToken: (x.sale || x).shareToken })).catch(e => setErr(e.message))}>View invoice</button>}
           </div>

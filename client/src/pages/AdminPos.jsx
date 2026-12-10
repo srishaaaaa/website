@@ -499,8 +499,7 @@ function ProductsBoard({ rep }) {
   return (
     <section className="dpos-card">
       <div className="an-head"><h2>Product Sales Leaderboard</h2>
-        <label className="an-search"><SearchGlyph /><span className="sr">Search product</span><input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search product…" /></label>
-        <ExportCsv name="product-sales" header={['Rank', 'Product', 'Qty sold', 'Revenue (₹)', 'Market share %']} rows={rows.map(p => [p.rank, p.name, p.qty, (p.revenue / 100).toFixed(2), (p.revenue / total * 100).toFixed(1)])} /></div>
+        <label className="an-search"><SearchGlyph /><span className="sr">Search product</span><input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Search product…" /></label></div>
       {!rep ? <Empty>Loading…</Empty> : !all.length ? <Empty>No sales in this period.</Empty> : !rows.length ? <Empty>No product matches.</Empty> : (
         <div className="dpos-tw"><table><thead><tr><th>Rank</th><th>Product name</th><th className="r">Qty sold</th><th className="r">Revenue</th><th>Market share</th></tr></thead>
           <tbody>{rows.map(p => { const pct = p.revenue / total * 100; return (
