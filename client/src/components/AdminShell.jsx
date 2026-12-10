@@ -127,6 +127,7 @@ export default function AdminShell({ title, sub, actions, children }) {
             </div>) : null;
         })}
         <div className="dpos-sfoot">
+          <Link to="/" className="dpos-logout dpos-store">← View Store</Link>
           <button type="button" className="dpos-logout" onClick={signOut}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" /></svg>Log out</button>
           <div className="dpos-access"><span>{initial}</span><b>{manager ? 'Admin Access' : 'Staff Access'}</b></div>
         </div>
