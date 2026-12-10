@@ -81,29 +81,7 @@ const sideScroll = { top: 0, left: 0 };
 // Hide the menu to give the page the full screen; remembered on this device.
 const readHidden = () => { try { return localStorage.getItem('dhanya.sideHidden') === '1' } catch { return false } };
 
-// On a phone, a table too wide for the screen is shown as cards: mark it and give every cell its column heading.
-function useCardTables() {
-  useEffect(() => {
-    const main = document.querySelector('.dpos-main'); if (!main) return;
-    let raf = 0;
-    const run = () => {
-      raf = 0;
-      for (const t of main.querySelectorAll('table')) {
-        if (innerWidth > 760) { t.classList.remove('mc'); continue }
-        if (!t.classList.contains('mc') && !(t.parentElement.clientWidth && t.scrollWidth > t.parentElement.clientWidth + 4)) continue;
-        t.classList.add('mc');
-        const heads = [...t.querySelectorAll('thead th')].map(h => h.textContent.trim());
-        for (const tr of t.querySelectorAll('tbody tr')) [...tr.children].forEach((td, n) => { td.dataset.l = tr.children.length === heads.length ? heads[n] : '' });
-      }
-    };
-    const later = () => { raf ||= requestAnimationFrame(run) };
-    const mo = new MutationObserver(later); mo.observe(main, { childList: true, subtree: true }); addEventListener('resize', later); later();
-    return () => { mo.disconnect(); removeEventListener('resize', later); cancelAnimationFrame(raf) };
-  }, []);
-}
-
 export default function AdminShell({ title, sub, actions, children }) {
-  useCardTables();
   const side = useRef();
   useLayoutEffect(() => {
     const el = side.current; if (!el) return;

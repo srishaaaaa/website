@@ -1089,16 +1089,6 @@ html body div.dpos .dpos-titlebar h1 { font-size: 22px !important }
   html body div.dpos .dlv2-tw input { width: 64px !important; min-width: 0 }
 
   /* Order History: a compact card per bill */
-  html body div.dpos table.dpos-ord tbody tr { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 12px 14px !important }
-  html body div.dpos table.dpos-ord tbody td { display: block !important; padding: 0 !important; border: 0 !important; min-height: 0 !important; height: auto !important; text-align: left }
-  html body div.dpos table.dpos-ord tbody td:nth-child(1) { grid-column: 1; grid-row: 1; font-weight: 800 }
-  html body div.dpos table.dpos-ord tbody td:nth-child(3) { grid-column: 2; grid-row: 1; text-align: right; font-size: 12px }
-  html body div.dpos table.dpos-ord tbody td:nth-child(2) { grid-column: 1; grid-row: 2 }
-  html body div.dpos table.dpos-ord tbody td:nth-child(4) { grid-column: 2; grid-row: 2; text-align: right; font-size: 12px }
-  html body div.dpos table.dpos-ord tbody td:nth-child(5) { grid-column: 1; grid-row: 3 }
-  html body div.dpos table.dpos-ord tbody td:nth-child(6) { grid-column: 2; grid-row: 3; text-align: right }
-  html body div.dpos table.dpos-ord tbody td:nth-child(n+7) { grid-column: 1 / -1; margin-top: 6px }
-  html body div.dpos table.dpos-ord tbody td:empty { display: none !important }
 
   /* Measurements rows */
   html body div.dpos .msp-sel { height: 30px !important; font-size: 11px !important; padding: 0 8px !important; width: auto !important; min-width: 0 }
@@ -1157,10 +1147,6 @@ html body div.dpos .dpos-titlebar h1 { font-size: 22px !important }
   html body div.dpos .dpos-main dd, html body div.dpos .dpos-main p, html body div.dpos .dpos-main b { overflow-wrap: anywhere }
 
   /* Order History: status and all icons on one line */
-  html body div.dpos table.dpos-ord .dpos-rowact { gap: 4px !important }
-  html body div.dpos table.dpos-ord .dpos-rowact .ra { width: 30px !important; height: 30px !important }
-  html body div.dpos table.dpos-ord .dpos-rowact .ra svg { width: 15px; height: 15px }
-  html body div.dpos table.dpos-ord tbody td:nth-child(n+7) > * { flex-wrap: nowrap !important }
 
   /* Billing: item name (with Catalog) on top, price · qty · measure · delete underneath */
   html body div.dpos .bpw .bp-lines .dpos-lh { display: none !important }
@@ -1181,21 +1167,6 @@ html body div.dpos .dpos-titlebar h1 { font-size: 22px !important }
   html body div.dpos .bpw .bp-cust input, html body div.dpos .bpw .bp-sum input, html body div.dpos .bpw .bp-sum select { height: 42px !important; font-size: 14px !important }
 }
 @media (max-width: 640px) {
-  html body div.dpos table.dpos-ord, html body div.dpos table.dpos-ord tbody { width: 100% !important; min-width: 0 !important; display: block !important }
-  html body div.dpos table.dpos-ord thead { display: none !important }
-  html body div.dpos table.dpos-ord tbody tr { width: 100% !important; box-sizing: border-box; grid-template-columns: minmax(0, 1fr) auto !important }
-  html body div.dpos table.dpos-ord tbody td { grid-column: auto !important; grid-row: auto !important; text-align: left !important; font-size: 12.5px }
-  html body div.dpos table.dpos-ord tbody td.oid { grid-column: 1 !important; grid-row: 1 !important; font-size: 13px !important }
-  html body div.dpos table.dpos-ord tbody td.due { grid-column: 2 !important; grid-row: 1 !important; text-align: right !important; font-weight: 800 }
-  html body div.dpos table.dpos-ord tbody td:nth-child(3) { grid-column: 1 !important; grid-row: 2 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-  html body div.dpos table.dpos-ord tbody td:nth-child(2) { grid-column: 2 !important; grid-row: 2 !important; text-align: right !important; display: flex !important; gap: 5px; justify-content: flex-end; align-items: baseline; white-space: nowrap }
-  html body div.dpos table.dpos-ord tbody td:nth-child(2) > * { display: inline !important; font-size: 12px }
-  html body div.dpos table.dpos-ord tbody td:nth-child(4) { grid-column: 1 !important; grid-row: 3 !important; font-size: 12px }
-  html body div.dpos table.dpos-ord tbody td:nth-child(5) { grid-column: 2 !important; grid-row: 3 !important; justify-self: end }
-  html body div.dpos table.dpos-ord .ord-tags { display: flex !important; flex-wrap: nowrap; gap: 4px }
-  html body div.dpos table.dpos-ord tbody td.r { grid-column: 1 / -1 !important; grid-row: 4 !important; margin-top: 6px }
-  html body div.dpos table.dpos-ord tbody td.r .dpos-rowact { justify-content: space-between; width: 100% }
-  html body div.dpos table.dpos-ord tbody td.r .dpos-pill { flex: none; font-size: 9.5px; padding: 4px 8px }
   html body div.dpos .dpos-split, html body div.dpos .an-cols { grid-template-columns: minmax(0, 1fr) !important; display: grid !important }
   html body div.dpos .dpos-split > *, html body div.dpos .an-cols > * { min-width: 0 !important; max-width: 100% !important; width: auto !important }
   html body div.dpos .cp-filt { flex-wrap: wrap !important; overflow: visible !important }
@@ -1207,8 +1178,6 @@ html body div.dpos .dpos-titlebar h1 { font-size: 22px !important }
   html body div.dpos:has(.dpos-mbar) > .dpos-main { padding-bottom: 80px !important }
   html body div.dpos .dpos-rowact button.ra, html body div.dpos .dpos-rowact a.ra { width: 30px !important; min-width: 30px !important; height: 30px !important; min-height: 30px !important; padding: 0 !important; border-radius: 8px !important }
   html body div.dpos .dpos-rowact .ra svg { width: 15px !important; height: 15px !important }
-  html body div.dpos table.dpos-ord .dpos-rowact { gap: 0 !important; justify-content: space-between !important }
-  html body div.dpos table.dpos-ord .dpos-rowact .ra { width: 29px !important; min-width: 29px !important; height: 29px !important; min-height: 29px !important }
   html body div.dpos .dpos-tw tbody td { padding-top: 8px !important; padding-bottom: 8px !important }
 }
 @media (max-width: 640px) {
@@ -1229,20 +1198,6 @@ html body div.dpos .dpos-titlebar h1 { font-size: 22px !important }
   html body div.dpos .dlv2-tw input { width: 52px !important }
 }
 @media (max-width: 640px) {
-  html body div.dpos table:has(td.xp-amt), html body div.dpos table:has(td.xp-amt) tbody, html body div.dpos table:has(td.xp-amt) tfoot { display: block !important; width: 100% !important; min-width: 0 !important }
-  html body div.dpos table:has(td.xp-amt) thead { display: none !important }
-  html body div.dpos table:has(td.xp-amt) tbody tr { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 10px 12px !important; border-bottom: 1px solid #ecebef }
-  html body div.dpos table:has(td.xp-amt) tbody td { display: block !important; padding: 0 !important; border: 0 !important; white-space: normal !important; min-width: 0 !important; text-align: left !important }
-  html body div.dpos table:has(td.xp-amt) tbody td:nth-child(2) { grid-column: 1; grid-row: 1; font-weight: 800 }
-  html body div.dpos table:has(td.xp-amt) tbody td.xp-amt { grid-column: 2; grid-row: 1; text-align: right !important }
-  html body div.dpos table:has(td.xp-amt) tbody td.xp-date { grid-column: 1; grid-row: 2; font-size: 12px; color: #6b6670 }
-  html body div.dpos table:has(td.xp-amt) tbody td.xp-paid { grid-column: 2; grid-row: 2; text-align: right !important; font-size: 12px }
-  html body div.dpos table:has(td.xp-amt) tbody td:nth-child(3) { grid-column: 1; grid-row: 3 }
-  html body div.dpos table:has(td.xp-amt) tbody td:nth-child(5) { grid-column: 1; grid-row: 4 }
-  html body div.dpos table:has(td.xp-amt) tbody td.r { grid-column: 2; grid-row: 3 / span 2; justify-self: end; min-width: 0 !important }
-  html body div.dpos table:has(td.xp-amt) tfoot tr { display: flex !important; justify-content: space-between; padding: 10px 12px }
-  html body div.dpos table:has(td.xp-amt) tfoot td { padding: 0 !important; border: 0 !important }
-  html body div.dpos table:has(td.xp-amt) tfoot td:empty { display: none !important }
 }
 @media (max-width: 640px) {
   /* Billing summary on phones: bill type and payment buttons fit inside the card, even spacing */
@@ -2497,14 +2452,6 @@ html body div.dpos .bp-unit button { height: 100% !important; align-self: stretc
   html body div.dpos .eq2-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; overflow-wrap: anywhere }
 
   /* a table too wide for the phone becomes one card per row, each value under its heading */
-  html body div.dpos table.mc, html body div.dpos table.mc tbody { display: block; width: 100% !important; min-width: 0 !important }
-  html body div.dpos table.mc thead { display: none }
-  html body div.dpos table.mc tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 12px; padding: 14px; border-bottom: 1px solid #ece8e1 }
-  html body div.dpos table.mc td { display: block; width: auto !important; min-width: 0; padding: 0 !important; border: 0; text-align: left !important; white-space: normal !important; overflow-wrap: anywhere }
-  html body div.dpos table.mc td[data-l]:not([data-l=""])::before { content: attr(data-l); display: block; margin-bottom: 2px; font-size: 9.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8a8290 }
-  html body div.dpos table.mc td:last-child { grid-column: 1 / -1 }
-  html body div.dpos table.mc td .advt-st { justify-content: space-between; flex-direction: row; flex-wrap: wrap; gap: 8px }
-  html body div.dpos table.mc td .dpos-rowact { justify-content: flex-start; flex-wrap: wrap }
 }
 /* (phones) these outrank the older tablet rules for the same boxes */
 @media (max-width: 760px) {
@@ -2534,3 +2481,18 @@ html body div.dpos .bp-unit button { height: 100% !important; align-self: stretc
   html body div.dpos main.dpos-main ul.adm-enq > li.eq2.eq2 { display: flex !important; flex-direction: column !important; align-items: stretch !important; width: 100% !important }
 }
 @media (max-width: 760px) { html body div.dpos main.dpos-main li.eq2 dl.eq2-facts { display: flex !important; flex-wrap: wrap !important; gap: 4px 12px; width: 100% } html body div.dpos main.dpos-main li.eq2 dl.eq2-facts > * { min-width: 0; max-width: 100%; overflow-wrap: anywhere } }
+
+/* Phones: every admin list is a real table, one line per row; swipe sideways to see the other columns. */
+@media (max-width: 760px) {
+  html body div.dpos main.dpos-main .dpos-tw { display: block; width: 100%; max-width: 100%; overflow-x: auto !important; -webkit-overflow-scrolling: touch }
+  html body div.dpos main.dpos-main .dpos-tw > table { display: table !important; width: max-content !important; min-width: 100% !important; table-layout: auto !important; border-collapse: collapse }
+  html body div.dpos main.dpos-main .dpos-tw > table > thead { display: table-header-group !important }
+  html body div.dpos main.dpos-main .dpos-tw > table > tbody { display: table-row-group !important }
+  html body div.dpos main.dpos-main .dpos-tw > table > tfoot { display: table-footer-group !important }
+  html body div.dpos main.dpos-main .dpos-tw > table > * > tr { display: table-row !important }
+  html body div.dpos main.dpos-main .dpos-tw > table > * > tr > th, html body div.dpos main.dpos-main .dpos-tw > table > * > tr > td { display: table-cell !important; width: auto !important; padding: 10px 12px !important; white-space: nowrap !important; vertical-align: middle !important; text-align: left; border-bottom: 1px solid #ece8e1 }
+  html body div.dpos main.dpos-main .dpos-tw > table > * > tr > .r { text-align: right }
+  html body div.dpos main.dpos-main .dpos-tw td br { display: none }
+  html body div.dpos main.dpos-main .dpos-tw td > div:not(.dpos-rowact):not(.advt-st), html body div.dpos main.dpos-main .dpos-tw td > small, html body div.dpos main.dpos-main .dpos-tw td > span.ret-badge { display: inline-block !important; margin: 0 0 0 8px !important; white-space: nowrap }
+  html body div.dpos main.dpos-main .dpos-tw td .advt-st, html body div.dpos main.dpos-main .dpos-tw td .dpos-rowact { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center; justify-content: flex-start; gap: 6px; margin: 0 !important }
+}
