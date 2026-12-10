@@ -2804,3 +2804,68 @@ html body div.dpos main.dpos-main table.dpos-ord .dpos-rowact > .dpos-pill:first
   html body div.dpos main.dpos-main .bp-lines .ln-namecat > input { flex: none !important; height: 36px !important }
   html body div.dpos main.dpos-main .bp-lines .ln-namecat > .ln-cat { flex: none; height: 36px }
 }
+@media (max-width: 760px) {
+  /* delivery rules: same small scale and even button rows as the other pages */
+  html body div.dpos main.dpos-main:has(.dlv2) .dpos-head-r > *, html body div.dpos main.dpos-main:has(.dlv2) .dpos-head-r button { min-width: 0; height: 36px !important; min-height: 0 !important; padding: 0 8px !important; font-size: 10px !important; white-space: nowrap; line-height: 1 }
+  html body div.dpos main.dpos-main .dlv2 { gap: 10px }
+  html body div.dpos main.dpos-main .dlv2 .dlv2-head { padding: 10px 12px !important; gap: 10px; min-height: 0 !important; align-items: center }
+  html body div.dpos main.dpos-main .dlv2 .dlv2-ic { width: 32px !important; height: 32px !important; flex: 0 0 32px; border-radius: 9px }
+  html body div.dpos main.dpos-main .dlv2 .dlv2-t { flex: 1; min-width: 0; text-align: left }
+  html body div.dpos main.dpos-main .dlv2 .dlv2-t b { font-size: 13px !important }
+  html body div.dpos main.dpos-main .dlv2 .dlv2-t i { font-size: 8.5px !important }
+  html body div.dpos main.dpos-main .dlv2 .dlv2-t :is(small, em) { font-size: 10.5px !important; line-height: 1.4 }
+  html body div.dpos main.dpos-main .dlv2 .dlv2-chev { width: 28px !important; height: 28px !important; flex: 0 0 28px }
+  html body div.dpos main.dpos-main .dlv2 .dlv2-bar button { height: 34px !important; min-height: 0 !important; font-size: 11px !important }
+  html body div.dpos main.dpos-main .dlv2 .dlv2-body { padding: 12px !important }
+  html body div.dpos main.dpos-main .dlv2 .dlv2-bh p { font-size: 10px !important; margin-bottom: 2px }
+  html body div.dpos main.dpos-main .dlv2 .dlv2-bh small { font-size: 10.5px !important }
+  html body div.dpos main.dpos-main .dlv2 .dlv2-tw th { font-size: 8px !important; padding: 6px 2px !important }
+  html body div.dpos main.dpos-main .dlv2 .dlv2-tw th:last-child { font-size: 0 !important }
+  html body div.dpos main.dpos-main .dlv2 .dlv2-tw td { padding: 4px 2px !important }
+  html body div.dpos main.dpos-main .dlv2 .dlv2-tw input { height: 32px !important; font-size: 12px !important; padding: 0 6px !important }
+  html body div.dpos main.dpos-main .dlv2 .dlv2-tw button { width: 28px !important; height: 28px !important; min-height: 0 !important }
+}
+@media (max-width: 760px) {
+  /* one bill item: name, catalog, then price beside GST, then quantity with its two tools; every box 36px */
+  html body div.dpos main.dpos-main .bp-lines .dpos-line { display: flex !important; flex-direction: column; align-items: stretch; gap: 8px; width: 100% }
+  html body div.dpos main.dpos-main .bp-lines .dpos-line > .dpos-grid.ln-cols { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 8px !important; width: 100% }
+  html body div.dpos main.dpos-main .bp-lines .dpos-grid.ln-cols > .ln-namecat { grid-column: 1 / -1 !important }
+  html body div.dpos main.dpos-main .bp-lines .dpos-grid.ln-cols > :is(input, select) { grid-column: auto !important; grid-row: auto !important; width: 100% !important; height: 36px !important; margin: 0 !important; text-align: left; padding: 0 10px !important }
+  html body div.dpos main.dpos-main .bp-lines .dpos-line > .ln-end { display: flex !important; align-items: center; justify-content: space-between; gap: 8px; width: 100% }
+  html body div.dpos main.dpos-main .bp-lines .ln-end > .dpos-qty { flex: 1; max-width: 50%; height: 36px; display: flex; align-items: center; box-sizing: border-box }
+  html body div.dpos main.dpos-main .bp-lines .ln-end > .dpos-qty > input { flex: 1; min-width: 0; width: 100% !important; height: 32px !important; text-align: center; border: 0 !important }
+  html body div.dpos main.dpos-main .bp-lines .ln-end > .dpos-qty > button { height: 32px !important; min-height: 0 !important }
+  html body div.dpos main.dpos-main .bp-lines .ln-end > .ln-acts { display: flex; gap: 8px; margin: 0 }
+  html body div.dpos main.dpos-main .bp-lines .ln-acts > button { width: 36px !important; height: 36px !important; min-height: 0 !important; margin: 0 !important }
+}
+@media (max-width: 760px) {
+  html body div.dpos main.dpos-main .dpos-lines.bp-lines .dpos-line .dpos-grid.ln-cols > :is(input, select) { max-width: none !important; justify-self: stretch }
+  html body div.dpos main.dpos-main .dpos-lines.bp-lines .dpos-line > div.ln-end { align-self: stretch; width: auto !important; grid-column: 1 / -1; padding: 0 !important; margin: 0 !important }
+  html body div.dpos main.dpos-main .dpos-lines.bp-lines .dpos-line > div.ln-end > div.dpos-qty { flex: 1 1 0; max-width: none !important; width: auto !important; justify-content: space-between }
+}
+@media (max-width: 760px) {
+  /* product sizes: one line per size, in both Add and Edit */
+  html body .dpos-modal > form.pe2 .pe2-var { padding: 12px 10px !important }
+  html body .dpos-modal > form.pe2 table.pe-vars tr { grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, .6fr) 62px !important; gap: 4px !important; padding: 5px !important }
+  html body .dpos-modal > form.pe2 table.pe-vars thead tr { padding: 0 5px !important }
+  html body .dpos-modal > form.pe2 table.pe-vars :is(thead, tbody, tfoot) tr > :nth-child(6) { grid-column: auto !important }
+  html body .dpos-modal > form.pe2 table.pe-vars tbody td:last-child { grid-column: auto !important; display: flex !important; gap: 3px !important; justify-content: flex-end }
+  html body .dpos-modal > form.pe2 table.pe-vars tbody td:last-child button { padding: 0 !important; height: 30px !important; flex: 0 0 24px; width: 24px !important; border-radius: 7px !important }
+  html body .dpos-modal > form.pe2 table.pe-vars tbody td:last-child button:first-child { flex: 0 0 35px; width: 35px !important; font-size: 8.5px !important }
+  html body .dpos-modal > form.pe2 table.pe-vars td input { height: 30px !important; font-size: 11.5px !important; padding: 0 2px !important }
+  html body .dpos-modal > form.pe2 table.pe-vars tfoot td:last-child { grid-column: 1 / -1 !important }
+  html body .dpos-modal > form.pe2 table.pe-vars tfoot td:last-child button { height: 32px !important; color: #4a1050 !important; background: #f6eaf6 !important; border: 1px solid #d9bfdb !important; opacity: 1 !important }
+  html body .dpos-modal > form.pe2 table.pe-vars tfoot td:last-child button:disabled { color: #8a7a8c !important }
+
+  html body .dpos-modal > form.pe2 .pe2-rows { gap: 6px !important }
+  html body .dpos-modal > form.pe2 :is(.pe2-rh, .pe2-row) { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) 28px !important; gap: 4px !important; align-items: end }
+  html body .dpos-modal > form.pe2 .pe2-rh { padding: 0 5px }
+  html body .dpos-modal > form.pe2 .pe2-rh span { display: block !important; font-size: 8.5px !important; line-height: 1.25; text-align: center; letter-spacing: 0 }
+  html body .dpos-modal > form.pe2 .pe2-row { padding: 5px !important; border-radius: 10px !important; align-items: center }
+  html body .dpos-modal > form.pe2 .pe2-row input { height: 30px !important; font-size: 11.5px !important; padding: 0 2px !important; text-align: center; grid-column: auto !important }
+  html body .dpos-modal > form.pe2 .pe2-row button { width: 28px !important; height: 30px !important; min-height: 0 !important; padding: 0 !important; grid-column: auto !important }
+
+  /* totals under the sizes: two even columns */
+  html body .dpos-modal > form.pe2 .pe2-tot { display: grid !important; grid-template-columns: 1fr 1fr; gap: 6px 12px; padding: 10px 14px !important; margin: 0 !important }
+  html body .dpos-modal > form.pe2 .pe2-tot > * { margin: 0 !important; display: flex; justify-content: space-between; gap: 6px }
+}
