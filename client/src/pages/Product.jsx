@@ -72,9 +72,6 @@ function Accordion({ title, children, open = false }) {
 }
 
 export default function Product() {
-  const [dinfo, setDinfo] = useState(null);
-  useEffect(() => { api('/delivery-info').then(setDinfo).catch(() => {}) }, []);
-  const deliveryLines = dinfo?.lines?.length ? dinfo.lines : [dinfo?.note, dinfo?.byWeight ? 'Delivery is charged by the weight of your bag.' : null, dinfo?.freeOver ? `Free delivery on orders of ${inr(dinfo.freeOver)} or more.` : null].filter(Boolean);
   const { slug } = useParams();
   const { addToBag, wish, toggleWish, toast } = useApp();
   const [p, setP] = useState(null);
@@ -144,11 +141,6 @@ export default function Product() {
           {total < 1 && <p className="err small">This piece is currently sold out.</p>}
 
           <Accordion title="Product details" open><div className="pdp-text">{(p.description || 'Details for this piece will be added soon.').split(/\n\s*\n/).map((para, i) => <p key={i}>{para.split(/(\*\*[^*]+\*\*)/g).map((t, k) => /^\*\*[^*]+\*\*$/.test(t) ? <strong key={k}>{t.slice(2, -2)}</strong> : t)}</p>)}</div></Accordion>
-          <Accordion title="Shipping & Returns"><ul className="dr-short">
-            <li>{deliveryLines[0] || 'Delivered within 5 to 7 working days across India.'}</li>
-            {dinfo?.freeOver ? <li>Free delivery on orders of {inr(dinfo.freeOver)} or more.</li> : null}
-            <li>Made-to-measure and altered garments are non-returnable.</li>
-          </ul></Accordion>
         </div>
       </div>
 

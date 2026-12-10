@@ -93,7 +93,6 @@ export default function DeliveryRulesCard() {
             <label className="cp-sw"><input type="checkbox" checked={r.weightMode} onChange={e => up({ weightMode: e.target.checked })} /><span><b>Charge by product weight (the regions above)</b><small>Off: the distance bands and PIN zones below are used instead.</small></span></label>
             <div className="dpos-grid">
               <label className="f">Shipping note shown to customers<textarea rows={2} maxLength={300} value={r.note} onChange={e => up({ note: e.target.value })} placeholder="e.g. Delivered within 5 to 7 working days across India." /></label>
-              <label className="f">Product pages: Delivery &amp; Returns lines (one per line)<textarea rows={2} maxLength={2000} value={r.lines} onChange={e => up({ lines: e.target.value })} placeholder={'Delivery across India in 5 to 7 working days\nFree delivery on orders above ₹5,000'} /></label>
             </div>
             <div className="dpos-grid">
               <label className="f">Default fee (₹)<input inputMode="decimal" value={r.defaultFee} onChange={e => up({ defaultFee: e.target.value })} /></label>
