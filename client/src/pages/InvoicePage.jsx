@@ -155,7 +155,6 @@ function AdvanceThermal({ sale, shop, paper }) {
       <h1>{shop.name}</h1>
       <p className="c">{(shop.address || []).join(', ')}</p>
       {shop.phone && <p className="c">Ph: {phoneShown(shop.phone)}</p>}
-      {shop.email && <p className="c">{shop.email}</p>}
       {showGst && <p className="c">GSTIN: {shop.gstin}</p>}
       <hr />
       <p className="c title">ADVANCE RECEIPT</p>
