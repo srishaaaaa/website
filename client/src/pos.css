@@ -2663,3 +2663,144 @@ html body div.dpos main.dpos-main .an-line2 .an-tabrow.an-tabrow { background: t
 @media (max-width: 760px) {
   html body div.dpos main.dpos-main .pset button.dpos-btn.sm { margin-top: 10px; width: 100%; height: 40px; justify-content: center }
 }
+@media (max-width: 760px) {
+  /* payment filter: label on its own line, the five choices share one row that always fits */
+  html body div.dpos main.dpos-main .an-all > div.an-pay.an-pay { display: grid !important; grid-template-columns: .8fr 1fr 1.5fr 1fr 1fr; gap: 2px; overflow: visible }
+  html body div.dpos main.dpos-main .an-all > div.an-pay > b { grid-column: 1 / -1; padding: 4px 8px 2px !important; margin: 0 !important; font-size: 10px; letter-spacing: .08em; text-align: left }
+  html body div.dpos main.dpos-main .an-all > div.an-pay > button { width: 100% !important; min-width: 0 !important; height: 38px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; display: flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; border: 0 !important; border-radius: 10px !important; font-size: 10.5px !important }
+  html body div.dpos main.dpos-main .an-all > div.an-pay > button > i { width: 6px; height: 6px; flex: none; margin: 0 }
+}
+@media (max-width: 760px) {
+  /* top items: rank, name, amount on one unbroken line, quantity under it */
+  html body div.dpos main.dpos-main .dpos-rank { gap: 14px }
+  html body div.dpos main.dpos-main .dpos-rank > .dpos-rk { grid-template-columns: 18px minmax(0, 1fr) !important; column-gap: 8px !important; row-gap: 2px !important; align-items: start }
+  html body div.dpos main.dpos-main .dpos-rank > .dpos-rk > b { line-height: 20px; font-size: 13px }
+  html body div.dpos main.dpos-main .dpos-rank > .dpos-rk > div > div:first-child { align-items: flex-start; line-height: 20px; font-size: 13px }
+  html body div.dpos main.dpos-main .dpos-rank > .dpos-rk > div > div:first-child > span { flex: 1 1 0; min-width: 0 }
+  html body div.dpos main.dpos-main .dpos-rank > .dpos-rk > div > div:first-child > b { flex: none; white-space: nowrap !important; overflow-wrap: normal !important; word-break: normal !important }
+  html body div.dpos main.dpos-main .dpos-rank > .dpos-rk > span { grid-column: 2; justify-self: end; font-size: 11px }
+
+  /* one lettering style on the filter strips: capitals, same size and weight */
+  html body div.dpos main.dpos-main .an-all button { text-transform: uppercase; font-weight: 700 !important; letter-spacing: .01em !important }
+  html body div.dpos main.dpos-main .an-all .an-grp > button { font-size: 10.5px !important }
+  html body div.dpos main.dpos-main .an-all > div.an-pay > button { font-size: 10px !important }
+}
+.an-sel { display: none }
+@media (max-width: 760px) {
+  /* analytics filters on a phone: one card with a dropdown per filter, in place of three button strips */
+  html body div.dpos main.dpos-main .an-all.an-all { display: none !important }
+  html body div.dpos main.dpos-main .an-sel { display: grid; gap: 10px; background: #fff; border: 1px solid #e6e1da; border-radius: 14px; padding: 14px; margin: 10px 0 14px; width: 100%; box-sizing: border-box }
+  html body div.dpos main.dpos-main .an-sel > label { display: grid !important; grid-template-columns: 82px minmax(0, 1fr); align-items: center; gap: 10px; margin: 0 }
+  html body div.dpos main.dpos-main .an-sel > label > span { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase }
+  html body div.dpos main.dpos-main .an-sel > label > select { width: 100% !important; height: 42px !important; min-height: 0 !important; margin: 0 !important; font-size: 13px !important }
+  html body div.dpos main.dpos-main .an-line2 .an-tabrow > .dpos-tabs.dpos-tabs { grid-template-columns: 1fr 1.5fr 1.15fr 1fr !important }
+  html body div.dpos main.dpos-main .an-line2 .an-tabrow > .dpos-tabs.dpos-tabs > button { font-size: 10px !important; overflow: hidden }
+}
+@media (max-width: 760px) {
+  /* slimmer search and filter boxes everywhere in the admin */
+  html body div.dpos main.dpos-main input[type=search], html body div.dpos main.dpos-main :is(.advs, .dpos-filters, .ol-fgrid, .mse-search) :is(input, select), html body div.dpos main.dpos-main .an-sel select { height: 38px !important; min-height: 0 !important; font-size: 13px !important; border-radius: 10px !important; padding-top: 0 !important; padding-bottom: 0 !important }
+  html body div.dpos main.dpos-main .mse-search span.mse-in { height: 38px }
+
+  /* a search box with an icon is one box: the outline is on the wrapper only */
+  html body div.dpos main.dpos-main :is(label.dpos-search, label.an-search, label.xp-search, label.inv-search) { position: relative; display: flex !important; align-items: center; width: 100% !important; max-width: none !important; height: 38px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; box-sizing: border-box; background: #fff !important; border: 1px solid #d9d4dc !important; border-radius: 10px !important; box-shadow: none !important; overflow: hidden }
+  html body div.dpos main.dpos-main :is(label.dpos-search, label.an-search, label.xp-search, label.inv-search) > svg { position: absolute !important; left: 12px !important; top: 50% !important; transform: translateY(-50%); margin: 0 !important; width: 15px; height: 15px }
+  html body div.dpos main.dpos-main :is(label.dpos-search, label.an-search, label.xp-search, label.inv-search) > input[type=search] { width: 100% !important; height: 36px !important; margin: 0 !important; padding: 0 10px 0 36px !important; border: 0 !important; background: transparent !important; box-shadow: none !important; outline-offset: -2px }
+
+  /* leaderboard and promo cards: heading and search inside the card's padding */
+  html body div.dpos main.dpos-main section.dpos-card:has(> :is(.dpos-head, .an-head) :is(.dpos-search, .an-search)) { padding: 14px !important }
+  html body div.dpos main.dpos-main section.dpos-card > :is(.dpos-head, .an-head):has(:is(.dpos-search, .an-search)) { display: flex !important; flex-direction: column; align-items: stretch !important; gap: 10px; padding: 0 !important; margin: 0 0 10px !important }
+}
+/* order and advance tables: the Status heading sits over the status badge, buttons follow in line */
+html body div.dpos main.dpos-main :is(table.dpos-ord, .advt table) th:last-child { text-align: left !important }
+html body div.dpos main.dpos-main :is(table.dpos-ord, .advt table) td:last-child { text-align: left !important }
+html body div.dpos main.dpos-main :is(table.dpos-ord, .advt table) td:last-child .dpos-rowact { justify-content: flex-start !important; flex-wrap: nowrap }
+html body div.dpos main.dpos-main table.dpos-ord .dpos-rowact > .dpos-pill:first-child { min-width: 96px; text-align: center; justify-content: center; box-sizing: border-box }
+@media (max-width: 760px) {
+  /* order history filters: label above, choices share the full width, nothing runs off the screen */
+  html body div.dpos main.dpos-main .dpos-filterbar { display: flex !important; flex-direction: column; align-items: stretch !important; gap: 6px; width: 100% !important; height: auto !important }
+  html body div.dpos main.dpos-main .dpos-filterbar > .of-l { margin: 6px 0 0 4px; font-size: 10px; font-weight: 700; letter-spacing: .08em }
+  html body div.dpos main.dpos-main .dpos-filterbar > .dpos-pg { display: grid !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; width: 100% !important; max-width: 100% !important; height: auto !important; box-sizing: border-box; padding: 4px !important; background: #fff !important; border: 1px solid #e6e1da !important; border-radius: 14px !important; overflow: hidden !important }
+  html body div.dpos main.dpos-main .dpos-filterbar > .dpos-pg > :not(button) { display: none !important }
+  html body div.dpos main.dpos-main .dpos-filterbar > .dpos-pg > button { width: 100% !important; min-width: 0 !important; height: 38px !important; min-height: 0 !important; margin: 0 !important; padding: 0 2px !important; display: flex; align-items: center; justify-content: center; text-align: center; white-space: normal; line-height: 1.2; font-size: 10px !important; border: 0 !important; border-radius: 10px !important; text-transform: uppercase }
+  html body div.dpos main.dpos-main .dpos-filterbar > .of-end { width: 100% !important; justify-content: space-between; margin: 6px 0 0 !important }
+}
+@media (max-width: 760px) {
+  /* stock alert: a small box with compact rows */
+  html body .dpos-modal[aria-label="Stock Alert"] { display: flex !important; align-items: center !important; justify-content: center !important; padding: 24px !important }
+  html body .dpos-modal[aria-label="Stock Alert"] > div { width: 100% !important; max-width: 320px !important; height: auto !important; max-height: 62vh !important; padding: 12px !important; border-radius: 16px !important; margin: 0 !important }
+  html body .dpos-modal[aria-label="Stock Alert"] h2 { font-size: 14px !important; margin: 0 !important }
+  html body .dpos-modal[aria-label="Stock Alert"] h2 + p { font-size: 11px !important; margin: 0 !important }
+  html body .dpos-modal[aria-label="Stock Alert"] > div > div:first-child { gap: 8px !important; padding-bottom: 8px !important; margin-bottom: 8px !important }
+  html body .dpos-modal[aria-label="Stock Alert"] > div > div:first-child > span { width: 32px !important; height: 32px !important; flex: 0 0 32px !important }
+  html body .dpos-modal[aria-label="Stock Alert"] .inv-al { gap: 6px !important; min-height: 0; overflow-y: auto; padding: 0 !important; margin: 0 !important }
+  html body .dpos-modal[aria-label="Stock Alert"] .inv-al-c { padding: 8px 10px !important; border-radius: 10px !important; gap: 4px !important }
+  html body .dpos-modal[aria-label="Stock Alert"] .inv-al-h b { font-size: 12px !important; line-height: 1.3 }
+  html body .dpos-modal[aria-label="Stock Alert"] .inv-al-h small { font-size: 10.5px !important; line-height: 1.35 }
+  html body .dpos-modal[aria-label="Stock Alert"] .sa-edit { height: 26px !important; min-height: 0 !important; padding: 0 10px !important; font-size: 11px !important; border-radius: 8px !important }
+  html body .dpos-modal[aria-label="Stock Alert"] .inv-al-r { padding-top: 4px !important; margin-top: 4px !important; gap: 4px !important; font-size: 11px !important }
+  html body .dpos-modal[aria-label="Stock Alert"] .inv-al-r button { height: 26px !important; min-height: 0 !important; min-width: 36px !important; padding: 0 6px !important; font-size: 11px !important; border-radius: 8px !important }
+  html body .dpos-modal[aria-label="Stock Alert"] > div > button:last-child { height: 34px !important; min-height: 0 !important; padding: 0 !important; margin-top: 8px !important; font-size: 12px !important; flex: none }
+}
+@media (max-width: 760px) {
+  /* add / edit product on a phone: smaller lettering and boxes, even two-column rows */
+  html body .dpos-modal > form.pe2 .dpos-mhead { padding: 10px 14px !important; min-height: 0 !important }
+  html body .dpos-modal > form.pe2 .dpos-mhead h2, html body .dpos-modal > form.pe2 .dpos-mhead h3 { font-size: 15px !important; margin: 0 !important }
+  html body .dpos-modal > form.pe2 .dpos-mhead p { font-size: 10.5px !important; line-height: 1.35 !important; margin: 2px 0 0 !important }
+  html body .dpos-modal > form.pe2 .dpos-mhead button { width: 28px !important; height: 28px !important; min-height: 0 !important; flex: 0 0 28px !important }
+  html body .dpos-modal > form.pe2 :is(.pe2-l, .pe2-r, .pe2-var, .pe2-sug) { padding: 12px 14px !important }
+  html body .dpos-modal > form.pe2 :is(h3, h4) { font-size: 13px !important; margin-bottom: 8px !important }
+  html body .dpos-modal > form.pe2 label { font-size: 9.5px !important; letter-spacing: .06em; margin-bottom: 8px !important; min-width: 0 }
+  html body .dpos-modal > form.pe2 :is(input:not([type=checkbox]):not([type=radio]):not([type=file]), select) { height: 36px !important; min-height: 0 !important; padding: 0 10px !important; font-size: 12.5px !important; border-radius: 9px !important; min-width: 0; width: 100%; box-sizing: border-box }
+  html body .dpos-modal > form.pe2 select { padding-right: 24px !important; text-overflow: ellipsis; background-position: right 8px center !important }
+  html body .dpos-modal > form.pe2 textarea { min-height: 70px !important; height: 70px; padding: 8px 10px !important; font-size: 12.5px !important; border-radius: 9px !important }
+  html body .dpos-modal > form.pe2 :is(input, textarea)::placeholder { font-size: 12px }
+  html body .dpos-modal > form.pe2 :is(p, small, .pe2-hint) { font-size: 11px !important }
+  html body .dpos-modal > form.pe2 .pe2-foot { padding: 8px 14px !important }
+  html body .dpos-modal > form.pe2 .pe2-foot .dpos-btn { height: 36px !important; min-height: 0 !important; font-size: 11px !important; padding: 0 16px !important }
+}
+@media (max-width: 760px) {
+  /* edit product sizes on a phone: five even columns, Hide and delete on the line under them */
+  html body .dpos-modal > form.pe2 .pe2-var .acc-scroll { overflow: visible !important; margin: 0 !important }
+  html body .dpos-modal > form.pe2 table.pe-vars, html body .dpos-modal > form.pe2 table.pe-vars :is(thead, tbody, tfoot) { display: block !important; width: 100% !important; min-width: 0 !important; border: 0 !important; background: transparent !important }
+  html body .dpos-modal > form.pe2 table.pe-vars tr { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; align-items: center; width: 100%; box-sizing: border-box; background: #fff; border: 1px solid #e6e1da; border-radius: 10px; padding: 6px; margin-bottom: 6px }
+  html body .dpos-modal > form.pe2 table.pe-vars thead tr { background: transparent; border: 0; padding: 0 6px; margin-bottom: 2px; align-items: end }
+  html body .dpos-modal > form.pe2 table.pe-vars :is(th, td) { display: block; width: auto !important; min-width: 0 !important; padding: 0 !important; margin: 0 !important; border: 0 !important; background: transparent !important; text-align: center !important }
+  html body .dpos-modal > form.pe2 table.pe-vars th { font-size: 8.5px !important; line-height: 1.25; letter-spacing: 0 !important; white-space: normal !important; text-transform: uppercase }
+  html body .dpos-modal > form.pe2 table.pe-vars th:nth-child(2), html body .dpos-modal > form.pe2 table.pe-vars td:nth-child(2) { display: none !important }
+  html body .dpos-modal > form.pe2 table.pe-vars th:last-child { display: none !important }
+  html body .dpos-modal > form.pe2 table.pe-vars :is(tbody, tfoot) td:last-child { grid-column: 1 / -1; display: flex !important; justify-content: flex-end; gap: 6px }
+  html body .dpos-modal > form.pe2 table.pe-vars td input { width: 100% !important; height: 32px !important; padding: 0 4px !important; text-align: center; font-size: 12px !important; border-radius: 8px !important }
+  html body .dpos-modal > form.pe2 table.pe-vars td button { height: 28px !important; min-height: 0 !important; font-size: 10px !important; padding: 0 10px !important; width: auto; margin: 0 !important }
+  html body .dpos-modal > form.pe2 table.pe-vars tfoot td:last-child button { width: 100% !important; justify-content: center }
+  html body .dpos-modal > form.pe2 table.pe-vars tfoot tr { border-style: dashed }
+}
+/* One smaller type scale for the whole admin on phones */
+@media (max-width: 760px) {
+  html body div.dpos main.dpos-main .dpos-titlebar h1 { font-size: 21px !important; line-height: 1.25 !important }
+  html body div.dpos main.dpos-main .dpos-titlebar p.sub { font-size: 11.5px !important; line-height: 1.45 !important }
+  html body div.dpos main.dpos-main :is(h2, h2 *:not(svg):not(svg *):not(.dpos-count)) { font-size: 14px !important }
+  html body div.dpos main.dpos-main h3 { font-size: 13px !important }
+  html body div.dpos main.dpos-main label, html body div.dpos main.dpos-main label.f { font-size: 9.5px !important; letter-spacing: .06em !important }
+  html body div.dpos main.dpos-main :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):not([type=range]), select) { height: 36px !important; min-height: 0 !important; font-size: 12.5px !important; border-radius: 9px !important; padding-top: 0 !important; padding-bottom: 0 !important }
+  html body div.dpos main.dpos-main textarea { font-size: 12.5px !important; border-radius: 9px !important }
+  html body div.dpos main.dpos-main :is(input, textarea)::placeholder { font-size: 12px }
+  html body div.dpos main.dpos-main :is(p, li, small) { font-size: 11px !important; line-height: 1.45 }
+  html body div.dpos main.dpos-main :is(td, td b, td span) { font-size: 12px !important }
+  html body div.dpos main.dpos-main th { font-size: 9.5px !important }
+  html body div.dpos main.dpos-main :is(.advk-c, .dpos-kpi, .mse-card, .xk, .dpos-cp-s) { padding: 10px 14px !important; min-height: 0 !important }
+  html body div.dpos main.dpos-main :is(.advk-c, .dpos-kpi, .mse-card, .dpos-cp-s) b, html body div.dpos main.dpos-main :is(.dpos-k4, .dpos-k6, .xk-row, .cost-row) b { font-size: 17px !important; line-height: 1.3 }
+  html body div.dpos main.dpos-main :is(.dpos-btn, .dpos-cta, button.dpos-export) { font-size: 11px !important }
+  html body div.dpos main.dpos-main :is(.dpos-btn, button.dpos-export.dpos-export) { height: 36px !important; min-height: 0 !important }
+  html body div.dpos main.dpos-main .dpos-cta { height: 42px !important; min-height: 0 !important }
+
+  /* pop-up windows follow the same scale */
+  html body .dpos-modal :is(h2, h3) { font-size: 15px !important }
+  html body .dpos-modal label { font-size: 9.5px !important }
+  html body .dpos-modal :is(input:not([type=checkbox]):not([type=radio]):not([type=file]), select) { height: 36px !important; min-height: 0 !important; font-size: 12.5px !important }
+  html body .dpos-modal textarea { font-size: 12.5px !important }
+}
+@media (max-width: 760px) {
+  html body div.dpos main.dpos-main h3.cp2-h { font-size: 14px !important }
+  html body div.dpos main.dpos-main .bp-lines .ln-namecat > input { flex: none !important; height: 36px !important }
+  html body div.dpos main.dpos-main .bp-lines .ln-namecat > .ln-cat { flex: none; height: 36px }
+}

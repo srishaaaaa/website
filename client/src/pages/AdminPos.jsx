@@ -556,6 +556,7 @@ function Analytics({ channel, openInvoice, tick, goExpenses }) {
       <div className="an-tabrow">
         <div className="dpos-tabs" role="tablist">{[['revenue', 'Revenue'], ['today', 'Today’s sales'], ['products', 'Products'], ['coupons', 'Coupons']].map(([id, l]) => <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => setTab(id)}>{l}</button>)}</div>
       </div>
+      {tab !== 'stitching' && <div className="an-sel">{[!ws && ['Channel', src, setSrc, SRC_CHIPS], ['Bills', gst, setGst, GST_CHIPS], ['Payment', pay, setPay, PAY_CHIPS]].filter(Boolean).map(([label, value, set, options]) => <label key={label}><span>{label}</span><select value={value} onChange={e => set(e.target.value)}>{options.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>)}</div>}
       {tab !== 'stitching' && <div className="an-all">
         {!ws && <div className="an-grp" role="radiogroup" aria-label="Channel">{[['all', 'All Channels', ''], ['offline', 'Offline (POS)', '#f5a524'], ['online', 'Online', '#22a06b']].map(([k, l, c]) => <button key={k} type="button" role="radio" aria-checked={src === k} className={src === k ? 'on' : ''} onClick={() => setSrc(k)}>{c && <i style={{ background: c }} />}{l}</button>)}</div>}
         <div className="an-gst"><Chips value={gst} onChange={setGst} options={GST_CHIPS} /></div>
