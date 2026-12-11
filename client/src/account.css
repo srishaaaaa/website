@@ -158,12 +158,47 @@ html body .ax .ax-field input.ro { background: #f6f0e6; color: var(--ax-mute) }
 .ax .ax-mobile-out { display: none; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 50px; margin-top: 14px; border-radius: 16px; border: 1px solid rgba(163, 50, 74, .3); background: #fff; color: #a3324a; font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase }
 @media (max-width: 900px) { .ax .ax-mobile-out { display: flex } }
 
-/* desktop: the page uses the whole screen. Banner across the top, then menu | details | summary tiles side by side */
+/* desktop: the page uses the whole screen. Banner (with the four totals) across the top; menu and help on the left; details fill the rest */
 @media (min-width: 1100px) {
-  html body .account.ax { display: grid !important; max-width: none; margin: 0; padding: 112px clamp(24px, 3vw, 64px) 56px; grid-template-columns: clamp(260px, 19vw, 340px) minmax(0, 1fr) clamp(240px, 17vw, 320px); grid-template-rows: auto 1fr; gap: 22px; align-items: start; align-content: start }
-  .ax .ax-hero { grid-column: 1 / -1 }
+  html body .account.ax { display: grid !important; max-width: none; margin: 0; padding: 112px clamp(24px, 3vw, 64px) 56px; grid-template-columns: clamp(270px, 21vw, 360px) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 22px; row-gap: 16px; align-items: stretch; align-content: start }
+  .ax .ax-hero { grid-column: 1 / -1; grid-row: 1; margin-bottom: 6px }
   .ax .ax-body { display: contents }
-  .ax .ax-nav { grid-column: 1; grid-row: 2 }
-  .ax .ax-panel { grid-column: 2; grid-row: 2 }
-  .ax .ax-stats { grid-column: 3; grid-row: 2; margin: 0; grid-template-columns: minmax(0, 1fr); position: sticky; top: 110px }
+  .ax .ax-nav { grid-column: 1; grid-row: 2; position: static }
+  .ax aside.ax-help { grid-column: 1; grid-row: 3; display: flex; justify-content: center }
+  .ax .ax-panel { grid-column: 2; grid-row: 2 / span 2 }
+}
+.ax .ax-help { display: none; flex-direction: column; align-items: flex-start; gap: 6px; padding: 20px; border-radius: 22px; color: #fff; background: linear-gradient(135deg, #5a1560, var(--ax-plum2)) }
+.ax .ax-help h4 { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 600 }
+.ax .ax-help p { font-size: 13.5px; line-height: 1.55; color: rgba(255, 255, 255, .78) }
+.ax .ax-help a { margin-top: 6px; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #f3d99a }
+/* profile fields: three to a row on wide screens */
+.ax .ax-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start }
+@media (max-width: 1399px) { .ax .ax-fields { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (max-width: 640px) { .ax .ax-fields { grid-template-columns: minmax(0, 1fr); gap: 14px } }
+/* the four totals live in the banner */
+.ax .ax-hero { flex-wrap: wrap }
+.ax .ax-hero .ax-stats { position: relative; z-index: 1; flex: 1 1 420px; min-width: 0; margin: 0; gap: 10px }
+.ax .ax-hero .ax-stats > * { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 10px; align-items: center; padding: 12px 14px; background: rgba(255, 255, 255, .08); border-color: rgba(232, 200, 130, .3); color: #fff; box-shadow: none }
+.ax .ax-hero .ax-st-ic { grid-row: span 2; margin: 0 }
+.ax .ax-hero .ax-stats b { color: #fff; font-size: 22px }
+.ax .ax-hero .ax-stats > * > span:last-child { color: rgba(255, 255, 255, .72) }
+@media (min-width: 1100px) { .ax .ax-hero { flex-wrap: nowrap } .ax .ax-hero .ax-stats { margin: 0 8px 0 24px } }
+@media (max-width: 900px) {
+  .ax .ax-hero .ax-stats { order: 3; flex: 1 1 100%; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .ax .ax-hero .ax-stats b { font-size: 18px }
+  .ax .ax-staff { order: 4 }
+  .ax .ax-panel { order: 2 }
+  .ax .ax-help { display: flex; order: 3; padding: 16px; border-radius: 18px }
+  .ax .ax-help h4 { font-size: 19px }
+}
+@media (max-width: 900px) { .ax .ax-hero { margin-bottom: 14px } }
+/* desktop: menu and details end level; the help card is one slim strip under both */
+@media (min-width: 1100px) {
+  html body .account.ax { min-height: 0; grid-template-rows: auto auto auto }
+  .ax .ax-nav { align-content: start }
+  .ax .ax-panel { grid-row: 2 }
+  .ax aside.ax-help { grid-column: 1 / -1; grid-row: 3; flex-direction: row; align-items: center; gap: 18px; padding: 18px 26px }
+  .ax aside.ax-help .ax-st-ic { margin: 0; flex: none }
+  .ax aside.ax-help p { flex: 1 }
+  .ax aside.ax-help a { margin: 0; flex: none; padding: 11px 18px; border: 1px solid rgba(232, 200, 130, .55); border-radius: 999px }
 }

@@ -56,14 +56,13 @@ function ProfileTab({ data, onSaved }) {
   }
   return (
     <form className="ax-form" onSubmit={save} noValidate>
-      <div className="ax-two">
+      <div className="ax-fields">
         <Field label="Full name"><input required autoComplete="name" maxLength={80} value={f.name} onChange={set('name')} /></Field>
         <Field label="Phone number" hint="We send order and fitting updates here."><input type="tel" autoComplete="tel" inputMode="tel" placeholder="+91 98765 43210" value={f.phone} onChange={set('phone')} /></Field>
-      </div>
-      <Field label="Email address" hint={p.hasGoogle ? 'Linked to your Google sign-in, so it cannot be changed here.' : 'Your sign-in email cannot be changed here.'}><input value={p.email} readOnly aria-readonly="true" className="ro" /></Field>
-      <div className="ax-two">
+        <Field label="Email address" hint={p.hasGoogle ? 'Linked to your Google sign-in, so it cannot be changed here.' : 'Your sign-in email cannot be changed here.'}><input value={p.email} readOnly aria-readonly="true" className="ro" /></Field>
         <Field label="Birthday" hint="We may send you a little something."><input type="date" autoComplete="bday" max={new Date().toISOString().slice(0, 10)} value={f.birthday} onChange={set('birthday')} /></Field>
         <Field label="Gender"><select value={f.gender} onChange={set('gender')}><option value="">Prefer not to say</option><option value="female">Female</option><option value="male">Male</option><option value="other">Other</option></select></Field>
+        <Field label="Member since" hint="Thank you for shopping with us."><input value={p.memberSince ? since(p.memberSince) : '—'} readOnly aria-readonly="true" className="ro" /></Field>
       </div>
       {err && <p role="alert" className="ax-err">{err}</p>}
       <div className="ax-foot"><button className="ax-btn" disabled={busy}>{busy ? 'Saving…' : 'Save changes'}</button></div>
@@ -213,17 +212,15 @@ export function Account() {
         <div className="ax-hero-txt">
           <p className="ax-eyebrow">My account</p>
           <h1>{first ? <>Welcome back, <em>{first}</em></> : 'Welcome back'}</h1>
-          <p className="ax-hero-sub">{user.email}{data?.profile?.memberSince ? <> <i>·</i> Member since {since(data.profile.memberSince)}</> : null}</p>
+        </div>
+        <div className="ax-stats">
+          <button type="button" onClick={() => go('orders')}><span className="ax-st-ic"><Ic n="bag" /></span><b>{ords ? ords.length : '–'}</b><span>Orders</span></button>
+          <button type="button" onClick={() => go('orders')}><span className="ax-st-ic"><Ic n="rupee" /></span><b>{spent == null ? '–' : inr(spent)}</b><span>Total spent</span></button>
+          <button type="button" onClick={() => go('addresses')}><span className="ax-st-ic"><Ic n="pin" /></span><b>{data ? data.addresses.length : '–'}</b><span>Addresses</span></button>
+          <Link to="/wishlist"><span className="ax-st-ic"><Ic n="heart" /></span><b>{wish.length}</b><span>Wishlist</span></Link>
         </div>
         {user.role !== 'customer' && <Link className="ax-staff" to="/admin">Staff dashboard <Ic n="arrow" s={14} /></Link>}
       </section>
-
-      <div className="ax-stats">
-        <button type="button" onClick={() => go('orders')}><span className="ax-st-ic"><Ic n="bag" /></span><b>{ords ? ords.length : '–'}</b><span>Orders</span></button>
-        <button type="button" onClick={() => go('orders')}><span className="ax-st-ic"><Ic n="rupee" /></span><b>{spent == null ? '–' : inr(spent)}</b><span>Total spent</span></button>
-        <button type="button" onClick={() => go('addresses')}><span className="ax-st-ic"><Ic n="pin" /></span><b>{data ? data.addresses.length : '–'}</b><span>Addresses</span></button>
-        <Link to="/wishlist"><span className="ax-st-ic"><Ic n="heart" /></span><b>{wish.length}</b><span>Wishlist</span></Link>
-      </div>
 
       <div className="ax-body">
         <nav className="ax-nav" aria-label="Account sections">
@@ -234,6 +231,10 @@ export function Account() {
           ))}
           <button type="button" className="ax-nav-out" onClick={signOut}><span className="ax-nav-ic"><Ic n="out" s={19} /></span><span className="ax-nav-t"><b>Sign out</b><small>See you again soon</small></span></button>
         </nav>
+
+        <aside className="ax-help"><span className="ax-st-ic"><Ic n="shield" /></span><h4>Need a hand?</h4>
+          <p>Questions about an order, a fitting or a custom stitch? We are happy to help.</p>
+          <Link to="/#contact">Contact the boutique <Ic n="arrow" s={14} /></Link></aside>
 
         <section className="ax-panel" aria-labelledby="ax-h">
           <header className="ax-panel-h"><h2 id="ax-h">{title}</h2><p>{blurb}</p></header>
