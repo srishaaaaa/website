@@ -535,3 +535,23 @@ html body .gallery .stage, html body .quick .quick-media { background: #f1e9dd !
   html body .site-footer .news-row > * { width: 100% !important }
   html body .site-footer label:has(input[type="checkbox"]) { display: flex; gap: 10px; align-items: flex-start }
 }
+@media (max-width: 699px) {
+  /* bag drawer: compact totals so the items get the room */
+  .drawer .drawer-head { padding: 14px 18px !important }
+  .drawer .drawer-head h2, .drawer .drawer-head .serif { font-size: 24px !important }
+  .drawer .drawer-foot { padding: 10px 18px calc(12px + env(safe-area-inset-bottom)) !important; gap: 6px !important }
+  .drawer .bag-totals .row { padding: 3px 0 !important; font-size: 13.5px !important; margin: 0 !important }
+  .drawer .bag-totals .bt-total { margin-top: 4px !important; padding-top: 8px !important; font-size: 15px !important }
+  .drawer .bag-totals .bt-gst { margin-top: 6px !important; padding: 8px 12px !important; border-radius: 10px !important }
+  .drawer .bag-totals .bt-gst p { margin: 0 0 2px !important; font-size: 9.5px !important }
+  .drawer .bag-totals .bt-gst .row { font-size: 12px !important; padding: 0 !important }
+  .drawer .bag-go { height: 46px !important; margin-top: 8px !important; min-height: 0 !important }
+  .drawer .drawer-foot .muted.small { margin: 4px 0 0 !important; font-size: 11.5px !important }
+  .drawer .drawer-foot .link-u { min-height: 30px !important; margin: 0 auto !important }
+  .drawer .shipbar { padding: 10px 18px !important }
+}
+@media (max-width: 699px) {
+  /* bag count on the header: clear and always visible */
+  html body .site-header .cart-pill { overflow: visible !important; position: relative }
+  html body .site-header .cart-pill .cart-n { position: absolute !important; top: -2px !important; right: -4px !important; z-index: 2; min-width: 19px !important; height: 19px !important; padding: 0 5px !important; border-radius: 10px !important; background: #f3c86a !important; color: #2a0630 !important; font-size: 11px !important; font-weight: 900 !important; line-height: 19px; display: grid !important; place-items: center; box-shadow: 0 0 0 2px #2a0630 }
+}

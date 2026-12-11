@@ -3181,3 +3181,16 @@ html body div.dpos .bd-save svg, html body div.dpos button svg { flex: none }
   html body div.dpos main.dpos-main .dpos-pf.dpos-pf > .dpos-pg.dates > label > input { width: 118px !important }
   html body div.dpos .adm-tax input[type="search"], html body div.dpos input::placeholder { text-overflow: ellipsis }
 }
+@media (max-width: 640px) {
+  /* Expenses on/off switches keep their switch shape */
+  html body div.dpos label.xp-sw { min-height: 0 !important; height: 22px !important; width: 40px !important; padding: 0 !important; display: block !important }
+  /* customer window: the four totals in two neat columns, amounts never overlap */
+  html body .cust-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important }
+  html body .cust-kpis .dpos-box { padding: 10px 12px !important; min-width: 0 }
+  html body .cust-kpis .dpos-box > div { font-size: 17px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+  html body .cust-kpis .dpos-box .muted { font-size: 11px !important; white-space: nowrap }
+  /* page Export buttons: compact, not full width */
+  html body div.dpos .dpos-titlebar .dpos-head-r, html body div.dpos .dpos-titlebar .tslot { width: auto !important; margin-left: 0 !important }
+  html body div.dpos .dpos-titlebar .dpos-head-r .dpos-btn, html body div.dpos .dpos-titlebar .tslot .dpos-btn, html body div.dpos .dpos-titlebar > .dpos-btn { width: auto !important; height: 36px !important; padding: 0 16px !important; font-size: 11px !important; border-radius: 10px !important; flex: none }
+}
+@media (max-width: 640px) { html body div.dpos .dpos-titlebar .dpos-export, html body div.dpos .dpos-head-r .dpos-export { width: auto !important; max-width: max-content !important; height: 36px !important; padding: 0 16px !important; font-size: 11px !important; border-radius: 10px !important; flex: 0 0 auto !important; align-self: flex-start } }
