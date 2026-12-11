@@ -326,7 +326,9 @@ export function InvoicePreview({ row, onClose }) {
   const watch = useRef();
   const fit = () => {
     const f = frame.current, doc = f?.contentDocument; if (!doc?.body) return;
-    const size = () => { const el = doc.querySelector('.inv-page'); if (!el) return; el.style.minHeight = '0'; el.style.paddingBottom = '22px'; f.style.setProperty('height', Math.ceil(el.getBoundingClientRect().height) + 'px', 'important') };
+    const size = () => { const el = doc.querySelector('.inv-page'); if (!el) return; el.style.minHeight = '0'; el.style.paddingBottom = '22px'; f.style.setProperty('height', Math.ceil(el.getBoundingClientRect().height) + 'px', 'important'); f.style.setProperty('flex', 'none', 'important');
+      // plain block layout set on the element itself: iPhone Safari otherwise keeps the window at its old full height
+      for (const [k, v] of [['display', 'block'], ['height', 'auto'], ['min-height', '0'], ['max-height', '90dvh'], ['overflow-y', 'auto'], ['align-self', 'center']]) f.parentElement.style.setProperty(k, v, 'important') };
     watch.current?.disconnect(); watch.current = new MutationObserver(size); watch.current.observe(doc.body, { childList: true, subtree: true }); doc.addEventListener('load', size, true); size();
   };
   useEffect(() => () => watch.current?.disconnect(), []);

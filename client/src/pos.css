@@ -3239,3 +3239,38 @@ html body div.dpos .bd-save svg, html body div.dpos button svg { flex: none }
 @media (max-width: 760px) { html body div.dpos main.dpos-main .dpos-pf.dpos-pf > .dpos-pg.dpos-pg:not(.dates) { padding-left: 10px !important; padding-right: 10px !important; scroll-padding-inline: 10px } }
 /* phone: Coupons has no Refresh button (the list reloads when the page opens) */
 @media (max-width: 760px) { html body div.dpos main.dpos-main .dpos-titlebar .tslot:has(> .cp2-ref), html body div.dpos main.dpos-main button.cp2-ref { display: none !important } }
+/* invoice preview on phones: a compact card; title and close on the first line, the two actions side by side below */
+@media (max-width: 760px) {
+  html body .dpos-modal:has(> .dpos-sheet.invprev) { padding: 12px !important; align-items: center !important }
+  html body div.dpos-modal > .dpos-sheet.invprev.invprev { width: 100% !important; max-width: 520px !important; border-radius: 16px !important; margin: 0 auto !important }
+  html body .dpos-modal .dpos-sheet.invprev .invprev-bar { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 8px !important; padding: 12px !important; position: sticky; top: 0; z-index: 2 }
+  html body .dpos-modal .dpos-sheet.invprev .invprev-bar > b { display: flex; align-items: center; min-width: 0; padding-right: 40px; font-size: 11px !important; letter-spacing: .04em; white-space: nowrap; overflow: hidden; line-height: 30px }
+  html body .dpos-modal .dpos-sheet.invprev .invprev-bar > b svg { flex: none; width: 14px; height: 14px; margin-right: 8px !important }
+  html body .dpos-modal .dpos-sheet.invprev .invprev-bar > span { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px !important; width: 100% }
+  html body .dpos-modal .dpos-sheet.invprev .invprev-bar > span button { width: 100% !important; height: 36px !important; padding: 0 8px !important; font-size: 12px !important; display: flex; align-items: center; justify-content: center; margin: 0 !important }
+  html body .dpos-modal .dpos-sheet.invprev .invprev-bar > span button[aria-label="Close"] { position: absolute; top: 12px; right: 12px; width: 30px !important; height: 30px !important; border-radius: 9px !important }
+  html body .dpos-modal .dpos-sheet.invprev .invprev-tabs { padding: 8px 12px !important; gap: 8px; flex-wrap: nowrap; overflow-x: auto }
+  html body .dpos-modal .dpos-sheet.invprev .invprev-tabs button { padding: 6px 14px !important; font-size: 12px !important; white-space: nowrap }
+}
+@media (max-width: 760px) { html body div.dpos-modal > .dpos-sheet.invprev.invprev.invprev, html body div.dpos .dpos-modal .dpos-sheet.invprev.invprev.invprev { width: calc(100vw - 24px) !important; max-width: 520px !important; justify-self: center !important } }
+/* Product catalog on phones: full-screen sheet, slim header and search, chips in one swipeable row, compact rows, pinned footer */
+@media (max-width: 760px) {
+  html body .dpos-modal:has(> .dpos-sheet.cpk) { padding: 0 !important; align-items: stretch !important }
+  html body div.dpos-modal > .dpos-sheet.cpk.cpk, html body div.dpos .dpos-modal .dpos-sheet.cpk.cpk { width: 100vw !important; max-width: 100vw !important; height: 100dvh !important; max-height: 100dvh !important; margin: 0 !important; border-radius: 0 !important; display: flex !important; flex-direction: column; padding: 0 !important; overflow: hidden }
+  html body .dpos-sheet.cpk > .dpos-mhead { padding: 12px 14px !important; margin: 0 !important; flex: none; border-radius: 0 !important }
+  html body .dpos-sheet.cpk .cpk-title { font-size: 12px !important; letter-spacing: .06em }
+  html body .dpos-sheet.cpk > .dpos-mhead button { width: 32px !important; height: 32px !important; min-height: 0 !important }
+  html body .dpos-modal .dpos-sheet.cpk > .cpk-search { height: 38px !important; margin: 10px 14px 0 !important; padding: 0 12px !important; font-size: 13px !important; border-radius: 10px !important; width: auto !important; flex: none }
+  html body .dpos-modal .dpos-sheet.cpk > .cpk-chips { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto; gap: 6px !important; padding: 10px 14px 8px !important; scrollbar-width: none; -webkit-overflow-scrolling: touch; flex: none }
+  html body .dpos-modal .dpos-sheet.cpk > .cpk-chips::-webkit-scrollbar { display: none }
+  html body .dpos-sheet.cpk .cpk-chips button { flex: none; white-space: nowrap; padding: 5px 11px !important; font-size: 12px !important; gap: 5px !important; height: 30px }
+  html body .dpos-sheet.cpk .cpk-chips button i { min-width: 16px !important; height: 16px !important; font-size: 10px !important }
+  html body .dpos-modal .dpos-sheet.cpk > .cpk-grid { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 8px !important; padding: 4px 14px 12px !important; align-content: start }
+  html body .dpos-sheet.cpk .cpk-row { padding: 8px 10px !important; gap: 10px !important; border-radius: 12px !important }
+  html body .dpos-sheet.cpk .cpk-row img { width: 44px !important; height: 44px !important; border-radius: 9px !important }
+  html body .dpos-sheet.cpk .cpk-info b { font-size: 13px !important; white-space: normal !important; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden }
+  html body .dpos-sheet.cpk .cpk-info em { font-size: 11px !important; line-height: 1.35 }
+  html body .dpos-sheet.cpk .cpk-add { width: 32px !important; height: 32px !important; font-size: 18px }
+  html body .dpos-modal .dpos-sheet.cpk > .cpk-foot { padding: 10px 14px calc(10px + env(safe-area-inset-bottom)) !important; border-top: 1px solid #eadfe9; background: #fffaf2; font-size: 12.5px }
+  html body .dpos-sheet.cpk .cpk-done { height: 40px !important; padding: 0 26px !important; font-size: 12px !important; border-radius: 12px !important }
+}
