@@ -57,15 +57,12 @@ export default function LuxuryFooter() {
             <li><Link to="/cart">Cart</Link></li>
             <li><Link to="/account">My Account</Link></li>
           </ul></nav>
-          <div><h2 className="foot-h">Visit Us</h2>
-            {store?.address?.length ? <address>{store.address.join(', ')}</address> : <p className="muted">Boutique location coming soon.</p>}
+          <div><h2 className="foot-h">Contact Us</h2>
             {store?.hours && <p className="muted">{store.hours.label}</p>}
             <ul>
-              {store?.owner && <li>{store.owner}</li>}
               {tel && <li><a href={tel}>{store.phone}</a></li>}
               {store?.email && <li><a href={`mailto:${store.email}`}>{store.email}</a></li>}
             </ul>
-            <p className="foot-pol"><Link to="/shipping-returns">Shipping &amp; returns</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/about">Our story</Link></p>
           </div>
           <div><h2 className="foot-h">Follow Us</h2>
             <p className="muted">See our latest drops and store moments across our channels.</p>
@@ -78,6 +75,7 @@ export default function LuxuryFooter() {
         <div className="foot-mark" aria-hidden="true"><span>DHANYA</span><small>BOUTIQUE</small></div>
         <div className="foot-base">
           <span>© {new Date().getFullYear()} DHANYA BOUTIQUE. All Rights Reserved</span>
+          <nav className="foot-legal" aria-label="Policies"><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms &amp; Conditions</Link><Link to="/shipping-returns">Shipping &amp; Returns</Link></nav>
           <span>Powered by <strong>{brand.credit}</strong> © {new Date().getFullYear()}</span>
           <span className="foot-tag">ELEGANCE <i>•</i> BEYOND <i>•</i> ORDINARY</span>
         </div>

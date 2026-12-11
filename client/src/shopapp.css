@@ -555,3 +555,17 @@ html body .gallery .stage, html body .quick .quick-media { background: #f1e9dd !
   html body .site-header .cart-pill { overflow: visible !important; position: relative }
   html body .site-header .cart-pill .cart-n { position: absolute !important; top: -2px !important; right: -4px !important; z-index: 2; min-width: 19px !important; height: 19px !important; padding: 0 5px !important; border-radius: 10px !important; background: #f3c86a !important; color: #2a0630 !important; font-size: 11px !important; font-weight: 900 !important; line-height: 19px; display: grid !important; place-items: center; box-shadow: 0 0 0 2px #2a0630 }
 }
+/* footer policy links sit in the bottom bar, small and quiet */
+.site-footer .foot-legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font-size: 12px; letter-spacing: .04em }
+.site-footer .foot-legal a { opacity: .78; padding: 4px 0; min-height: 0; transition: opacity .25s, color .25s } .site-footer .foot-legal a:hover { opacity: 1; color: var(--gold) }
+@media (max-width: 699px) {
+  /* Instagram and other social buttons: icon centred in its tile */
+  html body .site-footer .soc a { display: grid !important; place-items: center; padding: 0 !important; width: 46px; height: 46px; min-height: 0 }
+  html body .site-footer .soc svg { display: block }
+  /* product page: no empty band under the details or under the related cards */
+  html body .pdp { padding-bottom: 0 !important }
+  html body .pdp-wrap .related { padding-top: 22px !important }
+  html body .pdp-wrap .related .pgrid { padding-top: 8px !important; padding-bottom: 0 !important }
+  html body .pdp-wrap .related:last-of-type { padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important }
+  html body .pdp-wrap:not(:has(.related)) > .pdp { padding-bottom: calc(76px + env(safe-area-inset-bottom)) !important }
+}
