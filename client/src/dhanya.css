@@ -1634,5 +1634,9 @@ html body .dpos-modal:has(> .dpos-sheet.invprev) { align-items: center !importan
 html body div.dpos-modal > .dpos-sheet.invprev.invprev, html body div.dpos .dpos-modal .dpos-sheet.invprev.invprev { height: auto !important; max-height: 94dvh !important; align-self: center !important; place-self: center !important }
 html body .dpos-modal .dpos-sheet.invprev iframe { flex: 0 1 auto !important; min-height: 0; height: 70vh }
 
-/* product page on phones with nothing below the details: the cream card runs down to the buttons (no grey strip) */
-@media (max-width: 699px) { html body .pdp-wrap > .pdp:has(+ .sticky-buy) .pdp-info.pdp-info { box-shadow: 0 -10px 30px rgba(0, 0, 0, .25), 0 160px 0 0 #fffaf2 !important } }
+/* product page on phones with nothing below the details: the whole page is the card's cream, on any screen height */
+@media (max-width: 699px) {
+  html:has(.pdp + .sticky-buy), html body:has(.pdp + .sticky-buy), html body:has(.pdp + .sticky-buy) main.page, html body:has(.pdp + .sticky-buy) main.page > .pdp-wrap { background: #fffaf2 !important }
+  html body:has(.pdp + .sticky-buy) .footer-fade { display: none }
+  html body .pdp-wrap > .pdp:has(+ .sticky-buy) .pdp-info.pdp-info { box-shadow: 0 -14px 24px -12px rgba(0, 0, 0, .25) !important }
+}
