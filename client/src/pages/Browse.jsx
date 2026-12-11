@@ -2,6 +2,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import Catalog from './Catalog';
 import ProductArt from '../components/ProductArt';
 import { useApp } from '../context/App';
+import { ProductMedia } from '../components/ProductCard3D';
 
 const empty = (msg, to = '/collections', label = 'ALL CATEGORIES') => <div className="empty page-pad"><p className="serif big">{msg}</p><Link className="btn" to={to}>{label}</Link></div>;
 
@@ -20,7 +21,7 @@ export function Collections() {
       <section className="catlist" aria-labelledby="catlist-h">
         <h1 id="catlist-h">CATEGORIES</h1>
         {status === 'loading' && <p className="muted">Loading categories…</p>}
-        <ul>{rows.map(c => <li key={c.slug}><Link to={`/shop?category=${c.slug}`}>{c.name}</Link></li>)}</ul>
+        <ul>{rows.map((c, i) => <li key={c.slug}><Link to={`/shop?category=${c.slug}`}><ProductMedia p={{ slug: c.slug, name: c.name, image: c.image_url || c.cover_image, image_pos: c.image_pos }} view={i % 4} /><span>{c.name}</span></Link></li>)}</ul>
         {status === 'ready' && !rows.length && <p className="serif big">No categories yet.</p>}
         {status === 'error' && <p className="serif big">Categories could not be loaded.</p>}
       </section>

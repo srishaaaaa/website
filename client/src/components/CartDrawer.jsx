@@ -15,7 +15,7 @@ export function ShippingNote({ subtotal }) {
 }
 
 // Subtotal and shipping, the total, and a tinted box showing how much GST is already inside it (prices include GST).
-export function BagTotals() {
+export function BagTotals({ mini = false }) {
   const { cartInfo } = useApp();
   const gst = cartInfo.gst?.byRate || [], ship = cartInfo.shipping || { amount: 0 };
   const total = cartInfo.total ?? (cartInfo.subtotal + ship.amount);
@@ -25,7 +25,10 @@ export function BagTotals() {
       <div className="row between"><span>Delivery{ship.km != null ? <small> ({ship.km} km)</small> : null}</span><span>{ship.blocked ? '—' : ship.amount === 0 ? 'Free' : inr(ship.amount)}</span></div>
       {!ship.note && ship.km == null && ship.freeOver ? <p className="muted small" style={{ margin: '0 0 6px' }}>Delivery is priced by distance. Enter your PIN code at checkout. Free over {inr(ship.freeOver)}.</p> : null}
       <div className="row between bt-total"><strong>Total</strong><strong>{inr(total)}</strong></div>
-      {gst.length > 0 && (
+      {mini && gst.length > 0 && (
+        <details className="bt-mini"><summary><span>Includes GST</span><span>{inr(cartInfo.gst.included)}</span></summary>
+          {gst.map(g => <div key={g.rate} className="row between"><span>GST {g.rate}% on {inr(g.base)}</span><span>{inr(g.tax)}</span></div>)}</details>)}
+      {!mini && gst.length > 0 && (
         <div className="bt-gst"><p>GST included in your total</p>
           {gst.map(g => <div key={g.rate} className="row between"><span>GST {g.rate}% on {inr(g.base)}</span><span>{inr(g.tax)}</span></div>)}
           {gst.length > 1 && <div className="row between bt-sum"><span>Total GST</span><span>{inr(cartInfo.gst.included)}</span></div>}</div>)}
@@ -98,9 +101,8 @@ export default function CartDrawer() {
             </div>
             {cart.length > 0 && (
               <footer className="drawer-foot">
-                <BagTotals />
+                <BagTotals mini />
                 <Link className="btn solid wide bag-go" to="/checkout" onClick={close} data-cursor="PAY">CHECKOUT · {inr(cartInfo.total ?? bagSubtotal)}</Link>
-                <p className="muted small center">Secure payment · Prices include GST</p>
                 <Link className="link-u center" to="/cart" onClick={close}>View bag</Link>
               </footer>
             )}
