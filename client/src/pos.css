@@ -3274,3 +3274,17 @@ html body div.dpos .bd-save svg, html body div.dpos button svg { flex: none }
   html body .dpos-modal .dpos-sheet.cpk > .cpk-foot { padding: 10px 14px calc(10px + env(safe-area-inset-bottom)) !important; border-top: 1px solid #eadfe9; background: #fffaf2; font-size: 12.5px }
   html body .dpos-sheet.cpk .cpk-done { height: 40px !important; padding: 0 26px !important; font-size: 12px !important; border-radius: 12px !important }
 }
+
+/* Edit product = Add product: header stays on top, photos are the same thumbnail strip, details tucked underneath */
+html body div.dpos-modal > form.dpos-sheet.pe2 .dpos-mhead { position: sticky; top: 0; z-index: 6 }
+html body div.dpos-modal .pe2 .pe2-media .pph-more { margin-top: 8px; border: 1px solid #e6e1da; border-radius: 12px; background: #fff; overflow: hidden }
+html body div.dpos-modal .pe2 .pe2-media .pph-more > summary { cursor: pointer; padding: 9px 12px; font-size: 11px; font-weight: 700; color: #5a1560; list-style: none }
+html body div.dpos-modal .pe2 .pe2-media .pph-more > summary::-webkit-details-marker { display: none }
+html body div.dpos-modal .pe2 .pe2-media .pph-more .pphotos { margin: 0; padding: 8px 12px 12px !important; border: 0; box-shadow: none; background: transparent }
+html body div.dpos-modal .pe2 .pe2-media .pph-more .pphotos .adm-drop, html body div.dpos-modal .pe2 .pe2-media .pph-more .pphotos > b { display: none }
+html body div.dpos-modal .pe2 .pe2-media .pph-more .pphotos .adm-gal { max-height: 300px; overflow: auto }
+
+/* Inventory search: the inner input fills the one search box (no box inside a box, nothing sticking out) */
+html body div.dpos .inv-filters label.inv-search { display: flex; align-items: center; gap: 8px; flex: 1 1 260px !important; min-width: 200px !important; max-width: 420px !important; overflow: hidden }
+html body div.dpos .inv-filters label.inv-search > svg { flex: none }
+html body div.dpos .inv-filters label.inv-search > input[type=search] { flex: 1 1 auto !important; min-width: 0 !important; max-width: none !important; width: 100% !important; border: 0 !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; height: 100% }

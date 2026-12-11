@@ -404,7 +404,7 @@ function ProductEditor({ product: start, categories, onClose, onDone, onPhotos }
             <label className="pe2-f">DESCRIPTION<textarea rows={4} maxLength={4000} value={f.description} onChange={e => setF({ ...f, description: e.target.value })} placeholder="Tell your customers about this product…" /></label>
         <section className="pe2-media in">
               <div className="pe2-gh"><h3>Photos</h3>{!editing && <button type="button" className="pe2-up" onClick={() => fileIn.current.click()}>Upload</button>}</div>
-              {editing ? <ProductPhotos product={product} onChanged={() => { reload() }} /> : (
+              {editing ? <ProductPhotos compact product={product} onChanged={() => { reload() }} /> : (
                 <div className="pe2-ph">{files.map((x, i) => <span key={x.url} className="pe2-th"><img src={x.url} alt={`Photo ${i + 1}`} /><button type="button" aria-label="Remove photo" onClick={() => setFiles(fs => fs.filter((_, n) => n !== i))}>✕</button>
                   {i === 0 ? <b className="pe2-cover">1 · Main</b> : <button type="button" className="pe2-first" title="Show this photo first" onClick={() => setFiles(fs => [fs[i], ...fs.filter((_, n) => n !== i)])}>{i + 1} · Make main</button>}</span>)}
                   <button type="button" className="pe2-plus" aria-label="Add photos" onClick={() => fileIn.current.click()}>+</button>
