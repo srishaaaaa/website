@@ -91,7 +91,7 @@ export function OrderHistory({ tick, manager, openInvoice, onChanged }) {
     <>
       <div className="dpos-bar-tools">
         {manager ? <PeriodFilter value={per} onChange={setPer} /> : <span className="sub">Staff see today’s bills. Owners and admins can search the full history.</span>}
-        <button className="dpos-export" onClick={exportCsv} disabled={!rows?.length}><Ico size={15}><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14" /></Ico>Export</button>
+        <TitleActions><button className="dpos-export" onClick={exportCsv} disabled={!rows?.length}><Ico size={15}><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14" /></Ico>Export</button></TitleActions>
       </div>
       {(() => {
         const live = (rows || []).filter(r => r.status !== 'voided');
@@ -505,7 +505,7 @@ export function AdvanceOrders({ manager, tick, onBilled, initialCode }) {
     <>
       <div className="dpos-bar-tools">
         <PeriodFilter value={per} onChange={setPer} />
-        <ExportCsv name="advance-orders" header={['Deposit ID', 'Date', 'Customer', 'Mobile', 'Delivery date', 'Items', 'Total (₹)', 'Paid (₹)', 'Balance (₹)', 'Status']} rows={shown.map(r => [r.code, String(r.createdAt || '').slice(0, 10), r.customerName || '', r.customerPhone || '', r.deliveryDate || '', r.itemsText || r.itemCount, (r.total / 100).toFixed(2), (r.deposit / 100).toFixed(2), (r.balance / 100).toFixed(2), ADV_STATUS[r.status]?.[0] || r.status])} />
+        <TitleActions><ExportCsv name="advance-orders" header={['Deposit ID', 'Date', 'Customer', 'Mobile', 'Delivery date', 'Items', 'Total (₹)', 'Paid (₹)', 'Balance (₹)', 'Status']} rows={shown.map(r => [r.code, String(r.createdAt || '').slice(0, 10), r.customerName || '', r.customerPhone || '', r.deliveryDate || '', r.itemsText || r.itemCount, (r.total / 100).toFixed(2), (r.deposit / 100).toFixed(2), (r.balance / 100).toFixed(2), ADV_STATUS[r.status]?.[0] || r.status])} /></TitleActions>
       </div>
       <div className="advk">
         <div className="advk-c"><div><span>OUTSTANDING BALANCE</span><b>{rows ? money(sum(openP, 'balance')) : '…'}</b></div><i className="rose"><Ico size={20}><path d="M7 5h10M7 9h10M9 5c4 0 6 2 6 4s-2 4-6 4H7l7 6" /></Ico></i></div>

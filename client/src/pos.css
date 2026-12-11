@@ -3194,3 +3194,48 @@ html body div.dpos .bd-save svg, html body div.dpos button svg { flex: none }
   html body div.dpos .dpos-titlebar .dpos-head-r .dpos-btn, html body div.dpos .dpos-titlebar .tslot .dpos-btn, html body div.dpos .dpos-titlebar > .dpos-btn { width: auto !important; height: 36px !important; padding: 0 16px !important; font-size: 11px !important; border-radius: 10px !important; flex: none }
 }
 @media (max-width: 640px) { html body div.dpos .dpos-titlebar .dpos-export, html body div.dpos .dpos-head-r .dpos-export { width: auto !important; max-width: max-content !important; height: 36px !important; padding: 0 16px !important; font-size: 11px !important; border-radius: 10px !important; flex: 0 0 auto !important; align-self: flex-start } }
+/* phone: the Period choices stay on one line and swipe sideways, on every page */
+@media (max-width: 760px) {
+  html body div.dpos main.dpos-main .dpos-pf.dpos-pf { min-width: 0; max-width: 100% }
+  html body div.dpos main.dpos-main .dpos-pf.dpos-pf > .dpos-pg:not(.dates) { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; justify-content: flex-start !important; align-items: center; gap: 6px !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; overflow-x: auto !important; padding: 6px 8px !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; box-sizing: border-box }
+  html body div.dpos main.dpos-main .dpos-pf.dpos-pf > .dpos-pg:not(.dates)::-webkit-scrollbar { display: none }
+  html body div.dpos main.dpos-main .dpos-pf.dpos-pf > .dpos-pg:not(.dates) > * { flex: 0 0 auto !important; width: auto !important; white-space: nowrap; margin: 0 !important; grid-column: auto !important }
+  html body div.dpos main.dpos-main .dpos-pf.dpos-pf > .dpos-pg:not(.dates) > button { height: 34px !important; min-height: 0 !important; padding: 0 14px !important }
+}
+@media (max-width: 760px) {
+  html body div.dpos main.dpos-main .dpos-pf.dpos-pf > .dpos-pg:not(.dates) > * { min-width: 0 !important; max-width: none !important }
+  /* Export spans the width under From / To instead of sitting alone on one side */
+  html body div.dpos main.dpos-main .dpos-bar-tools.dpos-bar-tools { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 10px !important }
+  html body div.dpos main.dpos-main .dpos-bar-tools.dpos-bar-tools > .dpos-export { align-self: stretch !important; width: 100% !important; max-width: none !important; height: 40px !important; min-height: 0 !important; margin: 0 !important; display: flex !important; align-items: center; justify-content: center; gap: 8px }
+}
+@media (max-width: 760px) {
+  html body div.dpos main.dpos-main .dpos-pf.dpos-pf > .dpos-pg.dpos-pg:not(.dates) > button { width: auto !important; flex: 0 0 auto !important; padding: 0 14px !important }
+}
+@media (max-width: 760px) {
+  /* Period: label on top, one swipeable row below with three pills in view, at their original size */
+  html body div.dpos main.dpos-main .dpos-pf.dpos-pf > .dpos-pg.dpos-pg:not(.dates) { display: grid !important; grid-template-rows: auto auto; grid-auto-flow: column; grid-auto-columns: calc((100% - 12px) / 3); gap: 4px 6px !important; justify-content: start !important; scroll-snap-type: x proximity; padding: 8px 12px !important }
+  html body div.dpos main.dpos-main .dpos-pf.dpos-pf > .dpos-pg.dpos-pg:not(.dates) > .lab { grid-row: 1; grid-column: 1 / span 2; justify-self: start; position: sticky; left: 8px; padding: 0 8px !important }
+  html body div.dpos main.dpos-main .dpos-pf.dpos-pf > .dpos-pg.dpos-pg:not(.dates) > button { grid-row: 2; width: 100% !important; height: 42px !important; padding: 0 4px !important; font-size: 11px !important; scroll-snap-align: start }
+}
+@media (max-width: 760px) {
+  /* Export sits on the heading line, at the right */
+  html body div.dpos main.dpos-main .dpos-titlebar:has(> .tslot > .dpos-export:only-child) { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: space-between !important; gap: 10px !important }
+  html body div.dpos main.dpos-main .dpos-titlebar > .tslot:has(> .dpos-export:only-child) { order: 2; width: auto !important; flex: 0 0 auto !important; margin: 0 !important; display: flex !important }
+  html body div.dpos main.dpos-main .dpos-titlebar > .tslot > .dpos-export:only-child { width: auto !important; height: 34px !important; min-height: 0 !important; padding: 0 12px !important; font-size: 10.5px !important; margin: 0 !important; display: inline-flex !important; align-items: center; gap: 6px }
+  html body div.dpos main.dpos-main .dpos-titlebar:has(> .tslot > .dpos-export:only-child) > div:first-child { min-width: 0; flex: 1 1 auto }
+}
+@media (max-width: 760px) {
+  html body div.dpos main.dpos-main .dpos-pf.dpos-pf > .dpos-pg.dpos-pg:not(.dates) > button:nth-of-type(1) { grid-column: 1 !important }
+  html body div.dpos main.dpos-main .dpos-pf.dpos-pf > .dpos-pg.dpos-pg:not(.dates) > button:nth-of-type(2) { grid-column: 2 !important }
+  html body div.dpos main.dpos-main .dpos-pf.dpos-pf > .dpos-pg.dpos-pg:not(.dates) > button:nth-of-type(3) { grid-column: 3 !important }
+  html body div.dpos main.dpos-main .dpos-pf.dpos-pf > .dpos-pg.dpos-pg:not(.dates) > button:nth-of-type(4) { grid-column: 4 !important }
+  html body div.dpos main.dpos-main .dpos-pf.dpos-pf > .dpos-pg.dpos-pg:not(.dates) > button:nth-of-type(5) { grid-column: 5 !important }
+  html body div.dpos main.dpos-main .dpos-pf.dpos-pf > .dpos-pg.dpos-pg:not(.dates) > button:nth-of-type(6) { grid-column: 6 !important }
+  html body div.dpos main.dpos-main .dpos-pf.dpos-pf > .dpos-pg.dpos-pg:not(.dates) > button:nth-of-type(7) { grid-column: 7 !important }
+  html body div.dpos main.dpos-main .dpos-pf.dpos-pf > .dpos-pg.dpos-pg:not(.dates) > button:nth-of-type(8) { grid-column: 8 !important }
+}
+/* an older three-column template squeezed the first three pills to nothing: drop it */
+@media (max-width: 760px) { html body div.dpos main.dpos-main .dpos-pf.dpos-pf > .dpos-pg.dpos-pg:not(.dates) { grid-template-columns: none !important; grid-template-areas: none !important } }
+@media (max-width: 760px) { html body div.dpos main.dpos-main .dpos-pf.dpos-pf > .dpos-pg.dpos-pg:not(.dates) { padding-left: 10px !important; padding-right: 10px !important; scroll-padding-inline: 10px } }
+/* phone: Coupons has no Refresh button (the list reloads when the page opens) */
+@media (max-width: 760px) { html body div.dpos main.dpos-main .dpos-titlebar .tslot:has(> .cp2-ref), html body div.dpos main.dpos-main button.cp2-ref { display: none !important } }

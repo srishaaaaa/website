@@ -34,7 +34,7 @@ export function AdminOrders() {
   return (
     <AdminShell title="Online orders" sub="Orders placed on the website. In-store bills are under Retail billing.">
       {e && <p role="alert" className="dpos-err">{e}</p>}
-      <div className="dpos-bar-tools"><PeriodFilter value={per} onChange={setPer} /><ExportCsv name="online-orders" header={['Order', 'Email', 'Total (₹)', 'Payment', 'Status', 'Date']} rows={shownO.map(x => [x.order_number, x.email, (x.total / 100).toFixed(2), x.payment_status, x.status, x.created_at ? String(x.created_at).slice(0, 10) : ''])} /></div>
+      <div className="dpos-bar-tools"><PeriodFilter value={per} onChange={setPer} /><TitleActions><ExportCsv name="online-orders" header={['Order', 'Email', 'Total (₹)', 'Payment', 'Status', 'Date']} rows={shownO.map(x => [x.order_number, x.email, (x.total / 100).toFixed(2), x.payment_status, x.status, x.created_at ? String(x.created_at).slice(0, 10) : ''])} /></TitleActions></div>
       <div className="dpos-kpis">
         {(() => {
           // the boxes follow the Period filter: what was ordered, what it earned, what still has to go out, what arrived
@@ -80,7 +80,7 @@ export function AdminReviews() {
   return (
     <AdminShell title="Customer Reviews" sub="Approve, hide or delete a review before it appears on the storefront."
       actions={<Chips value={f} onChange={setF} options={[['pending', 'Pending'], ['approved', 'Approved'], ['all', 'All']]} />}>
-      <div className="dpos-bar-tools"><PeriodFilter value={per} onChange={setPer} /><ExportCsv name="reviews" header={['Product', 'Rating', 'Review', 'Email', 'Status']} rows={shown.map(r => [r.product_name || '', r.rating, r.body || '', r.email || '', r.status])} /></div>
+      <div className="dpos-bar-tools"><PeriodFilter value={per} onChange={setPer} /><TitleActions><ExportCsv name="reviews" header={['Product', 'Rating', 'Review', 'Email', 'Status']} rows={shown.map(r => [r.product_name || '', r.rating, r.body || '', r.email || '', r.status])} /></TitleActions></div>
       {e && <p role="alert" className="dpos-err">{e}</p>}
       <Card>
         {!rv ? <p className="dpos-empty">Loading…</p> : !shown.length ? <p className="dpos-empty">No reviews here yet.</p> : (

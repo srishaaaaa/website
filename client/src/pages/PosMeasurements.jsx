@@ -1,3 +1,4 @@
+import { TitleActions } from '../components/AdminShell';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../lib/api';
 import { inr } from '../lib/format';
@@ -171,9 +172,7 @@ export default function PosMeasurements() {
     <div className="mse">
       <div className="mse-top">
         <PeriodFilter value={per} onChange={setPer} />
-        <div className="mse-acts">
-          <ExportCsv name="measurements" header={header} rows={rows} />
-        </div>
+        <TitleActions><ExportCsv name="measurements" header={header} rows={rows} /></TitleActions>
       </div>
 
       <div className="mse-cards">
