@@ -3138,3 +3138,36 @@ div.dpos .dpos-ch .col i > em { position: absolute; top: auto !important; bottom
   html body .dpos-sheet.dn .dn-card .dn-l { margin-bottom: 6px !important; padding-bottom: 4px !important }
   html body .dpos-sheet.dn .dn-card .bsum-total { padding: 6px 0 !important; font-size: 13px !important }
 }
+/* Enquiries table: seven columns that fit, long text wraps, scrolls sideways only if a screen is too narrow */
+html body div.dpos .eq-card { overflow: visible !important }
+html body div.dpos .eq-card .dpos-tw { overflow-x: auto }
+html body div.dpos .eq-tbl { width: 100%; border-collapse: collapse; table-layout: auto }
+html body div.dpos .eq-tbl :is(th, td) { white-space: normal !important; padding: 12px 14px !important; vertical-align: top !important; text-align: left }
+html body div.dpos .eq-tbl th { white-space: nowrap !important; font-size: 10.5px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; border-bottom: 1px solid #ece7ef }
+html body div.dpos .eq-tbl td { border-bottom: 1px solid #f3eff4; font-size: 13px }
+html body div.dpos .eq-tbl tr:last-child td { border-bottom: 0 }
+html body div.dpos .eq-tbl td:nth-child(1) { min-width: 170px } html body div.dpos .eq-tbl td:nth-child(1) b { white-space: nowrap }
+html body div.dpos .eq-tbl td:nth-child(3) { min-width: 180px } html body div.dpos .eq-tbl td:nth-child(3) > a { white-space: nowrap }
+html body div.dpos .eqt-sub { display: block; margin-top: 3px; font-size: 11.5px; color: #8a8290; overflow-wrap: anywhere }
+html body div.dpos .eqt-sub a { color: #5a1560 }
+html body div.dpos .eq-tbl td.eqt-int { min-width: 160px; max-width: 260px }
+html body div.dpos .eq-tbl td.eqt-msg { min-width: 180px; max-width: 320px; margin: 0 !important; padding: 12px 14px !important; border-radius: 0 !important; background: none !important; font-size: 13px }
+html body div.dpos .eq-tbl td.eqt-msg span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+html body div.dpos .eq-tbl td.r, html body div.dpos .eq-tbl th.r { text-align: right }
+html body div.dpos .eq-tbl td.r .dpos-rowact { justify-content: flex-end }
+html body div.dpos .eq-tbl .eq2-st { width: 120px; height: 32px; margin: 0 }
+html body div.dpos .eq-tbl .eq2-sample { margin-left: 8px; vertical-align: middle }
+@media (max-width: 640px) { html body div.dpos .eq-tbl :is(th, td) { white-space: nowrap !important } html body div.dpos .eq-tbl td.eqt-msg { max-width: 220px } }
+/* the footer always sits at the bottom of the screen, even on short pages */
+@media (min-width: 900px) {
+  html body div.dpos { min-height: calc(100vh / var(--z, 1)) !important; padding-bottom: 0 !important; align-items: stretch !important }
+  html body div.dpos > .dpos-main { display: flex !important; flex-direction: column !important; min-height: calc(100vh / var(--z, 1) - 18px) !important; padding-bottom: 0 !important }
+  html body div.dpos > .dpos-main > .dpos-foot { margin-top: auto !important; padding-top: 18px !important; padding-bottom: 18px !important }
+}
+@media (max-width: 899px) {
+  html body div.dpos > .dpos-main { display: flex !important; flex-direction: column !important; min-height: calc(100dvh - 24px) }
+  html body div.dpos > .dpos-main > .dpos-foot { margin-top: auto !important }
+}
+html body div.dpos .eq-tbl select.eq2-st { height: 32px !important; min-height: 0 !important; padding: 0 10px !important; font-size: 11.5px !important }
+html body div.dpos .eq-card { margin-top: 16px !important }
+html body div.dpos .dpos-bar-tools + section, html body div.dpos .dpos-pf + section { margin-top: 16px }
