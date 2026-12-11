@@ -76,7 +76,6 @@ export default function SearchOverlay() {
                     <section><div className="row between"><h3 className="eyebrow">Recent searches</h3><button className="link-u small" onClick={clearHist}>Clear</button></div>
                       <div className="chips">{hist.map(h => <button key={h} className="chip" onClick={() => setQ(h)}>{h}</button>)}</div></section>
                   ) : <p className="muted">Start typing to search the collection.</p>}
-                  {catalog.categories.length > 0 && <section><h3 className="eyebrow">Browse</h3><div className="chips">{catalog.categories.slice(0, 6).map(c => <button key={c.slug} className="chip" onClick={() => go(`/shop?category=${c.slug}`, '')}>{c.name}</button>)}</div></section>}
                 </>
               )}
               {term && busy && !prods.length && <p className="muted small">Searching…</p>}
