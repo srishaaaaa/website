@@ -3288,3 +3288,22 @@ html body div.dpos-modal .pe2 .pe2-media .pph-more .pphotos .adm-gal { max-heigh
 html body div.dpos .inv-filters label.inv-search { display: flex; align-items: center; gap: 8px; flex: 1 1 260px !important; min-width: 200px !important; max-width: 420px !important; overflow: hidden }
 html body div.dpos .inv-filters label.inv-search > svg { flex: none }
 html body div.dpos .inv-filters label.inv-search > input[type=search] { flex: 1 1 auto !important; min-width: 0 !important; max-width: none !important; width: 100% !important; border: 0 !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; height: 100% }
+
+/* Tablet widths (761-1100px): nothing may poke out of the page */
+@media (min-width: 761px) and (max-width: 1100px) {
+  html body div.dpos main.dpos-main .ln-acts { flex-wrap: wrap; max-width: 100%; min-width: 0 }
+  html body div.dpos main.dpos-main .ln-acts > * { min-width: 0 }
+  html body div.dpos main.dpos-main .bp-ruler { max-width: 100%; white-space: normal }
+  html body div.dpos main.dpos-main .dpos-pg { flex-wrap: wrap; max-width: 100%; min-width: 0 }
+}
+
+/* Billing item lines on tablets (761-899px): keep the one-line grid item | price | GST | qty | actions */
+@media (min-width: 761px) and (max-width: 899px) {
+  html body div.dpos main.dpos-main .dpos-lines.gst .dpos-line { grid-template-columns: minmax(0, 1fr) 84px 98px 104px 80px !important; column-gap: 8px !important }
+  html body div.dpos main.dpos-main .dpos-lines:not(.gst) .dpos-line { grid-template-columns: minmax(0, 1fr) 100px 104px 80px !important; column-gap: 8px !important }
+  html body div.dpos main.dpos-main .dpos-lines .dpos-line > .ln-end { display: contents !important }
+  html body div.dpos main.dpos-main .dpos-lines .dpos-line .dpos-qty, html body div.dpos main.dpos-main .dpos-lines .dpos-line .ln-acts { grid-row: 1 !important; grid-column: auto !important; flex-wrap: nowrap }
+  html body div.dpos main.dpos-main .dpos-lines .dpos-line > .ln-cols, html body div.dpos main.dpos-main .dpos-lines .dpos-line > .dpos-grid.ln-cols { display: contents !important }
+  html body div.dpos main.dpos-main .dpos-lines .dpos-line .ln-cols > * { grid-column: auto !important; grid-row: 1 !important }
+  html body div.dpos main.dpos-main .dpos-lines .dpos-line .msr-line { grid-column: 1 / -1 !important; grid-row: 2 !important }
+}
