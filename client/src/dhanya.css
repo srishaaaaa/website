@@ -1628,3 +1628,11 @@ html body .story3.story3 .story3-panel .story3-link { display: inline-flex; alig
 }
 html body .story3.story3.story3 .story3-panel .story3-logo.story3-logo { position: static !important; inset: auto !important; align-self: stretch !important; width: 100% !important; text-align: center !important; transform: none !important; margin: 0 0 14px !important; padding: 0 !important }
 html body .story3.story3.story3 .story3-panel a.story3-link.story3-link, html body .story3.story3.story3 .story3-panel a.story3-link.story3-link * { color: #2a0630 !important; -webkit-text-fill-color: #2a0630 !important }
+
+/* invoice preview: the window ends where the bill ends (it scrolls only when the bill is longer than the screen) */
+html body .dpos-modal:has(> .dpos-sheet.invprev) { align-items: center !important; justify-content: center }
+html body div.dpos-modal > .dpos-sheet.invprev.invprev, html body div.dpos .dpos-modal .dpos-sheet.invprev.invprev { height: auto !important; max-height: 94dvh !important; align-self: center !important; place-self: center !important }
+html body .dpos-modal .dpos-sheet.invprev iframe { flex: 0 1 auto !important; min-height: 0; height: 70vh }
+
+/* product page on phones with nothing below the details: the cream card runs down to the buttons (no grey strip) */
+@media (max-width: 699px) { html body .pdp-wrap > .pdp:has(+ .sticky-buy) .pdp-info.pdp-info { box-shadow: 0 -10px 30px rgba(0, 0, 0, .25), 0 160px 0 0 #fffaf2 !important } }

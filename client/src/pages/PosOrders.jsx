@@ -322,6 +322,14 @@ export function InvoicePreview({ row, onClose }) {
   const [rets, setRets] = useState([]); const [tab, setTab] = useState(row.tab || 'orig'); const frame = useRef(); const [ps, setPs] = useState(false); const [pq, setPq] = useState('');
   useEffect(() => { api('/admin/pos/sales/' + encodeURIComponent(row.invoiceNo)).then(d => setRets((d.sale || d).returns || [])).catch(() => {}) }, [row.invoiceNo, row.tab]);
   const cur = tab === 'orig' ? { no: row.invoiceNo, token: row.shareToken } : rets.find(r => r.returnNo === tab) ? { no: tab, token: rets.find(r => r.returnNo === tab).shareToken } : { no: row.invoiceNo, token: row.shareToken };
+  // the preview is only as tall as the bill itself, not the whole screen
+  const watch = useRef();
+  const fit = () => {
+    const f = frame.current, doc = f?.contentDocument; if (!doc?.body) return;
+    const size = () => { const el = doc.querySelector('.inv-page'); if (!el) return; el.style.minHeight = '0'; el.style.paddingBottom = '22px'; f.style.setProperty('height', Math.ceil(el.getBoundingClientRect().height) + 'px', 'important') };
+    watch.current?.disconnect(); watch.current = new MutationObserver(size); watch.current.observe(doc.body, { childList: true, subtree: true }); doc.addEventListener('load', size, true); size();
+  };
+  useEffect(() => () => watch.current?.disconnect(), []);
   // Print asks thermal / A4 / A5 first, then reloads the invoice in that format and prints it.
   const print = () => setPs(true);
   const printAs = ({ type, paper }) => { setPs(false); setPq(`?fmt=${type === 'thermal' ? 'thermal' : 'a4'}&size=${paper}&print=1&t=${Date.now()}`) };
@@ -331,7 +339,7 @@ export function InvoicePreview({ row, onClose }) {
         <div className="invprev-bar"><b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ marginRight: 10, verticalAlign: '-2px' }}><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z" /></svg>INVOICE PREVIEW • #{row.invoiceNo}</b><span><button type="button" onClick={print}>Print</button><button type="button" onClick={() => nav('/invoice/' + cur.token)}>Open Full Page ↗</button><button type="button" aria-label="Close" onClick={onClose}>✕</button></span></div>
         {rets.length > 0 && <div className="invprev-tabs" role="tablist"><button type="button" role="tab" aria-selected={tab === 'orig'} className={tab === 'orig' ? 'on' : ''} onClick={() => { setTab('orig'); setPq('') }}>Original bill</button>
           {rets.map(r => <button key={r.returnNo} type="button" role="tab" aria-selected={tab === r.returnNo} className={tab === r.returnNo ? 'on' : ''} onClick={() => { setTab(r.returnNo); setPq('') }}>{r.returnNo}</button>)}</div>}
-        <iframe ref={frame} key={cur.token + pq} title={`Invoice ${cur.no}`} src={`/invoice/${cur.token}${pq}`} />
+        <iframe ref={frame} onLoad={fit} key={cur.token + pq} title={`Invoice ${cur.no}`} src={`/invoice/${cur.token}${pq}`} />
         {ps && <PrintSettings onClose={() => setPs(false)} onPrint={printAs} />}
       </div>
     </div>

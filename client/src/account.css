@@ -158,14 +158,12 @@ html body .ax .ax-field input.ro { background: #f6f0e6; color: var(--ax-mute) }
 .ax .ax-mobile-out { display: none; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 50px; margin-top: 14px; border-radius: 16px; border: 1px solid rgba(163, 50, 74, .3); background: #fff; color: #a3324a; font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase }
 @media (max-width: 900px) { .ax .ax-mobile-out { display: flex } }
 
-/* wide screens: a little more room for the page, and silk drapes tied back in each side margin instead of blank space */
-@media (min-width: 1360px) {
-  html body .account.ax { max-width: 1180px }
-  html body .account.ax::before, html body .account.ax::after { content: ''; position: fixed; top: 0; bottom: 0; width: min(340px, calc((100vw - 1180px) / 2 + 6px)); background: url('/account-side.svg') center / 100% 100% no-repeat; pointer-events: none; z-index: 0; filter: drop-shadow(0 0 18px rgba(42, 6, 48, .25)) }
-  html body .account.ax::before { left: 0 }
-  html body .account.ax::after { right: 0; transform: scaleX(-1) }
-}
-/* very wide screens also have room between the drape and the page: a gold medallion with jasmine strings sits beside each tassel */
-@media (min-width: 1700px) {
-  html body .account.ax::before, html body .account.ax::after { width: calc((100vw - 1180px) / 2 - 6px); background: url('/account-charm.svg') right 16px top 74% / clamp(130px, 9vw, 190px) auto no-repeat, url('/account-side.svg') left top / min(340px, 100%) 100% no-repeat; filter: none }
+/* desktop: the page uses the whole screen. Banner across the top, then menu | details | summary tiles side by side */
+@media (min-width: 1100px) {
+  html body .account.ax { display: grid !important; max-width: none; margin: 0; padding: 112px clamp(24px, 3vw, 64px) 56px; grid-template-columns: clamp(260px, 19vw, 340px) minmax(0, 1fr) clamp(240px, 17vw, 320px); grid-template-rows: auto 1fr; gap: 22px; align-items: start; align-content: start }
+  .ax .ax-hero { grid-column: 1 / -1 }
+  .ax .ax-body { display: contents }
+  .ax .ax-nav { grid-column: 1; grid-row: 2 }
+  .ax .ax-panel { grid-column: 2; grid-row: 2 }
+  .ax .ax-stats { grid-column: 3; grid-row: 2; margin: 0; grid-template-columns: minmax(0, 1fr); position: sticky; top: 110px }
 }
