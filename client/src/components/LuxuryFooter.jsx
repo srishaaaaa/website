@@ -75,7 +75,7 @@ export default function LuxuryFooter() {
         <div className="foot-mark" aria-hidden="true"><span>DHANYA</span><small>BOUTIQUE</small></div>
         <div className="foot-base">
           <span>© {new Date().getFullYear()} DHANYA BOUTIQUE. All Rights Reserved</span>
-          <nav className="foot-legal" aria-label="Policies"><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms &amp; Conditions</Link><Link to="/shipping-returns">Shipping &amp; Returns</Link></nav>
+          <nav className="foot-legal" aria-label="Policies"><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms &amp; Conditions</Link></nav>
           <span>Powered by <strong>{brand.credit}</strong> © {new Date().getFullYear()}</span>
           <span className="foot-tag">ELEGANCE <i>•</i> BEYOND <i>•</i> ORDINARY</span>
         </div>
