@@ -506,3 +506,32 @@ html body .gallery .stage, html body .quick .quick-media { background: #f1e9dd !
   /* footer email box at full height */
   html body .site-footer .news-row input#nl-email { height: 46px !important; min-height: 46px !important; flex: none !important; padding: 0 18px !important; line-height: 44px; font-size: 14px }
 }
+@media (max-width: 699px) {
+  /* footer: one tidy column; long addresses and emails wrap inside the screen */
+  .site-footer .foot-grid { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 26px !important }
+  .site-footer .foot-grid > * { min-width: 0; grid-column: auto !important }
+  .site-footer .foot-grid :is(p, a, li, span, address) { overflow-wrap: anywhere; word-break: normal }
+  .site-footer .foot-h { margin-bottom: 10px !important }
+  .site-footer .foot-pol { display: flex; flex-wrap: wrap; gap: 6px 18px }
+  /* product page: "Complete the look" / "More from …" sit close under the details, compact heading */
+  .pdp-wrap .related { padding: 18px 0 8px !important; margin: 0 !important; background: transparent !important }
+  .pdp-wrap .related h2 { font-size: 20px !important; line-height: 1.2 !important; padding: 0 18px !important; margin: 0 0 4px !important; color: var(--app-gold) !important; letter-spacing: 0 !important }
+  .pdp-wrap .related:last-of-type { padding-bottom: calc(90px + env(safe-area-inset-bottom)) !important }
+}
+@media (max-width: 699px) {
+  /* footer links and small text links: comfortable tap targets */
+  .site-footer a { display: inline-block; padding: 6px 0; min-height: 30px }
+  .site-footer .foot-pol a { padding: 6px 0 }
+  .site-footer input[type="checkbox"] { width: 20px; height: 20px; flex: none }
+  .home .cu-all { padding: 8px 0; display: inline-block }
+}
+@media (max-width: 699px) { a.link-u { display: inline-flex; align-items: center; min-height: 34px } }
+@media (max-width: 699px) {
+  /* footer (final): each section across the full width, Shop links in two columns, newsletter stacked */
+  html body .site-footer .foot-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 22px !important }
+  html body .site-footer .foot-grid > * { grid-column: 1 / -1 !important }
+  html body .site-footer .foot-grid > nav ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px }
+  html body .site-footer .news-row { flex-direction: column !important; gap: 10px !important }
+  html body .site-footer .news-row > * { width: 100% !important }
+  html body .site-footer label:has(input[type="checkbox"]) { display: flex; gap: 10px; align-items: flex-start }
+}

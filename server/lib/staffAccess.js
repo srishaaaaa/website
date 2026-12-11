@@ -7,7 +7,6 @@ export const PAGES = [
   ['/admin/orders', 'Online orders'],
   ['/admin/billing', 'Billing'], ['/admin/billing/analytics', 'POS Analytics'], ['/admin/billing/advance', 'Advance Orders'], ['/admin/billing/orders', 'Order History'], ['/admin/billing/measurements', 'Measurements'],
   ['/admin/billing/inventory', 'Inventory'], ['/admin/billing/customers', 'Customers'], ['/admin/billing/coupons', 'Coupons'], ['/admin/billing/birthdays', 'Date of Birth'], ['/admin/billing/expenses', 'Expenses'],
-  ['/admin/stitching/designs', 'Stitching Designs'],
   ['/admin/reviews', 'Reviews'], ['/admin/categories', 'Categories'], ['/admin/trending', 'Trending'], ['/admin/reels', 'Reels & Gallery'],
   ['/admin/enquiries', 'Enquiries'], ['/admin/subscribers', 'Subscribers'], ['/admin/users', 'Users'], ['/admin/delivery', 'Delivery'], ['/admin/sample', 'Sample data'], ['/admin/billing/settings', 'Settings'],
 ];

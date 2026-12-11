@@ -32,7 +32,8 @@ import { useStaffAccess } from '../lib/staffAccess';
 const toPaise = s => { const n = Math.round(parseFloat(String(s || '').replace(/,/g, '')) * 100); return Number.isFinite(n) && n > 0 ? n : 0 };
 const rupees = p => (p / 100).toFixed(2).replace(/\.00$/, '');
 const dmy = d => d ? d.split('-').reverse().join('-') : '';
-const k = p => p >= 10000000 ? `₹${(p / 10000000).toFixed(1).replace(/\.0$/, '')}Cr` : p >= 100000 ? `₹${(p / 10000000 * 100).toFixed(1).replace(/\.0$/, '')}L` : p >= 100000 / 100 ? `₹${(p / 100000).toFixed(1).replace(/\.0$/, '')}k`.replace(/^₹0\./, '₹0.') : `₹${Math.round(p / 100)}`;
+// Short rupee amounts for charts (input in paise): ₹850 · ₹56.3k · ₹2.1L · ₹1.2Cr.
+const k = p => { const r = (p || 0) / 100, f = (v, u) => `₹${v.toFixed(1).replace(/\.0$/, '')}${u}`; return r >= 1e7 ? f(r / 1e7, 'Cr') : r >= 1e5 ? f(r / 1e5, 'L') : r >= 1e3 ? f(r / 1e3, 'k') : `₹${Math.round(r)}` };
 const MODES = [['cash', 'Cash'], ['upi', 'GPay / UPI'], ['card', 'Card'], ['split', 'Split']];
 const MODE_LABEL = { cash: 'Cash', upi: 'GPay / UPI', card: 'Card', split: 'Split' };
 const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : `k-${Date.now()}-${Math.random().toString(36).slice(2)}`);
@@ -424,7 +425,7 @@ function Stat({ cls = '', icon, label, value, sub, txt, children, onOpen }) {
 }
 function Chart({ values, labels, cap }) {
   const max = Math.max(1, ...values);
-  return <div className={`dpos-ch ${cap ? 'cap' : ''}`} role="img" aria-label="Revenue chart">{values.map((v, i) => <div className="c" key={i}><div className="col">{v > 0 && <em>{k(v)}</em>}<i style={{ height: `${Math.max(v ? 4 : 0, v / max * 100)}%` }} /></div><span>{labels[i]}</span></div>)}</div>;
+  return <div className={`dpos-ch ${cap ? 'cap' : ''}`} role="img" aria-label="Revenue chart">{values.map((v, i) => <div className="c" key={i}><div className="col"><i style={{ height: `${Math.max(v ? 4 : 0, v / max * 100)}%` }}>{v > 0 && <em>{k(v)}</em>}</i></div><span>{labels[i]}</span></div>)}</div>;
 }
 
 const SearchGlyph = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>;

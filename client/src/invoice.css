@@ -290,7 +290,8 @@ html:has(.inv-page), html:has(.inv-page) body { background: #f6f6f7 }
 .bd-sum .bd-total { margin-top: 8px; padding-top: 12px; border-top: 2px solid #8e1b5b }
 .bd-total span { font-weight: 800; font-size: 14.5px } .bd-sum .bd-total b { font-size: 17px; font-weight: 800 }
 .bd-end { margin-top: 28px; padding-top: 12px; border-top: 1px solid #d4d4d8; text-align: center; font-size: 10.5px; color: #71717a }
-@media screen and (max-width: 720px) {
+/* phones show the desktop invoice scaled to fit (lib/fitDocs.js), so this narrow layout is switched off */
+@media screen and (max-width: 0px) {
   .bill-doc { padding: 20px 16px 18px }
   .bd-head { flex-wrap: wrap } .bd-brand { flex: 1 1 100% } .bd-meta { margin-left: auto }
   .bd-name { gap: 12px } .bd-name img { width: 58px; height: 58px } .bill-doc .bd-name h1 { font-size: 18px }
@@ -314,3 +315,4 @@ html:has(.inv-page), html:has(.inv-page) body { background: #f6f6f7 }
 .inv-th .inv-tt th + th, .inv-th .inv-tt td + td { padding-left: 1ch; white-space: nowrap }
 .inv-th .inv-tt th:nth-child(2) { width: 5ch } .inv-th .inv-tt th:nth-child(3) { width: 11ch } .inv-th .inv-tt th:nth-child(4) { width: 11ch }
 .inv-th.w58 .inv-tt th:nth-child(2) { width: 4ch } .inv-th.w58 .inv-tt th:nth-child(3) { width: 10ch } .inv-th.w58 .inv-tt th:nth-child(4) { width: 10ch }
+@media screen and (max-width: 640px) { .inv-page { padding: 8px 6px 40px } .inv-bar { margin-bottom: 8px } }

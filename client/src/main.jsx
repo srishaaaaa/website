@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { AppProvider } from './context/App';
 import App from './App';
+import { installFitDocs } from './lib/fitDocs';
 import ErrorBoundary, { reloadOnce } from './components/ErrorBoundary';
 import './styles.css';
 import './home.css';
@@ -22,3 +23,4 @@ createRoot(document.getElementById('root')).render(
     </ErrorBoundary>
   </StrictMode>
 );
+installFitDocs();
