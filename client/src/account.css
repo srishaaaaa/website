@@ -53,7 +53,7 @@ html body:has(.account.ax) main.page { background: #f6efe3 }
 
 /* forms */
 .ax .ax-form { display: grid; gap: 16px }
-.ax .ax-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px } .ax .ax-three { display: grid; grid-template-columns: 1.2fr 1.2fr 1fr; gap: 16px }
+.ax .ax-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start } .ax .ax-three { display: grid; grid-template-columns: 1.2fr 1.2fr 1fr; gap: 16px }
 .ax .ax-field { display: grid; gap: 6px; min-width: 0 }
 .ax .ax-field > span { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--ax-gold2) }
 .ax .ax-field > small { font-size: 12px; color: var(--ax-mute) }
@@ -157,3 +157,11 @@ html body .ax .ax-field input.ro { background: #f6f0e6; color: var(--ax-mute) }
 /* sign out on small screens sits below the panel */
 .ax .ax-mobile-out { display: none; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 50px; margin-top: 14px; border-radius: 16px; border: 1px solid rgba(163, 50, 74, .3); background: #fff; color: #a3324a; font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase }
 @media (max-width: 900px) { .ax .ax-mobile-out { display: flex } }
+
+/* wide screens: a little more room for the page, and silk drapes tied back in each side margin instead of blank space */
+@media (min-width: 1360px) {
+  html body .account.ax { max-width: 1180px }
+  html body .account.ax::before, html body .account.ax::after { content: ''; position: fixed; top: 0; bottom: 0; width: min(340px, calc((100vw - 1180px) / 2 + 6px)); background: url('/account-side.svg') center / 100% 100% no-repeat; pointer-events: none; z-index: 0; filter: drop-shadow(0 0 18px rgba(42, 6, 48, .25)) }
+  html body .account.ax::before { left: 0 }
+  html body .account.ax::after { right: 0; transform: scaleX(-1) }
+}
