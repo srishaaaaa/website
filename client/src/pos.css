@@ -3307,3 +3307,48 @@ html body div.dpos .inv-filters label.inv-search > input[type=search] { flex: 1 
   html body div.dpos main.dpos-main .dpos-lines .dpos-line .ln-cols > * { grid-column: auto !important; grid-row: 1 !important }
   html body div.dpos main.dpos-main .dpos-lines .dpos-line .msr-line { grid-column: 1 / -1 !important; grid-row: 2 !important }
 }
+@media (max-width: 640px) {
+  /* billing: footer sits right above the "Review & pay" bar, no empty band to scroll into */
+  html body div.dpos.dpos:has(.bpw) { padding-bottom: 0 !important; box-sizing: border-box !important }
+  html body div.dpos.dpos:has(.dpos-mbar) { padding-bottom: calc(64px + env(safe-area-inset-bottom)) !important; box-sizing: border-box !important }
+  html body div.dpos.dpos:has(.dpos-mbar) > .dpos-main { padding-bottom: 0 !important }
+}
+@media (max-width: 640px) {
+  /* title row: page filters (e.g. Pending / Approved / All) drop to their own full-width line under the title; Export stays beside the title */
+  html body div.dpos main.dpos-main .dpos-titlebar.dpos-titlebar { flex-wrap: wrap !important; align-items: flex-start !important; row-gap: 10px !important }
+  html body div.dpos .dpos-titlebar.dpos-titlebar > div:first-child { flex: 1 1 0 !important; min-width: 0 !important }
+  html body div.dpos .dpos-titlebar.dpos-titlebar > .dpos-head-r.tslot { flex: none !important; order: 2 }
+  html body div.dpos main.dpos-main .dpos-titlebar.dpos-titlebar > .dpos-head-r:not(.tslot) > *, html body div.dpos .dpos-titlebar.dpos-titlebar > .dpos-head-r:not(.tslot) { order: 3; flex: 1 1 100% !important; width: 100% !important; max-width: none !important; margin: 0 !important; overflow-x: auto; scrollbar-width: none }
+  html body div.dpos main.dpos-main .dpos-titlebar.dpos-titlebar > .dpos-head-r:not(.tslot) .dpos-pg.dpos-pg { width: 100% !important; display: flex !important; flex-wrap: nowrap !important }
+  html body div.dpos .dpos-titlebar.dpos-titlebar > .dpos-head-r:not(.tslot) .dpos-pg button { flex: 1 0 auto !important; width: auto !important; min-width: 0 !important; white-space: nowrap }
+
+  /* period: one swipeable line — All time · Today · This week · … · From · To */
+  html body div.dpos main.dpos-main .dpos-pf.dpos-pf.dpos-pf { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; gap: 8px !important; width: 100% !important; overflow-x: auto !important; overflow-y: hidden; padding: 6px !important; border-radius: 16px !important; background: #fff !important; border: 1px solid #ece7ef !important; scrollbar-width: none; -webkit-overflow-scrolling: touch }
+  html body div.dpos main.dpos-main .dpos-pf.dpos-pf.dpos-pf::-webkit-scrollbar { display: none }
+  html body div.dpos main.dpos-main .dpos-pf.dpos-pf.dpos-pf > .dpos-pg.dpos-pg.dpos-pg:not(.zz) { display: flex !important; flex: none !important; flex-wrap: nowrap !important; grid-template-columns: none !important; gap: 6px !important; width: auto !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important }
+  html body div.dpos main.dpos-main .dpos-pf.dpos-pf.dpos-pf > .dpos-pg.dpos-pg.dpos-pg:not(.dates) > .lab { display: none !important }
+  html body div.dpos main.dpos-main .dpos-pf.dpos-pf.dpos-pf > .dpos-pg.dpos-pg.dpos-pg:not(.zz) > button { flex: none !important; width: auto !important; height: 34px !important; min-height: 0 !important; padding: 0 14px !important; border-radius: 10px !important; font-size: 11px !important; white-space: nowrap; grid-column: auto !important; grid-row: auto !important }
+  html body div.dpos main.dpos-main .dpos-pf.dpos-pf.dpos-pf > .dpos-pg.dates { padding-left: 8px !important; border-left: 1px solid #ece7ef !important; border-radius: 0 !important }
+  html body div.dpos main.dpos-main .dpos-pf.dpos-pf.dpos-pf > .dpos-pg.dates label { display: flex !important; align-items: center; gap: 5px; flex: none !important; margin: 0 !important; white-space: nowrap }
+  html body div.dpos main.dpos-main .dpos-pf.dpos-pf.dpos-pf > .dpos-pg.dates .lab { font-size: 10px !important; letter-spacing: .06em }
+  html body div.dpos main.dpos-main .dpos-pf.dpos-pf.dpos-pf > .dpos-pg.dates input { width: 128px !important; min-width: 128px !important; height: 34px !important; min-height: 0 !important; padding: 0 8px !important; font-size: 12px !important; border-radius: 10px !important; border: 1px solid #e2dce6 !important }
+}
+@media (max-width: 640px) {
+  /* enquiries: a real table that swipes sideways; each column has room, the small grey line sits under its value */
+  html body div.dpos .eq-card .dpos-tw { overflow-x: auto !important; -webkit-overflow-scrolling: touch }
+  html body div.dpos main.dpos-main .dpos-tw > table.eq-tbl { width: max-content !important; min-width: 100% !important; table-layout: auto !important }
+  html body div.dpos main.dpos-main .dpos-tw > table.eq-tbl > * > tr > :is(th, td) { vertical-align: top !important; padding: 12px 12px !important; text-align: left !important }
+  html body div.dpos main.dpos-main .dpos-tw > table.eq-tbl > * > tr > td { white-space: normal !important }
+  html body div.dpos main.dpos-main .dpos-tw > table.eq-tbl > * > tr > :nth-child(1) { min-width: 150px !important; max-width: 170px !important }
+  html body div.dpos main.dpos-main .dpos-tw > table.eq-tbl > * > tr > :nth-child(2) { min-width: 96px !important }
+  html body div.dpos main.dpos-main .dpos-tw > table.eq-tbl > * > tr > :nth-child(3) { min-width: 170px !important; max-width: 200px !important }
+  html body div.dpos main.dpos-main .dpos-tw > table.eq-tbl > * > tr > :nth-child(4) { min-width: 180px !important; max-width: 210px !important }
+  html body div.dpos main.dpos-main .dpos-tw > table.eq-tbl > * > tr > :nth-child(5) { min-width: 190px !important; max-width: 220px !important }
+  html body div.dpos main.dpos-main .dpos-tw > table.eq-tbl > * > tr > :nth-child(6) { min-width: 130px !important }
+  html body div.dpos main.dpos-main .dpos-tw > table.eq-tbl > * > tr > :nth-child(7) { min-width: 140px !important; text-align: right !important }
+  html body div.dpos main.dpos-main .dpos-tw > table.eq-tbl > * > tr > td > b { display: block; white-space: normal !important; overflow-wrap: anywhere }
+  html body div.dpos main.dpos-main .dpos-tw > table.eq-tbl .eqt-sub { display: block !important; white-space: normal !important; overflow-wrap: anywhere; margin: 3px 0 0 !important; padding: 0 !important }
+  html body div.dpos main.dpos-main .dpos-tw > table.eq-tbl .eq2-sample { display: inline-block; margin: 4px 0 0 !important }
+  html body div.dpos main.dpos-main .dpos-tw > table.eq-tbl td.eqt-msg span { white-space: normal !important; -webkit-line-clamp: 3 }
+  html body div.dpos main.dpos-main .dpos-tw > table.eq-tbl .dpos-rowact { justify-content: flex-end; flex-wrap: nowrap }
+}

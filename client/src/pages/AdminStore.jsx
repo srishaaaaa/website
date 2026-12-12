@@ -78,9 +78,8 @@ export function AdminReviews() {
   const moderate = async (id, status) => { try { await api(`/admin/reviews/${id}`, { method: 'PATCH', body: { status } }); setRv(l => l.map(r => r.id === id ? { ...r, status } : r)) } catch (x) { setE(x.message) } };
   const remove = async id => { if (!confirm('Delete this review permanently?')) return; try { await api(`/admin/reviews/${id}`, { method: 'DELETE' }); setRv(l => l.filter(r => r.id !== id)) } catch (x) { setE(x.message) } };
   return (
-    <AdminShell title="Customer Reviews" sub="Approve, hide or delete a review before it appears on the storefront."
-      actions={<Chips value={f} onChange={setF} options={[['pending', 'Pending'], ['approved', 'Approved'], ['all', 'All']]} />}>
-      <div className="dpos-bar-tools"><PeriodFilter value={per} onChange={setPer} /><TitleActions><ExportCsv name="reviews" header={['Product', 'Rating', 'Review', 'Email', 'Status']} rows={shown.map(r => [r.product_name || '', r.rating, r.body || '', r.email || '', r.status])} /></TitleActions></div>
+    <AdminShell title="Customer Reviews" sub="Approve, hide or delete a review before it appears on the storefront.">
+      <div className="dpos-bar-tools"><Chips value={f} onChange={setF} options={[['pending', 'Pending'], ['approved', 'Approved'], ['all', 'All']]} /><PeriodFilter value={per} onChange={setPer} /><TitleActions><ExportCsv name="reviews" header={['Product', 'Rating', 'Review', 'Email', 'Status']} rows={shown.map(r => [r.product_name || '', r.rating, r.body || '', r.email || '', r.status])} /></TitleActions></div>
       {e && <p role="alert" className="dpos-err">{e}</p>}
       <Card>
         {!rv ? <p className="dpos-empty">Loading…</p> : !shown.length ? <p className="dpos-empty">No reviews here yet.</p> : (
