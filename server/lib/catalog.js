@@ -53,7 +53,7 @@ function where(f, { baseOnly = false } = {}) {
 }
 
 const ORDER = {
-  featured: 'p.featured DESC, p.id DESC',
+  featured: 'p.id ASC', // default: the order the boutique added the pieces in (first added shows first)
   newest: 'p.created_at DESC, p.id DESC',
   'price-asc': 'p.base_price ASC, p.id DESC',
   'price-desc': 'p.base_price DESC, p.id DESC',

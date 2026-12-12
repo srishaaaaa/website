@@ -569,3 +569,36 @@ html body .gallery .stage, html body .quick .quick-media { background: #f1e9dd !
   html body .pdp-wrap .related:last-of-type { padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important }
   html body .pdp-wrap:not(:has(.related)) > .pdp { padding-bottom: calc(76px + env(safe-area-inset-bottom)) !important }
 }
+/* product photos: clear counter, dots, swipe-friendly; bag list always scrolls on iPhone */
+.gallery .stage-dots { display: none }
+@media (max-width: 699px) {
+  html body .pdp .stage { touch-action: pan-y; user-select: none; -webkit-user-select: none }
+  html body .pdp .stage-count { mix-blend-mode: normal !important; color: #fff !important; top: 14px !important; bottom: auto !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important; padding: 4px 11px !important; border-radius: 999px !important; background: rgba(28, 3, 32, .62) !important; backdrop-filter: blur(6px); font-size: 11.5px !important; letter-spacing: .08em !important; line-height: 1.4; z-index: 3 }
+  html body .gallery .stage-dots { position: absolute; left: 0; right: 0; bottom: 34px; z-index: 3; display: flex; justify-content: center; gap: 2px }
+  html body .gallery .stage-dots button { width: 22px; height: 22px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer }
+  html body .gallery .stage-dots button::before { content: ''; width: 7px; height: 7px; border-radius: 999px; background: rgba(255, 255, 255, .7); box-shadow: 0 0 0 1px rgba(28, 3, 32, .35); transition: width .3s, background .3s }
+  html body .gallery .stage-dots button.on::before { width: 20px; background: #d9b676 }
+  html body .overlay-root .drawer .drawer-body { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y; min-height: 0 }
+  html body .overlay-root .drawer { height: 100%; max-height: 100dvh }
+}
+/* shop listing: search bar, one swipeable row of categories, count + sort on one line */
+.catalog .cat-search { position: relative; display: flex; align-items: center; max-width: 560px; margin: 0 auto 14px; padding: 0 var(--pad, 18px) }
+.catalog .cat-search svg { position: absolute; left: calc(var(--pad, 18px) + 16px); color: #96691a; pointer-events: none }
+html body .catalog .cat-search input { width: 100%; height: 48px; padding: 0 44px 0 46px !important; border-radius: 999px !important; border: 1px solid rgba(150, 105, 26, .3) !important; background: #fff !important; color: #2a0630 !important; font: 500 14.5px var(--sans); box-shadow: 0 8px 22px -18px rgba(42, 6, 48, .5); outline: none; -webkit-appearance: none; appearance: none }
+html body .catalog .cat-search input:focus { border-color: #c9a35a !important; box-shadow: 0 0 0 3px rgba(201, 163, 90, .2) }
+html body .catalog .cat-search input::-webkit-search-cancel-button { display: none }
+.catalog .cat-search .cs-x { position: absolute; right: calc(var(--pad, 18px) + 8px); width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(59, 10, 64, .07); color: #3b0a40; font-size: 12px; cursor: pointer }
+@media (max-width: 699px) {
+  html body .catalog .cat-search { padding: 0 16px; margin: 4px 0 10px; max-width: none }
+  html body .catalog .cat-search svg { left: 32px }
+  html body .catalog .cat-search .cs-x { right: 24px }
+  html body .catalog nav.cat-tabs { display: flex !important; flex-wrap: nowrap !important; justify-content: flex-start !important; gap: 8px !important; overflow-x: auto !important; overflow-y: hidden; padding: 2px 16px 6px !important; margin: 0 !important; scroll-snap-type: x proximity; scroll-padding-inline: 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; mask-image: linear-gradient(90deg, #000 88%, transparent) }
+  html body .catalog nav.cat-tabs::-webkit-scrollbar { display: none }
+  html body .catalog nav.cat-tabs button { flex: none !important; scroll-snap-align: start; height: 36px !important; padding: 0 16px !important; white-space: nowrap; margin: 0 !important }
+  html body .catalog .toolbar { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; gap: 10px; padding: 8px 16px 12px !important; flex-wrap: nowrap !important }
+  html body .catalog .toolbar > p { order: 0 !important; margin: 0 !important; white-space: nowrap; font-size: 12.5px !important; letter-spacing: .04em }
+  html body .catalog .toolbar .toolbar-r { display: flex !important; flex: none !important; width: auto !important; gap: 8px; margin: 0 !important }
+  html body .catalog .toolbar .cat-sel { display: none !important }
+  html body .catalog .toolbar .sel { flex: none !important; width: auto !important }
+  html body .catalog .toolbar select { width: auto !important; min-width: 150px; height: 38px !important; border-radius: 999px !important; font-size: 13px !important; padding: 0 30px 0 14px !important }
+}

@@ -19,6 +19,19 @@ const slidesOf = (p, color) => {
   return list.map(im => ({ p: { ...p, image: im.url, image_pos: im.focusX != null ? `${im.focusX}% ${im.focusY}%` : null, name: im.alt || p.name }, view: 0 }));
 };
 
+// Horizontal swipe on touch screens: next / previous, looping from the last photo back to the first.
+function swipeHandlers(N, setIndex, onSwiped) {
+  let x0 = null, y0 = null;
+  return {
+    onTouchStart: e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY },
+    onTouchEnd: e => {
+      if (x0 == null || N < 2) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { setIndex(i => (i + (dx < 0 ? 1 : N - 1)) % N); onSwiped?.(dx < 0 ? 1 : -1) }
+    },
+  };
+}
+
 function Lightbox({ p, color, index, setIndex, onClose }) {
   const slides = slidesOf(p, color), N = slides.length;
   const ref = useRef(); useModal(true, onClose, ref);
@@ -30,7 +43,7 @@ function Lightbox({ p, color, index, setIndex, onClose }) {
     <motion.div ref={ref} className="lightbox" role="dialog" aria-modal="true" aria-label={`${p.name} images`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       <button className="icon-btn close" onClick={onClose} aria-label="Close image viewer">✕</button>
       <button className="icon-btn nav prev" onClick={() => setIndex(i => (i + N - 1) % N)} aria-label="Previous image">‹</button>
-      <AnimatePresence mode="wait"><motion.div key={index} className="lb-img" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}><ProductMedia p={slides[index].p} view={slides[index].view} /></motion.div></AnimatePresence>
+      <AnimatePresence mode="wait"><motion.div key={index} className="lb-img" {...swipeHandlers(N, setIndex)} initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}><ProductMedia p={slides[index].p} view={slides[index].view} /></motion.div></AnimatePresence>
       <button className="icon-btn nav next" onClick={() => setIndex(i => (i + 1) % N)} aria-label="Next image">›</button>
       <p className="lb-count" aria-live="polite">{index + 1} / {N}</p>
     </motion.div>
@@ -40,27 +53,44 @@ function Lightbox({ p, color, index, setIndex, onClose }) {
 function Gallery({ p, color }) {
   const slides = slidesOf(p, color), N = slides.length;
   const [index, setIndex] = useState(0);
+  const [dir, setDir] = useState(1);
+  const [drag, setDrag] = useState(0);
   const [zoom, setZoom] = useState(false);
   const [pan, setPan] = useState({ x: 50, y: 50 });
   const [hover, setHover] = useState(false);
   const fine = useFinePointer(), reduced = useReduced();
-  const touch = useRef(null);
+  const t = useRef(null), swiped = useRef(false);
+  const go = (step) => { if (N < 2) return; setDir(step); setIndex(i => (i + step + N) % N) };
+  const pick = i => { setDir(i > index ? 1 : -1); setIndex(i) };
+  useEffect(() => { setIndex(0) }, [color]); // eslint-disable-line
   return (
     <div className="gallery">
       <ul className="thumbs" aria-label="Product images">
-        {slides.map((s, i) => <li key={i}><button className={i === index ? 'on' : ''} onClick={() => setIndex(i)} aria-label={`Show image ${i + 1}`} aria-current={i === index}><ProductMedia p={s.p} view={s.view} /></button></li>)}
+        {slides.map((s, i) => <li key={i}><button className={i === index ? 'on' : ''} onClick={() => pick(i)} aria-label={`Show image ${i + 1}`} aria-current={i === index}><ProductMedia p={s.p} view={s.view} /></button></li>)}
       </ul>
-      <div className="stage" data-cursor="ZOOM" role="button" tabIndex={0} aria-label="Open full-screen image viewer" onClick={() => setZoom(true)} onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setZoom(true))}
+      <div className="stage" data-cursor="ZOOM" role="button" tabIndex={0} aria-label={`Image ${index + 1} of ${N}. Open full-screen image viewer`}
+        onClick={() => { if (swiped.current) { swiped.current = false; return } setZoom(true) }}
+        onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setZoom(true) } else if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1) }}
         onPointerMove={fine && !reduced ? e => { const r = e.currentTarget.getBoundingClientRect(); setPan({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 }) } : undefined}
         onPointerEnter={() => setHover(true)} onPointerLeave={() => { setPan({ x: 50, y: 50 }); setHover(false) }}
-        onTouchStart={e => { touch.current = e.touches[0].clientX }}
-        onTouchEnd={e => { if (touch.current == null) return; const d = e.changedTouches[0].clientX - touch.current; if (Math.abs(d) > 45) setIndex(i => (i + (d < 0 ? 1 : N - 1)) % N); touch.current = null }}>
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.div key={index} className="stage-img" initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
+        onTouchStart={e => { t.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, h: null }; swiped.current = false }}
+        onTouchMove={e => { const s = t.current; if (!s || N < 2) return; const dx = e.touches[0].clientX - s.x, dy = e.touches[0].clientY - s.y; if (s.h == null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) s.h = Math.abs(dx) > Math.abs(dy); if (s.h) setDrag(dx) }}
+        onTouchEnd={e => { const s = t.current; t.current = null; setDrag(0); if (!s || !s.h) return; const dx = e.changedTouches[0].clientX - s.x; swiped.current = true; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1) }}
+        onTouchCancel={() => { t.current = null; setDrag(0) }}>
+        <AnimatePresence mode="popLayout" initial={false} custom={dir}>
+          <motion.div key={index} className="stage-img" custom={dir}
+            variants={{ enter: d => ({ opacity: 0.4, x: reduced ? 0 : `${d * 40}%` }), show: { opacity: 1, x: 0 }, leave: d => ({ opacity: 0, x: reduced ? 0 : `${d * -40}%` }) }}
+            initial="enter" animate="show" exit="leave" transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+            style={drag ? { translate: `${drag * 0.6}px 0` } : undefined}>
             <div className="pan" style={fine && !reduced ? { transform: `scale(${hover ? 1.12 : 1}) translate(${(50 - pan.x) * 0.06}%, ${(50 - pan.y) * 0.06}%)` } : undefined}><ProductMedia p={slides[index].p} view={slides[index].view} /></div>
           </motion.div>
         </AnimatePresence>
-        <span className="stage-count" aria-hidden="true">{index + 1} / {N}</span>
+        {N > 1 && <>
+          <span className="stage-count" aria-hidden="true">{index + 1} / {N}</span>
+          <div className="stage-dots" role="tablist" aria-label="Choose image" onClick={e => e.stopPropagation()}>
+            {slides.map((_, i) => <button key={i} type="button" role="tab" aria-selected={i === index} aria-label={`Image ${i + 1} of ${N}`} className={i === index ? 'on' : ''} onClick={() => pick(i)} />)}
+          </div>
+        </>}
       </div>
       <AnimatePresence>{zoom && <Lightbox p={p} color={color} index={index} setIndex={setIndex} onClose={() => setZoom(false)} />}</AnimatePresence>
     </div>
@@ -93,7 +123,6 @@ export default function Product() {
     return p.variants.filter(v => v.color === color); // the order the sizes were added in
   }, [p, color]);
   const variant = sizes.find(v => v.size === size) || null;
-  const related = p?.related ?? [];
 
   if (err) return <div className="empty page-pad"><p className="serif big">{err === 'notfound' ? 'This piece could not be found.' : 'This piece could not be loaded.'}</p><Link className="btn" to="/shop">BACK TO THE COLLECTION</Link></div>;
   if (!p) return <div className="pdp skeleton-pdp page-pad" aria-busy="true" aria-label="Loading product"><div className="sk-block" /><div><div className="sk-line" /><div className="sk-line short" /></div></div>;
@@ -148,12 +177,6 @@ export default function Product() {
         <section className="related" aria-labelledby="sug-h">
           <Reveal><h2 id="sug-h" className="serif">Complete the look</h2></Reveal>
           <div className="pgrid cols-4">{p.suggested.map(r => <ProductCard key={r.id} p={r} />)}</div>
-        </section>
-      )}
-      {related.length > 0 && (
-        <section className="related" aria-labelledby="rel-h">
-          <Reveal><h2 id="rel-h" className="serif">More from {p.category}</h2></Reveal>
-          <div className="pgrid cols-4">{related.map(r => <ProductCard key={r.id} p={r} />)}</div>
         </section>
       )}
 

@@ -27,7 +27,8 @@ test('product weight is saved, and the bag is priced by its total weight through
   const o = await login();
   const list = (await o('GET', '/admin/pos/products')).body;
   assert.ok(list.every(p => Number.isInteger(p.weightGrams) && p.weightGrams > 0), 'every product has a weight');
-  const p = list.find(x => x.stock >= 3 && x.price < 400000) || list[0];
+  const sellable = new Set((await o('GET', '/admin/pos/catalog')).body.filter(x => x.stock >= 2).map(x => x.productId));
+  const p = list.find(x => x.price < 400000 && sellable.has(x.id)) || list[0];
   const body = { name: p.name, price: p.price, taxRate: p.taxRate, categorySlug: p.categorySlug, status: 'active', weightGrams: 700 };
   assert.equal((await o('PATCH', `/admin/pos/products/${p.id}`, body)).status, 200);
   assert.equal((await o('GET', '/admin/pos/products')).body.find(x => x.id === p.id).weightGrams, 700);

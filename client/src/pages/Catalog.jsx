@@ -11,8 +11,12 @@ const NO_FACETS = { categories: [], materials: [], sizes: [], colors: [], maxPri
 
 // Shared by /shop, /collections/:slug and /search. `base` = { collection?, q? }; filtering, sorting and
 // pagination are done by the server (GET /api/products).
-export default function Catalog({ base = {}, title, eyebrow, intro, emptyNote }) {
+export default function Catalog({ base: given = {}, title, eyebrow, intro, emptyNote }) {
   const { f, set, clear, count } = useFilters();
+  // search box on the listing: narrows the pieces shown (the /search page already has its own words)
+  const [term, setTerm] = useState(''); const [find, setFind] = useState('');
+  useEffect(() => { const t = setTimeout(() => setFind(term.trim()), 300); return () => clearTimeout(t) }, [term]);
+  const base = !given.q && find ? { ...given, q: find } : given;
   const [state, setState] = useState({ items: [], total: 0, page: 1, pages: 1, facets: NO_FACETS, status: 'loading' });
   const [more, setMore] = useState(false);
   const key = JSON.stringify([base, f]);
@@ -44,7 +48,13 @@ export default function Catalog({ base = {}, title, eyebrow, intro, emptyNote })
         </div>
       </header>
 
-      {!base.q && fx.categories.length > 0 && (
+      {!given.q && (
+        <form className="cat-search" role="search" onSubmit={e => { e.preventDefault(); setFind(term.trim()) }}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+          <input type="search" value={term} onChange={e => setTerm(e.target.value)} placeholder="Search sarees, kurtas, lehengas…" aria-label="Search the collection" enterKeyHint="search" />
+          {term && <button type="button" className="cs-x" onClick={() => { setTerm(''); setFind('') }} aria-label="Clear search">✕</button>}
+        </form>)}
+      {!given.q && fx.categories.length > 0 && (
         <nav className="cat-tabs" aria-label="Categories">
           <button type="button" className={!f.category.length ? 'on' : ''} aria-pressed={!f.category.length} onClick={() => set({ category: [] })}>All</button>
           {fx.categories.map(c => <button key={c.slug} type="button" className={f.category[0] === c.slug ? 'on' : ''} aria-pressed={f.category[0] === c.slug} onClick={() => set({ category: [c.slug] })}>{c.name}</button>)}
@@ -52,7 +62,7 @@ export default function Catalog({ base = {}, title, eyebrow, intro, emptyNote })
       <div className="toolbar" role="region" aria-label="Sort and view">
         <p className="muted small" aria-live="polite">{loading && !items.length ? 'Loading…' : `${total} ${total === 1 ? 'piece' : 'pieces'}`}</p>
         <div className="toolbar-r">
-          {!base.q && fx.categories.length > 0 && <label className="sel cat-sel"><span className="sr">Category</span>
+          {!given.q && fx.categories.length > 0 && <label className="sel cat-sel"><span className="sr">Category</span>
             <select value={f.category[0] || ''} onChange={e => set({ category: e.target.value ? [e.target.value] : [] })} aria-label="Category"><option value="">All categories</option>{fx.categories.map(c => <option key={c.slug} value={c.slug}>{c.name}</option>)}</select></label>}
           <label className="sel"><span className="sr">Sort by</span>
             <select value={f.sort} onChange={e => set({ sort: e.target.value })} aria-label="Sort by">{SORTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
@@ -77,8 +87,8 @@ export default function Catalog({ base = {}, title, eyebrow, intro, emptyNote })
 
       {status === 'error' && <div className="empty"><p className="serif big">The collection could not be loaded.</p><button className="btn" onClick={() => load(1, false)}>TRY AGAIN</button></div>}
       {status === 'ready' && !items.length && (
-        <div className="empty"><p className="serif big">{count ? 'No pieces match these filters.' : emptyNote || 'No pieces here yet.'}</p>
-          {count > 0 ? <button className="btn" onClick={clear}>CLEAR FILTERS</button> : <Link className="btn" to="/shop">BROWSE ALL</Link>}</div>
+        <div className="empty"><p className="serif big">{find ? `Nothing matched “${find}”.` : count ? 'No pieces match these filters.' : emptyNote || 'No pieces here yet.'}</p>
+          {find ? <button className="btn" onClick={() => { setTerm(''); setFind('') }}>CLEAR SEARCH</button> : count > 0 ? <button className="btn" onClick={clear}>CLEAR FILTERS</button> : <Link className="btn" to="/shop">BROWSE ALL</Link>}</div>
       )}
       {state.page < state.pages && <div className="center"><button className="btn dark" disabled={more} onClick={() => load(state.page + 1, true)}>{more ? 'LOADING…' : `LOAD MORE (${total - items.length})`}</button></div>}
     </div>

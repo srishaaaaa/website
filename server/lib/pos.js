@@ -474,7 +474,7 @@ export const listProducts = async (db, q = '', onlyId = null) => {
                      FROM product_variants v WHERE v.product_id = p.id), '[]'::json) AS variants
     FROM products p LEFT JOIN categories c ON c.id = p.category_id
     WHERE ($3::int IS NULL OR p.id = $3) AND ($1 = '' OR p.name ILIKE $2 OR c.name ILIKE $2 OR upper(c.code) = upper($1) OR EXISTS (SELECT 1 FROM product_variants v WHERE v.product_id = p.id AND v.sku ILIKE $2))
-    ORDER BY p.name, p.id LIMIT 400`, [q.trim(), like, onlyId]);
+    ORDER BY p.id LIMIT 400`, [q.trim(), like, onlyId]); // first added first
 };
 
 // ---- shop details printed on invoices (also used by the public invoice page) ----
