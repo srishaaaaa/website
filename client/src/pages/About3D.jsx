@@ -16,7 +16,7 @@ export default function About3D() {
   const t = useSiteText();
   const reduced = useReduced();
   const cats = catalog.categories;
-  const photos = [media.heroSides[0], media.heroSides[1], { src: media.heroCenter, alt: 'A model in a Dhanya Boutique saree' }];
+  const photos = [media.heroSides[0], media.heroSides[1], { src: media.heroCenter, alt: 'A model in a Dhanyas Boutique saree' }];
   const rise = (d = 0) => reduced ? {} : { initial: { opacity: 0, y: 28 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '0px 0px -10% 0px' }, transition: { duration: 0.9, delay: d, ease: [0.22, 1, 0.36, 1] } };
 
   return (

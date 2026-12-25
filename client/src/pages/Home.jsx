@@ -32,7 +32,7 @@ function Story() {
           <path d="M72 520V240c0-20 10-30 26-36 6-16 18-22 34-20 8-16 22-22 38-18 6-12 18-18 30-18s24 6 30 18c16-4 30 2 38 18 16-2 28 4 34 20 16 6 26 16 26 36v280" opacity=".55" />
         </svg>
         <div className="story3-panel">
-          <span className="story3-logo"><b>DHANYA BOUTIQUE</b></span>
+          <span className="story3-logo"><b>DHANYAS BOUTIQUE</b></span>
           <h2 id="story-h" className="story3-h">{t.storyTitle}</h2><span className="story3-orn" aria-hidden="true"><i /></span>
           {t.story.map((p, i) => <p key={i} className="story3-p">{p}</p>)}
           <Magnetic><Link to="/about" className="story3-link" data-cursor="DISCOVER">Discover more <span aria-hidden="true">→</span></Link></Magnetic>

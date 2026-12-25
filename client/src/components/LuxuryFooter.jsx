@@ -24,18 +24,18 @@ function Newsletter() {
     setState({ s: 'busy', msg: '' });
     try {
       const r = await api('/newsletter', { method: 'POST', body: { email, consent: true } });
-      setState({ s: 'ok', msg: r.status === 'duplicate' ? 'You are already on the list.' : 'Welcome to DHANYA. You are subscribed.' });
+      setState({ s: 'ok', msg: r.status === 'duplicate' ? 'You are already on the list.' : 'Welcome to Dhanyas Boutique. You are subscribed.' });
       if (r.status !== 'duplicate') setEmail('');
     } catch (err) { setState({ s: 'error', msg: err.message === 'Validation failed' ? 'Please enter a valid email address.' : err.message }) }
   }
   return (
     <form onSubmit={submit} className="news" noValidate>
-      <label htmlFor="nl-email" className="foot-sub">Letters from DHANYA</label>
+      <label htmlFor="nl-email" className="foot-sub">Letters from Dhanyas Boutique</label>
       <div className="news-row">
         <input id="nl-email" type="email" placeholder="Your email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} required aria-describedby="nl-msg" />
         <button className="btn" disabled={state.s === 'busy'}>{state.s === 'busy' ? '…' : 'SUBSCRIBE'}</button>
       </div>
-      <label className="check small"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} /> I agree to receive marketing emails from DHANYA and can unsubscribe at any time.</label>
+      <label className="check small"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} /> I agree to receive marketing emails from Dhanyas Boutique and can unsubscribe at any time.</label>
       <p id="nl-msg" className={`small ${state.s === 'error' ? 'err' : 'muted'}`} role={state.s === 'error' ? 'alert' : 'status'}>{state.msg}</p>
     </form>
   );
@@ -59,9 +59,9 @@ export default function LuxuryFooter() {
             <Newsletter />
           </div>
         </div>
-        <div className="foot-mark" aria-hidden="true"><span>DHANYA</span><small>BOUTIQUE</small></div>
+        <div className="foot-mark" aria-hidden="true"><span>DHANYAS</span><small>BOUTIQUE</small></div>
         <div className="foot-base">
-          <span>© {new Date().getFullYear()} DHANYA BOUTIQUE. All Rights Reserved</span>
+          <span className="foot-copy">© {new Date().getFullYear()} DHANYAS BOUTIQUE. <span className="nowrap-k">All Rights Reserved</span></span>
           <nav className="foot-legal" aria-label="Policies"><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms &amp; Conditions</Link></nav>
           <span>Powered by <strong>{brand.credit}</strong> © {new Date().getFullYear()}</span>
           <span className="foot-tag">ELEGANCE <i>•</i> BEYOND <i>•</i> ORDINARY</span>

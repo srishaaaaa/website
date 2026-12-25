@@ -506,7 +506,7 @@ export async function shopInfo(db) {
   // Bills follow Website & store location (Settings); the old bill-only shop profile values are only a fallback.
   const lines = String(cfg.shopAddress || '').split('\n').map(s => s.trim()).filter(Boolean);
   const addr = Array.isArray(st.address) && st.address.length ? st.address : lines;
-  return { name: st.name || cfg.shopName || 'DHANYA', address: addr, phone: st.phone || cfg.shopPhone || null, email: st.email || cfg.shopEmail || null, logo,
+  return { name: st.name || cfg.shopName || 'DHANYAS BOUTIQUE', address: addr, phone: st.phone || cfg.shopPhone || null, email: st.email || cfg.shopEmail || null, logo,
     accent: cfg.accent || '', ownerName: st.owner || cfg.ownerName || '', city: cfg.city || '', hours: st.hours?.label || cfg.hours || '', whatsapp: cfg.whatsapp || '', instagram: ig || cfg.instagram || '', shopNameTamil: cfg.shopNameTamil || '',
     gstin: cfg.gstin || '', showGst: { retail: !!cfg.showGstRetail, wholesale: !!cfg.showGstWholesale }, deliveryPresets: cfg.deliveryPresets ?? [], state: cfg.state, terms: cfg.terms, hsn: cfg.hsn || '' };
 }

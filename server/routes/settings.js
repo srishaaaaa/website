@@ -12,7 +12,7 @@ const nullableText = n => text(n).transform(v => v || null).nullable().default(n
 const hhmm = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Use HH:MM');
 
 export const storeSchema = z.object({
-  name: text(80).default('DHANYA'),
+  name: text(80).default('DHANYAS BOUTIQUE'),
   address: z.array(text(160).min(1)).max(5).nullable().default(null),
   owner: nullableText(80),
   phone: nullableText(30),

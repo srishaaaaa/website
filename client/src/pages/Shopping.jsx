@@ -125,7 +125,7 @@ export function Checkout() {
       setTest(o.testMode);
       await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://checkout.razorpay.com/v1/checkout.js'; s.onload = res; s.onerror = () => rej(new Error('Could not load the payment window.')); document.body.append(s) });
       new window.Razorpay({
-        key: o.keyId, amount: o.total, currency: o.currency, order_id: o.providerOrderId, name: 'DHANYA',
+        key: o.keyId, amount: o.total, currency: o.currency, order_id: o.providerOrderId, name: 'DHANYAS BOUTIQUE',
         handler: async r => {
           try { const v = await api('/payments/verify', { method: 'POST', body: r }); if (v.ok) { await loadCart(); setDone({ no: o.orderNumber, token: v.invoiceToken, inv: v.invoiceNo, email: v.emailing ? email : null }) } else setErr('Your payment needs manual review. Please contact us with order ' + o.orderNumber + '.') }
           catch (x) { setErr(x.message) } finally { setBusy(false) }
@@ -202,28 +202,28 @@ export function Auth({ mode }) {
     e.preventDefault(); setErr(); setBusy(true);
     try {
       const d = await api(reg ? '/auth/register' : '/auth/login', { method: 'POST', body: reg ? f : { email: f.email, password: f.password } });
-      signIn(d.user); toast(reg ? 'Welcome to DHANYA.' : 'Welcome back.');
+      signIn(d.user); toast(reg ? 'Welcome to Dhanyas Boutique.' : 'Welcome back.');
       nav(dest(d.user), { replace: !!back });
     } catch (x) { setErr(x.message === 'Validation failed' ? 'Please enter a valid email and a password of at least 8 characters.' : x.message); setBusy(false) }
   }
   return (
     <div className="auth auth2">
       <aside className="auth-side" aria-hidden={false}>
-        <div className="auth-mark"><p className="auth-brand">Dhanya</p><p className="auth-sub"><i />BOUTIQUE &amp; TAILORS<i /></p></div>
-        <p className="auth-tag">{reg ? 'Join the Dhanya family' : 'Welcome back'}</p>
+        <div className="auth-mark"><p className="auth-brand">Dhanyas</p><p className="auth-sub"><i />BOUTIQUE &amp; TAILORS<i /></p></div>
+        <p className="auth-tag">{reg ? 'Join the Dhanyas Boutique family' : 'Welcome back'}</p>
         <ul><li>Track your orders and bills</li><li>Save addresses for one-tap checkout</li><li>Keep a wishlist of pieces you love</li></ul>
       </aside>
       <form onSubmit={submit} noValidate>
         <p className="eyebrow">{reg ? 'JOIN' : 'WELCOME BACK'}</p>
         <h1 className="serif">{reg ? 'Create your account' : 'Sign in'}</h1>
         {buying && <p className="auth-need" role="status">Please {reg ? 'create an account' : 'sign in'} to complete your purchase. Your bag is saved.</p>}
-        <GoogleSignIn or={reg ? 'or sign up with email' : 'or sign in with email'} onError={setErr} onDone={u => { signIn(u); toast('Welcome to DHANYA.'); nav(dest(u), { replace: !!back }) }} />
+        <GoogleSignIn or={reg ? 'or sign up with email' : 'or sign in with email'} onError={setErr} onDone={u => { signIn(u); toast('Welcome to Dhanyas Boutique.'); nav(dest(u), { replace: !!back }) }} />
         {reg && <label className="field"><span>Full name</span><input autoComplete="name" value={f.name} onChange={e => setF({ ...f, name: e.target.value })} /></label>}
         <label className="field"><span>Email</span><input type="email" required autoComplete="email" value={f.email} onChange={e => setF({ ...f, email: e.target.value })} /></label>
         <label className="field"><span>Password</span><span className="pw"><input type={show ? 'text' : 'password'} required minLength={8} autoComplete={reg ? 'new-password' : 'current-password'} value={f.password} onChange={e => setF({ ...f, password: e.target.value })} /><button type="button" className="pw-eye" aria-label={show ? 'Hide password' : 'Show password'} aria-pressed={show} onClick={() => setShow(v => !v)}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" /><circle cx="12" cy="12" r="3" />{show && <path d="M3 3l18 18" />}</svg></button></span></label>
         {err && <p role="alert" className="err">{err}</p>}
         <button className="btn solid wide" disabled={busy}>{busy ? 'ONE MOMENT…' : reg ? 'CREATE ACCOUNT' : 'SIGN IN'}</button>
-        <p className="muted small center">{reg ? <>Already have an account? <Link className="link-u" to={back ? `/login?next=${encodeURIComponent(back)}` : '/login'}>Sign in</Link></> : <>New to DHANYA? <Link className="link-u" to={back ? `/register?next=${encodeURIComponent(back)}` : '/register'}>Create an account</Link></>}</p>
+        <p className="muted small center">{reg ? <>Already have an account? <Link className="link-u" to={back ? `/login?next=${encodeURIComponent(back)}` : '/login'}>Sign in</Link></> : <>New to Dhanyas Boutique? <Link className="link-u" to={back ? `/register?next=${encodeURIComponent(back)}` : '/register'}>Create an account</Link></>}</p>
       </form>
     </div>
   );

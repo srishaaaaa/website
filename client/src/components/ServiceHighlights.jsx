@@ -17,7 +17,7 @@ export default function ServiceHighlights() {
     [<User key="u" />, 'Saved for you', 'Sign in to keep your bag and wishlist with you on every device.'],
   ];
   return (
-    <section className="svc" aria-label="Why shop with DHANYA">
+    <section className="svc" aria-label="Why shop with Dhanyas Boutique">
       <ul className="svc-grid">
         {items.map(([icon, title, body], i) => (
           <Reveal as="li" key={title} delay={i * 0.07} className="svc-item">

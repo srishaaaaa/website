@@ -257,7 +257,7 @@ const TEXT_GROUPS = [
   ['Shop Story', [['storyTitle', 'Title'], ['story', 'Story (one paragraph per box)', 'paras']]],
   ['Trending collections', [['trendingEyebrow', 'Small label'], ['trendingTitle', 'Title'], ['trendingSub', 'Line under the title']]],
   ['Choose your world', [['worldEyebrow', 'Small label'], ['worldTitle', 'Title']]],
-  ['Inside DHANYA BOUTIQUE (reels & photos)', [['instaTitle', 'Title'], ['instaSub', 'Line under the title', 'area']]],
+  ['Inside DHANYAS BOUTIQUE (reels & photos)', [['instaTitle', 'Title'], ['instaSub', 'Line under the title', 'area']]],
   ['Enquiry / contact', [['contactEyebrow', 'Small label'], ['contactTitle', 'Title (press Enter for a new line)', 'area'], ['contactSub', 'Line under the title', 'area']]],
   ['About page', [['aboutTitle', 'Title (press Enter for a new line)', 'area'], ['aboutLead', 'Main line', 'area'], ['aboutSub', 'Second line', 'area']]],
 ];

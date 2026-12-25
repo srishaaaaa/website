@@ -685,3 +685,17 @@ html body main .catalog { padding-bottom: 56px !important }
   html body .catalog .toolbar .sel { width: 100% !important; min-width: 0 }
   html body .catalog .toolbar select { width: 100% !important; min-width: 0 !important; height: 42px !important; font-size: 13.5px !important; text-overflow: ellipsis }
 }
+
+/* Footer bottom (phones): the DHANYAS wordmark, copyright, links, credit and tagline all sit centred inside the screen */
+@media (max-width: 760px) {
+  html body .site-footer .foot-mark { display: flex !important; flex-direction: column; align-items: center; width: 100%; max-width: 100%; overflow: hidden }
+  html body .site-footer .foot-mark span { font-size: clamp(40px, 14.5vw, 96px) !important; letter-spacing: .02em !important; white-space: nowrap }
+  html body .site-footer .foot-mark small { letter-spacing: .62em !important; padding-left: .62em !important; font-size: 12px !important }
+  html body .site-footer .foot-base { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 100%; text-align: center; padding-left: 0; padding-right: 0 }
+  html body .site-footer .foot-base > * { max-width: 100%; text-align: center; margin: 0 auto }
+  html body .site-footer .foot-copy .nowrap-k { white-space: nowrap }
+  html body .site-footer .foot-legal { justify-content: center; gap: 4px 22px }
+  html body .site-footer .foot-tag { font-size: 10px !important; letter-spacing: .2em !important; white-space: nowrap; margin-top: 2px }
+  html body .site-footer .foot-tag i { margin: 0 .25em !important }
+}
+@media (max-width: 340px) { html body .site-footer .foot-tag { letter-spacing: .12em !important } }

@@ -17,7 +17,7 @@ export default function EnquirySection() {
   const [f, setF] = useState(EMPTY);
   const [state, setState] = useState({ s: 'idle', msg: '' });
   const set = k => e => setF({ ...f, [k]: e.target.value });
-  const wa = waLink(store?.phone, `Hello DHANYA BOUTIQUE, I would like to enquire about sarees${f.interest ? ` (${f.interest})` : ''}.${f.name ? ` — ${f.name}` : ''}`);
+  const wa = waLink(store?.phone, `Hello DHANYAS BOUTIQUE, I would like to enquire about sarees${f.interest ? ` (${f.interest})` : ''}.${f.name ? ` — ${f.name}` : ''}`);
   const tel = telLink(store?.phone), ig = social?.instagram?.url;
 
   async function submit(e) {

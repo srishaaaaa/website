@@ -77,7 +77,7 @@ export default function SearchOverlay() {
             <div className="search-bar">
               <svg className="sb-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
               <input data-autofocus type="search" role="combobox" aria-expanded={!!term} aria-controls="search-list" aria-activedescendant={cursor >= 0 ? 'so-' + options[cursor].key : undefined}
-                aria-label="Search DHANYA" placeholder="Search sarees, lehengas, kurtas…" value={q} onChange={e => { setQ(e.target.value); setCursor(-1) }} onKeyDown={onKey} autoComplete="off" />
+                aria-label="Search Dhanyas Boutique" placeholder="Search sarees, lehengas, kurtas…" value={q} onChange={e => { setQ(e.target.value); setCursor(-1) }} onKeyDown={onKey} autoComplete="off" />
               <button className="sb-x" onClick={close} aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
             </div>
             {(term || hist.length > 0) && <div className="search-body" id="search-list" role="listbox" aria-label="Suggestions" aria-busy={busy}>

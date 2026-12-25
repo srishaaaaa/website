@@ -171,7 +171,7 @@ export function StoreSettingsForm() {
     try {
       const lines = f.address.split('\n').map(s => s.trim()).filter(Boolean);
       await api('/admin/settings/store', { method: 'PUT', body: {
-        name: f.name || 'DHANYA', owner: f.owner || null, address: lines.length ? lines : null, phone: f.phone || null, email: f.email || null, timeZone: f.timeZone,
+        name: f.name || 'DHANYAS BOUTIQUE', owner: f.owner || null, address: lines.length ? lines : null, phone: f.phone || null, email: f.email || null, timeZone: f.timeZone,
         location: f.lat !== '' && f.lng !== '' ? { lat: Number(f.lat), lng: Number(f.lng) } : null, mapsUrl: f.mapsUrl || null,
         hours: f.label ? { label: f.label, open: f.open, close: f.close, days: f.days } : null } });
       const known = SOCIALS.map(([k]) => k.toLowerCase());

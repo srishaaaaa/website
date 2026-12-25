@@ -28,7 +28,7 @@ const RulerI = () => <I s={22} d={<><path d="m3 17 14-14 4 4L7 21z" /><path d="M
 
 // The printable measurement sheet: one thermal slip (80 mm / 58 mm) per measured item.
 function sheetHtml(list, paper, shop) {
-  const shopName = shop?.name || 'DHANYA BOUTIQUE';
+  const shopName = shop?.name || 'DHANYAS BOUTIQUE';
   const addr = Array.isArray(shop?.address) ? shop.address.join(', ') : shop?.address || '';
   const kv = (l, v) => `<div class="kv"><span>${esc(l)}</span><b>${esc(v)}</b></div>`;
   const out = [];

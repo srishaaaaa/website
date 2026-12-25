@@ -39,7 +39,7 @@ export default function StoreLocationMap() {
         <Reveal className="studio-info">
           <p className="eyebrow">VISIT US</p>
           <h2 id="st-h" className="serif">OUR<br />BOUTIQUE</h2>
-          <p className="studio-lead">Experience {store?.name || 'DHANYA'} in person. Explore the collections, meet our stylists and discover exclusive pieces.</p>
+          <p className="studio-lead">Experience {store?.name || 'DHANYAS BOUTIQUE'} in person. Explore the collections, meet our stylists and discover exclusive pieces.</p>
           {configured ? (
             <>
               {lines && <p className="studio-row"><Ico><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.4" /></Ico><span><strong>{lines[0]}</strong>{lines.length > 1 && <span>{lines.slice(1).join(', ')}</span>}</span></p>}

@@ -15,7 +15,7 @@ export function Item({ p, i }) {
   const { addToBag, setQuick, toast, wish, toggleWish, site } = useApp();
   const [busy, setBusy] = useState(false);
   const out = p.stock < 1, liked = wish.includes(p.slug);
-  const enquire = waLink(site.store?.phone, `Hello DHANYA BOUTIQUE, I would like to enquire about "${p.name}" (${inr(p.price)}).`);
+  const enquire = waLink(site.store?.phone, `Hello DHANYAS BOUTIQUE, I would like to enquire about "${p.name}" (${inr(p.price)}).`);
   // One purchasable variant adds straight to the bag; otherwise the size picker (quick view) opens first.
   const add = async () => {
     if (!p.single_variant) return setQuick(p);

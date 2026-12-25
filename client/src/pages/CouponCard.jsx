@@ -36,7 +36,7 @@ export default function CouponCard() {
     <div className="pc-page" ref={page}>
       <div className="pc-wrap">
         <img className="pc-logo" src={d.shop.logo || DEFAULT_LOGO} alt="" crossOrigin="anonymous" onError={e => { if (!e.currentTarget.src.endsWith(DEFAULT_LOGO)) e.currentTarget.src = DEFAULT_LOGO }} />
-        <div className="pc-brand"><b>{(d.shop.name || 'DHANYA').toUpperCase()}</b><span>BOUTIQUE &amp; TAILORING</span></div>
+        <div className="pc-brand"><b>{(d.shop.name || 'DHANYAS BOUTIQUE').toUpperCase()}</b><span>BOUTIQUE &amp; TAILORING</span></div>
         <div className="pc-ticket">
           <div className="pc-top"><p className="pc-gift">A GIFT FOR YOU</p><p className="pc-off">{off}</p><p className="pc-sub">on your next purchase</p></div>
           <div className="pc-cut" aria-hidden="true" />

@@ -103,7 +103,7 @@ function payBlock(b, sale) {
 // there is one; `note` is an extra line under the greeting (e.g. an online order's status).
 export function billMessage(b, { shop, link, sale, note } = {}) {
   const name = b.customerName?.trim();
-  const shopName = shop?.name || 'DHANYA BOUTIQUE';
+  const shopName = shop?.name || 'DHANYAS BOUTIQUE';
   const isAdvance = 'deposit' in b && !('paymentMode' in b);
   const items = (b.items || []).map((i, n) => i.variant !== undefined || i.quantity != null
     ? itemLine(n + 1, i.name, i.variant?.size, i.variant?.color, i.quantity, i.unitPrice ?? Math.round(i.lineTotal / (i.quantity || 1)), i.lineTotal)
@@ -131,7 +131,7 @@ export function billMessage(b, { shop, link, sale, note } = {}) {
 // A return invoice (credit note).
 export function returnMessage(ret, { shop, link } = {}) {
   const name = ret.customerName?.trim();
-  const shopName = shop?.name || 'DHANYA BOUTIQUE';
+  const shopName = shop?.name || 'DHANYAS BOUTIQUE';
   const split = { cash: ret.refundCash, upi: ret.refundUpi, card: ret.refundCard };
   const rm = ret.refundMode || 'cash';
   const gst = ret.isGst && ret.tax > 0
@@ -156,14 +156,14 @@ export function returnMessage(ret, { shop, link } = {}) {
 
 // Any other message (coupon, enquiry reply, order update) in the same frame: shop header, greeting, the lines, shop contact.
 export function shortMessage(shop, name, lines) {
-  const shopName = shop?.name || 'DHANYA BOUTIQUE';
+  const shopName = shop?.name || 'DHANYAS BOUTIQUE';
   return [...header(shopName), `Hi${name?.trim() ? ' ' + name.trim() : ''} 👋`, ...lines, '', ...footer(shop, shopName)].join('\n');
 }
 
 // A message the shop wrote itself (e.g. the birthday offer, which has its own greeting): only the shop header and the contact
 // lines are added; the phone is left out when the text already has it.
 export function wrapMessage(shop, text) {
-  const shopName = shop?.name || 'DHANYA BOUTIQUE';
+  const shopName = shop?.name || 'DHANYAS BOUTIQUE';
   const body = String(text || '').trim();
   const foot = footer(shop, shopName).filter(l => !(l.startsWith('📞') && shop?.phone && body.includes(shop.phone)));
   return [...header(shopName), body, '', ...foot].join('\n');

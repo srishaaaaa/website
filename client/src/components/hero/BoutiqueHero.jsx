@@ -46,7 +46,7 @@ export default function BoutiqueHero() {
 
 
   return (
-    <section ref={ref} className="bh" data-hero aria-label="DHANYA BOUTIQUE">
+    <section ref={ref} className="bh" data-hero aria-label="DHANYAS BOUTIQUE">
       <span className="bh-petals" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <i key={i} />)}</span>
       <Lotus className="bh-lotus l" /><Lotus className="bh-lotus r" />
       <span className="bh-side-l" aria-hidden="true">SAREES · ANARKALIS · LEHENGAS · KURTAS</span>

@@ -65,7 +65,7 @@ export default function ImmersiveHero() {
               <Magnetic strength={0.22}>
                 <Link className="hl-btn" to="/shop" data-cursor="EXPLORE"><span>EXPLORE COLLECTION</span><b aria-hidden="true"><i>→</i></b></Link>
               </Magnetic>
-              <Link className="hl-link" to="/about" data-cursor="DISCOVER">DISCOVER DHANYA</Link>
+              <Link className="hl-link" to="/about" data-cursor="DISCOVER">DISCOVER DHANYAS BOUTIQUE</Link>
             </motion.div>
           </div>
         </div>

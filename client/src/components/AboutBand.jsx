@@ -18,7 +18,7 @@ export default function AboutBand() {
         <Reveal className="ab4-left">
           <h2 id="ab4-h" className="ab4-h">ABOUT US</h2>
           <div className="ab4-photo">
-            <ProductMedia p={lead || { slug: 'about', name: 'DHANYA' }} view={0} />
+            <ProductMedia p={lead || { slug: 'about', name: 'DHANYAS BOUTIQUE' }} view={0} />
             <Link to="/about" className="ab4-corner" aria-label="Read our story" data-cursor="OPEN"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></Link>
           </div>
         </Reveal>
