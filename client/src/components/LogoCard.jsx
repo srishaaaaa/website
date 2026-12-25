@@ -16,7 +16,7 @@ export default function LogoCard() {
   const pick = async e => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     setBusy(true); setErr();
-    try { const up = await uploadImage(f); await save(up.url) } catch (x) { setErr(x.message); setBusy(false) }
+    try { const up = await uploadImage(f, null, true); await save(up.url) } catch (x) { setErr(x.message); setBusy(false) }
   };
   return (
     <section className="dpos-card"><h2>Logo</h2>

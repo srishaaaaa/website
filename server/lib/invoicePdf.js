@@ -46,7 +46,12 @@ export function sumRows(sale) {
 async function logoOf(db, shop) {
   const id = /^\/api\/media\/(\d+)/.exec(shop.logo || '')?.[1];
   const m = id && await one(db, "SELECT data FROM media_files WHERE id = $1 AND mime IN ('image/jpeg', 'image/png')", [Number(id)]).catch(() => null);
-  return m ? Buffer.from(m.data) : asset('logo.jpg');
+  if (m) return Buffer.from(m.data);
+  if (/^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\/\S+\.(jpe?g|png)$/i.test(shop.logo || '')) {
+    const r = await fetch(shop.logo, { signal: AbortSignal.timeout(5000) }).catch(() => null);
+    if (r?.ok) return Buffer.from(await r.arrayBuffer());
+  }
+  return asset('logo.jpg');
 }
 
 export async function invoicePdf(db, sale, shop) {

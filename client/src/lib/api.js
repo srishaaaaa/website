@@ -35,16 +35,16 @@ export async function apiRetry(path, tries = 4) {
 }
 
 const LIMIT = 3.9 * 1024 * 1024; // the API accepts up to 4 MB per image
-const TARGET = 800 * 1024; // photos are shrunk to about this size before upload (keeps the shop fast)
+const TARGET = 250 * 1024; // photos are shrunk to about this size before upload (keeps the shop fast and storage small)
 const MAX_PICK = 15 * 1024 * 1024; // bigger originals are refused with a clear message
-const MAX_SIDE = 1600; // longest side in pixels
+const MAX_SIDE = 1400; // longest side in pixels (sharp on phones and laptops, small to store)
 
 // The shape each kind of photo is shown in on the website (width / height). Photos are cropped to it on upload so every card lines up.
 export const RATIO = { product: 3 / 4, cover: 3 / 4 };
 
 // Shrinks photos in the browser before upload (keeps PNG/WebP transparency), then returns a Blob of about 800 KB or less.
 // With a ratio, the photo is cropped to that shape first: centred across, and a little towards the top on tall photos (faces and necklines stay in).
-async function shrink(file, max = MAX_SIDE, ratio = null) {
+async function shrink(file, max = MAX_SIDE, ratio = null, jpeg = false) {
   const ok = /^image\/(jpeg|png|webp)$/.test(file.type);
   if (!ok && !/^image\//.test(file.type) && !/\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(file.name || '')) throw new Error('Please choose a photo (JPG, PNG or WebP).');
   if (file.size > MAX_PICK) throw new Error(`That photo is ${(file.size / 1048576).toFixed(1)} MB. The largest photo allowed is ${MAX_PICK / 1048576} MB. Please choose a smaller one.`);
@@ -56,15 +56,19 @@ async function shrink(file, max = MAX_SIDE, ratio = null) {
   }
   const cropped = sw !== bmp.width || sh !== bmp.height;
   const scale = Math.min(1, max / Math.max(sw, sh));
-  if (ok && !cropped && scale === 1 && file.size <= TARGET) return file;
+  if (ok && !cropped && scale === 1 && file.size <= TARGET && (!jpeg || file.type !== 'image/webp')) return file;
   const c = document.createElement('canvas'); c.width = Math.round(sw * scale); c.height = Math.round(sh * scale);
   c.getContext('2d').drawImage(bmp, sx, sy, sw, sh, 0, 0, c.width, c.height);
   const toBlob = (type, q) => new Promise(r => c.toBlob(r, type, q));
   const keepAlpha = file.type === 'image/png' || file.type === 'image/gif';
-  let blob = await toBlob(keepAlpha ? 'image/png' : 'image/jpeg', 0.86);
-  for (const q of [0.86, 0.76, 0.66, 0.56]) { // lighter and lighter until it is small enough
-    if (blob.size <= TARGET) break;
-    blob = await toBlob(keepAlpha ? 'image/webp' : 'image/jpeg', q);
+  // WebP is about a third smaller than JPEG for the same look. Browsers that cannot make WebP hand back PNG instead,
+  // so the result is checked and JPEG is used there (and always for the logo: invoices need JPEG or PNG).
+  const webp = !jpeg && (await toBlob('image/webp', 0.8))?.type === 'image/webp';
+  const type = webp ? 'image/webp' : keepAlpha && jpeg ? 'image/png' : 'image/jpeg';
+  let blob = await toBlob(type, 0.8);
+  for (const q of [0.72, 0.64, 0.56, 0.48]) { // lighter and lighter until it is small enough
+    if (blob.size <= TARGET || type === 'image/png') break;
+    blob = await toBlob(type, q);
   }
   if (blob.size > LIMIT) throw new Error('That image is too large even after shrinking. Try a smaller one.');
   return blob;
@@ -72,8 +76,9 @@ async function shrink(file, max = MAX_SIDE, ratio = null) {
 
 // Admin: uploads one image and returns { id, url, bytes }.
 // ratio (optional): crop to that width / height first (see RATIO).
-export async function uploadImage(file, ratio = null) {
-  const blob = await shrink(file, MAX_SIDE, ratio);
+// jpeg: keep it JPEG/PNG (the logo, which also goes on PDF invoices).
+export async function uploadImage(file, ratio = null, jpeg = false) {
+  const blob = await shrink(file, MAX_SIDE, ratio, jpeg);
   const r = await fetch('/api/admin/media?name=' + encodeURIComponent(file.name || 'image'), {
     method: 'POST', credentials: 'include', headers: { 'Content-Type': blob.type, 'X-Requested-With': 'dhanya' }, body: blob,
   });

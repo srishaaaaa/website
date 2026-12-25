@@ -23,8 +23,21 @@ export const mediaUrl = z.string().max(500).refine(u => /^\/api\/media\/\d+$/.te
 export const imageUrl = z.string().max(500).refine(u => /^\/api\/media\/\d+$/.test(u) || /^https:\/\/\S+$/.test(u), 'Use an uploaded image or an https URL');
 const ref = id => `/api/media/${id}`;
 
+// Uploaded files live in Vercel Blob storage when it is connected (BLOB_READ_WRITE_TOKEN), so photos and reels never
+// fill the database. Without it (local runs, tests) they fall back to the media_files table.
+const BLOB = () => process.env.BLOB_READ_WRITE_TOKEN || '';
+const isBlob = u => /^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\//i.test(u || '');
+const EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'video/mp4': 'mp4', 'video/webm': 'webm' };
+
 // Removes an uploaded file once nothing references it any more.
 async function dropIfOrphan(db, url) {
+  if (isBlob(url) && BLOB()) {
+    const used = await one(db, `SELECT 1 AS x WHERE EXISTS (SELECT 1 FROM product_images WHERE image_url = $1)
+      OR EXISTS (SELECT 1 FROM categories WHERE image_url = $1) OR EXISTS (SELECT 1 FROM collections WHERE hero_image = $1)
+      OR EXISTS (SELECT 1 FROM store_settings WHERE value::text LIKE '%' || $1 || '"%')`, [url]);
+    if (!used) { const { del } = await import('@vercel/blob'); await del(url, { token: BLOB() }).catch(() => {}) }
+    return;
+  }
   const m = /^\/api\/media\/(\d+)$/.exec(url || ''); if (!m) return;
   const id = Number(m[1]);
   const used = await one(db, `SELECT 1 AS x WHERE EXISTS (SELECT 1 FROM product_images WHERE image_url = $1)
@@ -74,6 +87,12 @@ export function mediaAdmin({ db, auth }) {
     const mime = sniff(req.body);
     if (!mime || mime !== req.get('content-type')?.split(';')[0]) throw new HttpError(400, 'That file is not a valid JPEG, PNG, WebP, MP4 or WebM file');
     const name = String(req.query.name || '').slice(0, 120) || null;
+    if (BLOB()) {
+      const { put } = await import('@vercel/blob');
+      const base = (name || 'file').replace(/\.[a-z0-9]+$/i, '').replace(/[^a-z0-9-]+/gi, '-').replace(/^-+|-+$/g, '').slice(0, 40).toLowerCase() || 'file';
+      const b = await put(`${mime.startsWith('video') ? 'reels' : 'photos'}/${base}.${EXT[mime]}`, req.body, { access: 'public', token: BLOB(), contentType: mime, addRandomSuffix: true, cacheControlMaxAge: 31536000 });
+      return res.status(201).json({ id: null, url: b.url, bytes: req.body.length });
+    }
     const f = await one(db, 'INSERT INTO media_files (data, mime, bytes, original_name, created_by) VALUES ($1,$2,$3,$4,$5) RETURNING id, bytes', [req.body, mime, req.body.length, name, req.user.id]);
     res.status(201).json({ id: f.id, url: ref(f.id), bytes: f.bytes });
   }));
