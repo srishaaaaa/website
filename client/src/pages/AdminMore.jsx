@@ -134,7 +134,7 @@ const REEL_MAX = 24, PHOTO_MAX = 24;
 export function AdminReels() {
   const gate = useGate(); const { toast, loadSite } = useApp();
   const [s, setS] = useState(null); const [busy, setBusy] = useState(null); const [err, setErr] = useState(); const input = useRef(); const target = useRef({ kind: 'video', i: 0 });
-  const [link, setLink] = useState('');
+  const [link, setLink] = useState(''); const [pct, setPct] = useState(null);
   useEffect(() => { if (!gate) api('/store').then(setS).catch(e => setErr(e.message)) }, [gate]);
   if (gate) return gate;
   const posts = s?.social?.instagram?.posts || [];
@@ -145,16 +145,17 @@ export function AdminReels() {
     setS(x => ({ ...x, social: out })); loadSite?.();
   };
   const upload = async (kind, i, file) => {
-    const isVideo = file.type.startsWith('video/');
-    if (kind === 'video' && !isVideo) return setErr('Reels are videos (MP4 or WebM). Add photos in the Photo gallery below.');
+    const isVideo = file.type.startsWith('video/') || /\.(mp4|mov|m4v|webm)$/i.test(file.name || '');
+    if (kind === 'video' && !isVideo) return setErr('Reels are videos (MP4, MOV or WebM). Add photos in the Photo gallery below.');
     if (kind === 'photo' && isVideo) return setErr('The gallery is for photos (JPEG, PNG or WebP). Add videos in the Reels section above.');
     setBusy(kind + i); setErr();
     try {
-      const up = await uploadMedia(file);
+      setPct(null);
+      const up = await uploadMedia(file, p => setPct(Math.round(p * 100)));
       const item = kind === 'video' ? { video: up.url, alt: lists.video[i]?.alt || 'Boutique video' } : { image: up.url, alt: lists.photo[i]?.alt || 'Boutique photo' };
       const cur = lists[kind]; const next = i < cur.length ? cur.map((p, n) => n === i ? item : p) : [...cur, item];
       await save({ ...lists, [kind]: next }); toast(i < cur.length ? 'Replaced.' : 'Added.');
-    } catch (e) { setErr(e.message) } finally { setBusy(null) }
+    } catch (e) { setErr(e.message) } finally { setBusy(null); setPct(null) }
   };
   const remove = async (kind, i) => { if (!confirm('Remove this from the home page?')) return; setBusy(kind + i); setErr(); try { await save({ ...lists, [kind]: lists[kind].filter((_, n) => n !== i) }); toast('Removed.') } catch (e) { setErr(e.message) } finally { setBusy(null) } };
   const addLink = async () => {
@@ -164,7 +165,7 @@ export function AdminReels() {
     setBusy('link'); setErr();
     try { await save({ ...lists, video: [...lists.video, { video: url, alt: 'Boutique reel' }] }); setLink(''); toast('Reel added.') } catch (e) { setErr(e.message) } finally { setBusy(null) }
   };
-  const pick = (kind, i) => { target.current = { kind, i }; input.current.accept = kind === 'video' ? 'video/mp4,video/webm' : 'image/jpeg,image/png,image/webp'; input.current.click() };
+  const pick = (kind, i) => { target.current = { kind, i }; input.current.accept = kind === 'video' ? 'video/*' : 'image/jpeg,image/png,image/webp'; input.current.click() };
   const grid = (kind, max, noun) => {
     const cur = lists[kind];
     return (
@@ -176,7 +177,7 @@ export function AdminReels() {
               <header><span>{noun.toUpperCase()} {i + 1}</span>{live && <span className="dpos-live">LIVE</span>}</header>
               <div className="media">{!s ? 'Loading…' : p?.video ? (isEmbed(p.video) ? <iframe src={parseVideo(p.video).embed.replace('autoplay=1', 'autoplay=0')} title={`Reel ${i + 1}`} allowFullScreen /> : <video src={p.video} muted loop playsInline controls preload="metadata" />) : p?.image ? <img src={p.image} alt={p.alt || `${noun} ${i + 1}`} /> : <span>{canAdd ? `Empty — add a ${noun.toLowerCase()}` : `Fill ${noun.toLowerCase()} ${cur.length + 1} first`}</span>}</div>
               <footer>
-                <button className="dpos-btn ghost sm" disabled={busy !== null || !canAdd || !s} onClick={() => pick(kind, i)}>{busy === key ? 'Uploading…' : live ? '↻ Replace' : '+ Upload'}</button>
+                <button className="dpos-btn ghost sm" disabled={busy !== null || !canAdd || !s} onClick={() => pick(kind, i)}>{busy === key ? (pct != null && pct < 100 ? `Compressing ${pct}%` : 'Uploading…') : live ? '↻ Replace' : '+ Upload'}</button>
                 {live && <a className="dpos-btn ghost sm" href={p.video || p.image} target="_blank" rel="noopener noreferrer" aria-label="Preview"><Icon n="eye" size={14} /></a>}
                 {live && <button className="dpos-trash" aria-label={`Remove ${noun.toLowerCase()}`} disabled={busy !== null} onClick={() => remove(kind, i)}><Icon n="trash" size={18} /></button>}
               </footer>
@@ -190,7 +191,7 @@ export function AdminReels() {
       <Err>{err}</Err>
       <input ref={input} type="file" hidden onChange={e => { const f = e.target.files[0]; e.target.value = ''; if (f) upload(target.current.kind, target.current.i, f) }} />
       <div className="rl-head">
-      <h2 className="serif adm-h2">Reels <span className="muted small">({lists.video.length} of {REEL_MAX} · upload MP4/WebM (max 4 MB) or paste a link)</span></h2>
+      <h2 className="serif adm-h2">Reels <span className="muted small">({lists.video.length} of {REEL_MAX} · upload a video (compressed automatically) or paste a link)</span></h2>
       <div className="dpos-linkrow">
         <input type="url" value={link} onChange={e => setLink(e.target.value)} onKeyDown={e => e.key === 'Enter' && addLink()} placeholder="Paste a reel link: Instagram reel, YouTube or a direct .mp4 link" aria-label="Reel link" />
         <button className="dpos-btn" onClick={addLink} disabled={busy !== null || !s || !link.trim()}>{busy === 'link' ? 'Adding…' : 'Add reel'}</button>

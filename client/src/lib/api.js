@@ -87,12 +87,50 @@ export async function uploadImage(file, ratio = null, jpeg = false) {
   return d;
 }
 
-// Admin: uploads an image OR a short video (MP4/WebM up to 4 MB) and returns { id, url, bytes, video }.
-export async function uploadMedia(file) {
-  if (!/^video\/(mp4|webm)$/.test(file.type)) return { ...(await uploadImage(file)), video: false };
-  if (file.size > 3.9 * 1024 * 1024) throw new Error('Videos must be under 4 MB here. Trim or compress the clip, or paste a video link instead.');
-  const r = await fetch('/api/admin/media?name=' + encodeURIComponent(file.name || 'video'), {
-    method: 'POST', credentials: 'include', headers: { 'Content-Type': file.type, 'X-Requested-With': 'dhanya' }, body: file,
+const VIDEO_PICK = 200 * 1024 * 1024; // the largest original video accepted (it is compressed before upload)
+const VIDEO_LIMIT = 3.9 * 1024 * 1024; // the API accepts up to 4 MB per file
+
+// Compresses a video in the browser before upload: at most 720p (1280 px on the long side), 30 fps, a low bitrate and
+// AAC sound, saved as MP4 so every phone plays it. A 30-second reel comes out at roughly 2-3 MB. Uses the browser's
+// own video encoder (WebCodecs) through Mediabunny; browsers without it upload the original if it is small enough.
+// onProgress(0..1) reports progress while it works.
+export async function compressVideo(file, onProgress) {
+  if (file.size > VIDEO_PICK) throw new Error(`That video is ${Math.round(file.size / 1048576)} MB. The largest video allowed is 200 MB. Please trim it first.`);
+  const mb = await import('mediabunny');
+  const plain = () => {
+    if (/^video\/(mp4|webm)$/.test(file.type) && file.size <= VIDEO_LIMIT) return file;
+    throw new Error('This browser cannot compress videos. Use Chrome, or choose an MP4 under 4 MB, or paste a video link instead.');
+  };
+  if (!(await mb.canEncodeVideo('avc').catch(() => false))) return plain();
+  const input = new mb.Input({ source: new mb.BlobSource(file), formats: mb.ALL_FORMATS });
+  let duration;
+  try { duration = await input.computeDuration() } catch { throw new Error('This video cannot be read. Please choose an MP4 or MOV video.') }
+  if (!duration || duration > 120) throw new Error('Please keep reels under 2 minutes. Trim the video and try again.');
+  const audioKbps = 64;
+  // spread about 3.4 MB over the clip, never more than 1.1 Mbps (plenty for a phone-sized reel)
+  const videoBps = Math.max(250e3, Math.min(1.1e6, (3.4 * 1048576 * 8) / duration - audioKbps * 1000));
+  const output = new mb.Output({ format: new mb.Mp4OutputFormat({ fastStart: 'in-memory' }), target: new mb.BufferTarget() });
+  const conv = await mb.Conversion.init({
+    input, output, tracks: 'primary', showWarnings: false,
+    video: t => { const w = t.displayWidth, h = t.displayHeight, k = Math.min(1, 1280 / Math.max(w, h)); return { codec: 'avc', bitrate: videoBps, frameRate: 30, forceTranscode: true, width: Math.round(w * k / 2) * 2, height: Math.round(h * k / 2) * 2, fit: 'fill' } },
+    audio: { codec: 'aac', bitrate: audioKbps * 1000, numberOfChannels: 2, forceTranscode: true },
+  });
+  if (!conv.isValid) return plain();
+  if (onProgress) conv.onProgress = onProgress;
+  await conv.execute();
+  const out = new File([output.target.buffer], (file.name || 'video').replace(/\.[a-z0-9]+$/i, '') + '.mp4', { type: 'video/mp4' });
+  const best = /^video\/(mp4|webm)$/.test(file.type) && file.size < out.size ? file : out; // keep the original if it was already smaller
+  if (best.size > VIDEO_LIMIT) throw new Error('The video is still over 4 MB after compressing. Please trim it to a shorter clip.');
+  return best;
+}
+
+// Admin: uploads an image OR a video (compressed first, see compressVideo) and returns { id, url, bytes, video }.
+export async function uploadMedia(file, onProgress) {
+  const isVideo = /^video\//.test(file.type) || /\.(mp4|mov|m4v|webm)$/i.test(file.name || '');
+  if (!isVideo) return { ...(await uploadImage(file)), video: false };
+  const v = await compressVideo(file, onProgress);
+  const r = await fetch('/api/admin/media?name=' + encodeURIComponent(v.name || 'video'), {
+    method: 'POST', credentials: 'include', headers: { 'Content-Type': v.type, 'X-Requested-With': 'dhanya' }, body: v,
   });
   const d = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(d.error || 'Upload failed');
